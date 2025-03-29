@@ -1,0 +1,80 @@
+import CartPage from '~/pages/CartPage/CartPage';
+import HomePage from '../pages/HomePage/HomePage';
+import ProductPage from '../pages/ProductPage/ProductPage';
+import CategoryPage from '~/pages/CategoryPage/CategoryPage';
+import PayPage from '~/pages/PayPage/PayPage';
+import LoginPage from '~/pages/LoginPage/LoginPage';
+import RegisterPage from '~/pages/RegisterPage/RegisterPage';
+import EditAccountPage from '~/pages/EditAccountPage/EditAccountPage';
+import AddressPage from '~/pages/AddressPage/AddressPage';
+import PurchaseHistoryPage from '~/pages/PurchaseHistoryPage/PurchaseHistoryPage';
+import ViewedPage from '~/pages/ViewedPage/ViewedPage';
+import DiscountPage from '~/pages/DiscountPage/DiscountPage';
+import LookUpPage from '~/pages/LookUpPage/LookUpPage';
+
+const routes = [
+    {
+        path: '/',
+        component: HomePage,
+    },
+    {
+        path: '/san-pham/:slug',
+        component: ProductPage,
+    },
+    {
+        path: '/gio-hang',
+        component: CartPage,
+    },
+    {
+        path: '/:slug',
+        component: CategoryPage,
+    },
+    {
+        path: '/thanh-toan',
+        component: PayPage,
+    },
+    {
+        path: '/dang-nhap',
+        component: LoginPage,
+    },
+    {
+        path: '/dang-ky',
+        component: RegisterPage,
+    },
+    // {
+    //     path: '/account/*',
+    //     component: AccountFormat,
+    // },
+    {
+        path: '/account/edit-account',
+        component: EditAccountPage,
+        account: true,
+    },
+    {
+        path: '/account/address',
+        component: AddressPage,
+        account: true,
+    },
+    {
+        path: '/account/orders',
+        component: PurchaseHistoryPage,
+        account: true,
+    },
+    {
+        path: '/account/viewed',
+        component: ViewedPage,
+        account: true,
+    },
+    {
+        path: '/account/discount',
+        component: DiscountPage,
+        account: true,
+    },
+    {
+        path: '/account/look-up-orders',
+        component: LookUpPage,
+        account: true,
+    },
+];
+
+export { routes };

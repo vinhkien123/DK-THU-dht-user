@@ -1,0 +1,73 @@
+import cate1 from './906.webp';
+import cate2 from './290.webp';
+import cate3 from './1013.webp';
+import cate4 from './382.webp';
+import cate5 from './MvOYDJV.webp';
+import cate6 from './680.webp';
+import cate7 from './263.webp';
+import cate8 from './3584.webp';
+import cate9 from './880.webp';
+import cate10 from './728.webp';
+import cate11 from './514.webp';
+import cate12 from './229.webp';
+import cate13 from './3434.webp';
+import cate14 from './3320.webp';
+import cate15 from './1238.webp';
+import sanpham from './sanpham.webp';
+import sanpham2 from './sanpham2.webp';
+import sanpham3 from './sanpham3.webp';
+import sanpham4 from './sanpham4.webp';
+import skincare from './skin-care-water-510x510.webp';
+import dichvu from './dich-vu-uy-tin-icon.svg';
+import doitra from './doi-tra-hang-icon.svg';
+import giaohang from './Shipping-SAKI.png.webp';
+import dangnhap from './dangnhap.webp';
+import robot from './robot.webp';
+import zalo from './zalo.webp';
+import avatar from './default_avatar.jpg';
+import canhan from './thong-tin-ca-nhan.svg'
+import diachi from './dia-chi.svg'
+import muahang from './lich-su-mua-hang.svg';
+import daxem from './san-pham-da-xem.svg';
+import magiam from './ma-giam-gia.svg';
+import tracuu from './tra-cuu-bao-hanh.svg';
+import dangxuat from './dang-xuat.svg';
+
+const images = {
+    canhan,
+    diachi,
+    muahang,
+    daxem,
+    magiam,
+    tracuu,
+    dangxuat,
+    cate1,
+    cate2,
+    cate3,
+    cate4,
+    cate5,
+    cate6,
+    cate7,
+    cate8,
+    cate9,
+    cate10,
+    cate11,
+    cate12,
+    cate13,
+    cate14,
+    cate15,
+    sanpham2,
+    sanpham3,
+    sanpham4,
+    sanpham,
+    skincare,
+    dichvu,
+    doitra,
+    giaohang,
+    dangnhap,
+    robot,
+    zalo,
+    avatar,
+};
+
+export default images;
