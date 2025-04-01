@@ -1,20 +1,47 @@
-import React from 'react';
-import { listCate } from '~/constants';
+import { AxiosError } from 'axios';
+import React, { memo, useState } from 'react';
+import { FaAngleRight, FaChevronRight } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { API_CONFIG } from '~/configs/apiConfig';
+import { useGetAll } from '~/hooks/useGetAll';
+import { getAllCategory } from '~/services/CategoryService';
 
-const Category = ({ onHover, onMouseEnter, onMouseLeave }) => {
+const Category = ({ onHover, subCategories, mouseLeave }) => {
+    const { data: categories } = useGetAll(getAllCategory);
+
+    const [hover, setHover] = useState(null);
+    // console.log(hover);
+    
+
     return (
-        <div onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+        <div>
             <ul className="cate-list">
-                {listCate.map((cate, index) => (
-                    <li
-                        className="cate-item"
-                        key={index}
-                        onMouseEnter={() => onHover(true)}
-                        onMouseLeave={() => onHover(false)}
-                    >
-                        <img src={cate.img} style={{ width: '20px' }} alt="" />
-                        <span className="ms-2">{cate.name}</span>
-                    </li>
+                {categories.map((item, index) => (
+                    <Link key={index} to={`/${item.slug}`} style={{ textDecoration: 'none' }}>
+                        <li
+                            className={`cate-item ${hover === item.name && mouseLeave ? 'select' : ''}`}
+                            onMouseEnter={() => {
+                                if (hover !== item.name) {
+                                    setHover(item.name);
+                                }
+                                if (item.sub_categories.length > 0) {
+                                    onHover(true);
+                                    subCategories(item.sub_categories);
+                                }
+                            }}
+                            onMouseLeave={() => onHover(false)}
+                        >
+                            <div className="d-flex justify-content-between align-items-center">
+                                <div className="d-flex">
+                                    <img src={`${API_CONFIG.IMAGE_URL}/${item.img}`} style={{ width: '20px' }} alt="" />
+                                    <span className="ms-2">{item.name}</span>
+                                </div>
+                                {item.sub_categories.length > 0 && (
+                                    <FaChevronRight className="icon" color="gray" size={10} />
+                                )}
+                            </div>
+                        </li>
+                    </Link>
                 ))}
                 <li className="cate-text">Xem tất cả chuyên mục</li>
             </ul>
@@ -22,4 +49,4 @@ const Category = ({ onHover, onMouseEnter, onMouseLeave }) => {
     );
 };
 
-export default Category;
+export default memo(Category);

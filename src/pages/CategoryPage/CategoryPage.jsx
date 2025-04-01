@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import FilterItem from '~/components/FilterItem/FilterItem';
 import ProductItem from '~/components/ProductItem/ProductItem';
-import { products } from '~/constants';
+import { products, sortItem } from '~/constants';
 import { LuFilter } from 'react-icons/lu';
 import SidebarFilter from '~/components/SidebarFilter/SidebarFilter';
 
@@ -20,10 +20,14 @@ const CategoryPage = () => {
                         <p>Chọn bộ lọc</p>
                     </div>
                     <select name="cars" id="cars">
-                        <option value="volvo">Volvo</option>
-                        <option value="saab">Saab</option>
+                        {sortItem.map((item, index) => (
+                            <option key={index} value={item}>
+                                {item}
+                            </option>
+                        ))}
+                        {/* <option value="saab">Saab</option>
                         <option value="mercedes">Mercedes</option>
-                        <option value="audi">Audi</option>
+                        <option value="audi">Audi</option> */}
                     </select>
                 </div>
 

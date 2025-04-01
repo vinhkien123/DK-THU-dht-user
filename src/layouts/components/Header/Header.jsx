@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 
 const Header = () => {
     return (
-        <div style={{ position: 'sticky', top: 0, zIndex: 11 }}>
+        <div style={{ zIndex: 11 }}>
             <div style={{ backgroundColor: 'var(--primary)', width: '100%', }}>
                 <div className="header grid wide">
                     <Link to={'/'}>

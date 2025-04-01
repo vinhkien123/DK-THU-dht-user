@@ -32,11 +32,18 @@ const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
             }}
         >
             <div
-                style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', height: '100%' }}
+                style={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    gap: '10px',
+                    height: '100%',
+                    cursor: 'pointer',
+                }}
                 onMouseEnter={onMouseEnter}
                 onMouseLeave={onMouseLeave}
             >
-                <BsList size={30} color="" className="icon-list" />
+                <BsList size={30} color="var(--primary)" className="icon-list" />
                 <h5>Danh mục sản phẩm</h5>
             </div>
             <div className="d-flex">

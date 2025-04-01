@@ -25,15 +25,25 @@ import dangnhap from './dangnhap.webp';
 import robot from './robot.webp';
 import zalo from './zalo.webp';
 import avatar from './default_avatar.jpg';
-import canhan from './thong-tin-ca-nhan.svg'
-import diachi from './dia-chi.svg'
+import canhan from './thong-tin-ca-nhan.svg';
+import diachi from './dia-chi.svg';
 import muahang from './lich-su-mua-hang.svg';
 import daxem from './san-pham-da-xem.svg';
 import magiam from './ma-giam-gia.svg';
 import tracuu from './tra-cuu-bao-hanh.svg';
 import dangxuat from './dang-xuat.svg';
+import noti from './logoSaleNoti.webp';
+import visa from './visa.svg';
+import master from './mastercard.svg';
+import banking from './internet-banking.svg';
+import cash from './cash.svg';
 
 const images = {
+    visa,
+    master,
+    banking,
+    cash,
+    noti,
     canhan,
     diachi,
     muahang,

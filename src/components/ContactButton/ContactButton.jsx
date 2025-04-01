@@ -1,42 +1,67 @@
 import React, { useEffect, useState } from 'react';
-import { FaPhoneSquareAlt } from 'react-icons/fa';
+import { FaFacebookF, FaPhoneSquareAlt } from 'react-icons/fa';
 import { FaPhoneVolume } from 'react-icons/fa';
 import { MdOutlinePhoneAndroid } from 'react-icons/md';
+import { FaFacebookSquare } from 'react-icons/fa';
 
 const ContactButton = () => {
-    // const list = ['call-now', 'phone1', 'phone2', 'fb1', 'fb2'];
-
     const [show, setShow] = useState(0);
-
 
     useEffect(() => {
         const interval = setInterval(() => {
-            setShow((pre) => (pre + 1) % 8);
-        }, 3000);
+            setShow((pre) => (pre + 1) % 5);
+        }, 2000);
 
         return () => clearInterval(interval);
     }, []);
 
     return (
         <div className="contact-button-div">
-            {show === 0 ? (
-                <div className={`contact-inside call-now ${show === 0 ? '' : 'hidden-call'}`}>
+            <div className="contact-button">
+                <div className={`contact-inside call-now ${show === 0 ? 'show-call' : ''}`}>
                     <FaPhoneSquareAlt color="white" size={30} />
                     <b>Gọi ngay</b>
                 </div>
-            ) : show === 1 ? (
-                <FaPhoneVolume color="white" size={30} />
-            ) : show === 2 ? (
-                <MdOutlinePhoneAndroid color="white" size={30} />
-            ) : show === 3 ? (
-                <FaPhoneSquareAlt color="white" size={30} />
-            ) : (
-                <FaPhoneSquareAlt color="white" size={30} />
-            )}
-            {/* <div className={`contact-inside phone ${show !== list[0] ? '' : 'hidden'}`}>
-                <FaPhoneSquareAlt color="white" size={30} />
-                <b>Gọi ngay</b>
-            </div> */}
+
+                <div className={`circle ${[1, 2, 3, 4].includes(show) ? 'show-circle' : ''}`}>
+                    <div className="circle-in">
+                        <div className="circle-in-2">
+                            <FaPhoneVolume
+                                color="var(--button-color)"
+                                size={20}
+                                className={`phone-volume ${show === 1 ? 'show-phone-volume' : ''}`}
+                            />
+                        </div>
+                        <div className="circle-in-2">
+                            <MdOutlinePhoneAndroid
+                                color="var(--button-color)"
+                                size={20}
+                                className={`phone-android ${
+                                    show === 2 ? 'show-phone-android' : show === 3 && 'hidden-phone-android'
+                                }`}
+                            />
+                        </div>
+                        <div className="circle-in-2">
+                            <FaFacebookSquare
+                                color="var(--button-color)"
+                                size={20}
+                                className={`phone-android ${
+                                    show === 3 ? 'show-phone-android' : show === 4 && 'hidden-phone-android'
+                                }`}
+                            />
+                        </div>
+                        <div className="circle-in-2">
+                            <FaFacebookF
+                                color="var(--button-color)"
+                                size={20}
+                                className={`phone-android ${
+                                    show === 4 ? 'show-phone-android' : show === 0 && 'hidden-phone-android'
+                                }`}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 };

@@ -61,10 +61,38 @@ div {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    height: 70px;
 
     img {
         height: 70px;
         // flex: 1;
+    }
+}
+
+.header-transform {
+    // height: 100%;
+    // transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    top: 0;
+    width: 100%;
+    transform: translateY(-100%);
+    z-index: 100;
+    position: fixed;
+    opacity: 0;
+    visibility: hidden;
+
+    &.show {
+        transform: translateY(0);
+        opacity: 1;
+        transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out, visibility 0.7s ease-in-out;
+        visibility: visible;
+        // transform: none;
+    }
+
+    &.hidden {
+        transform: translateY(-100%);
+        visibility: hidden;
+        opacity: 0;
+        transition: none;
     }
 }
 
@@ -179,9 +207,10 @@ div {
 }
 
 .main-home {
-    display: grid;
-    grid-template-columns: auto auto;
-    align-items: stretch;
+    // display: grid;
+    // grid-template-columns: auto auto;
+    // align-items: stretch;
+    // display: flex;
 }
 
 @media (max-width: 1023px) {
@@ -217,14 +246,16 @@ input:focus {
     padding: 0;
     margin: 0;
     width: 250px;
-    height: 100%;
+    height: fit-content;
+    // max-height: 545px;
     background: white;
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    border: 0.1px solid rgb(225, 225, 225);
     font-size: 1.1rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    border: 0.1px solid rgb(225, 225, 225);
+
+    justify-content: flex-start;
     // position: absolute;
 
     .cate-item {
@@ -235,11 +266,13 @@ input:focus {
         cursor: pointer;
     }
 
-    .cate-item:hover {
+    .cate-item:hover,
+    .select {
         background: #abdb92;
         color: white;
 
-        img {
+        img,
+        .icon {
             filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(209deg) brightness(103%)
                 contrast(103%);
         }
@@ -302,6 +335,7 @@ input:focus {
             align-items: center;
             flex-direction: column;
             animation: fadeIn 0.5s ease-in-out;
+            cursor: pointer;
         }
 
         @keyframes fadeIn {
@@ -838,17 +872,19 @@ input:focus {
 }
 
 .filter-item-div {
-    background-color: white;
-    padding: 10px 20px !important;
+    .shared {
+        background-color: white;
+        padding: 10px 20px !important;
 
-    div {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        padding: 5px;
+        div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px;
 
-        label {
-            cursor: pointer;
+            label {
+                cursor: pointer;
+            }
         }
     }
 }
@@ -936,6 +972,7 @@ input:focus {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     place-items: center;
+    height: calc(100vh - 120px);
 
     img {
         width: 100%;
@@ -1017,6 +1054,7 @@ input:focus {
     display: flex;
     align-items: center;
     cursor: pointer;
+    z-index: 12;
 
     .robot-chat-2 {
         position: relative;
@@ -1378,32 +1416,207 @@ input:focus {
     display: flex;
     justify-content: center;
     align-items: center;
+    animation: contactButton infinite 1s ease-in-out;
 
-    .contact-inside {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+    .contact-button {
+        position: relative;
+        width: 100%;
+        height: 100%;
 
-        b {
-            font-size: 0.8rem;
-            color: white;
+        .contact-inside {
+            // transform: translate(50%, 50%);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            b {
+                font-size: 0.8rem;
+                color: white;
+            }
+
+            &.call-now {
+                opacity: 0;
+                transform: scale(0);
+                transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+
+                &.show-call {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
         }
 
-        &.call-now {
-            opacity: 1;
-            transition: opacity 0.2s ease-in-out;
+        .circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.2s ease-in-out;
 
-            &.hidden-call {
-                opacity: 0;
+            &.show-circle {
+                background-color: white;
+            }
+
+            .circle-in {
+                position: relative;
+                width: 100%;
+                height: 100%;
+
+                .circle-in-2 {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+
+                    .phone-volume {
+                        transform: translateX(-100%);
+                        opacity: 0;
+                        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+
+                        &.show-phone-volume {
+                            opacity: 1;
+                            transform: translateX(0);
+                        }
+                    }
+
+                    .phone-android {
+                        transform: translateX(100%);
+                        opacity: 0;
+                        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+
+                        &.show-phone-android {
+                            opacity: 1;
+                            transform: translateX(0);
+                        }
+
+                        &.hidden-phone-android {
+                            // transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+                            opacity: 0;
+                            transform: translateX(-100%);
+                        }
+                    }
+                }
             }
         }
     }
+
+    // @keyframes contactButton {
+    //     from {
+    //         opacity: 0;
+    //         clip-path: inset(0 0 100% 0);
+    //     }
+    //     to {
+    //         opacity: 1;
+    //         clip-path: inset(0 0 0 0);
+    //     }
+    // }
 }
 
 .lookup-div {
     .text {
         font-size: 1.2rem;
         margin-top: 50px;
+    }
+}
+
+.cate-tree-div {
+    width: 100%;
+    position: relative;
+    z-index: 10;
+
+    .cate-tree {
+        display: flex;
+        position: absolute;
+        width: 100%;
+
+        .cate-child {
+            flex: 1;
+            width: 0;
+            visibility: hidden;
+            opacity: 0;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+            border: 0.1px solid rgb(225, 225, 225);
+            border-left: none;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+
+            &.show {
+                opacity: 1;
+                width: 100%;
+                visibility: visible;
+            }
+
+            .subcate-div {
+                display: grid;
+                gap: 10px;
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+    }
+}
+
+.footer-div {
+    background-color: white;
+    margin-top: 20px !important;
+
+    .footer-in {
+        display: grid;
+        grid-template-columns: 280px auto auto auto auto;
+        padding: 10px;
+        gap: 30px;
+
+        .button-div {
+            display: flex;
+            gap: 5px;
+
+            .button-footer {
+                width: 100px;
+                height: 35px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 40px;
+
+                &.face {
+                    background-color: #3a589d;
+                }
+
+                &.tube {
+                    background-color: #c33223;
+                }
+            }
+        }
+
+        .text-red {
+            color: #c33223;
+            font-style: italic;
+            font-weight: bolder;
+
+            &.big {
+                font-size: 1.3rem;
+            }
+        }
+    }
+
+    .footer-center {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px;
+
+        p {
+            font-size: 1.2rem;
+        }
     }
 }

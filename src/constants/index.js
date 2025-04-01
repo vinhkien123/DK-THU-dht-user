@@ -180,3 +180,12 @@ export const sidebarItem = [
         link: null,
     },
 ];
+
+export const sortItem = [
+    'Thứ tự mặc định',
+    'Thứ tự theo mức độ phổ biến',
+    'Thứ tự theo điểm đánh giá',
+    'Mới nhất',
+    'Thứ tự theo giá: thấp đến cao',
+    'Thứ tự theo giá: cao xuống thấp',
+];
