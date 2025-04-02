@@ -8,14 +8,14 @@ import img3 from '~/assets/images/sam-den-han-quoc-banner.webp'
 
 const Slide = () => {
   return (
-    <Carousel>
-        {[img1, img2, img3].map((img, index) => (
-            <Carousel.Item>
-                <img key={index} src={img} alt="" style={{width: '100%', height: 'auto'}} />
-            </Carousel.Item>
-        ))}
-    </Carousel>
-  )
+      <Carousel>
+          {[img1, img2, img3].map((img, index) => (
+              <Carousel.Item key={index}>
+                  <img src={img} alt="" style={{ width: '100%', height: 'auto' }} />
+              </Carousel.Item>
+          ))}
+      </Carousel>
+  );
 }
 
 export default Slide

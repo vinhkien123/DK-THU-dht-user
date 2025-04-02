@@ -18,7 +18,7 @@ const routes = [
         component: HomePage,
     },
     {
-        path: '/san-pham/:slug',
+        path: '/product/:search_text/:id',
         component: ProductPage,
     },
     {

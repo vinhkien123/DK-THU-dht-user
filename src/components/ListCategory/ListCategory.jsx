@@ -1,23 +1,49 @@
-import React from 'react';
-import images from '~/assets/images';
-// import ProductItem from '../ProductItem/ProductItem'
-// import { products } from '../../constants'
+import React, { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import ProductItem from '../ProductItem/ProductItem';
-import { products } from '~/constants';
 import { useNavigate } from 'react-router-dom';
+import { getProductsByCategory } from '~/services/ProductService';
+import { AxiosError } from 'axios';
 
-const ListCategory = () => {
+const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     const navigate = useNavigate();
+    const [products, setProducts] = useState([]);
+    const [number, setNumber] = useState(5);
+
+    useEffect(() => {
+        const fetch = async () => {
+            try {
+                const data = await getProductsByCategory(5, 1, categoryId);
+                setProducts(data);
+            } catch (error) {
+                if (error instanceof AxiosError) {
+                    // message.error(error.response?.data.message);
+                }
+            }
+        };
+        fetch();
+    }, [number, categoryId]);
+
+    useEffect(() => {
+        const handleResize = () => {
+            let widthDiv = document.documentElement.offsetWidth;
+            let limit = widthDiv >= 1024 ? 5 : widthDiv >= 740 ? 3 : 2;
+            setNumber(limit);
+        };
+        window.addEventListener('resize', handleResize);
+
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     const handleAll = () => {
-        navigate(`/my-pham-lam-dep`);
+        navigate(`/${categorySlug}`);
     };
+
     return (
         <div className="list-cate-div pb-5">
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <h5>MỸ PHẨM VÀ LÀM ĐẸP</h5>
+                <h5>{categoryName}</h5>
                 <div style={{ cursor: 'pointer', margin: '5px 10px' }} onClick={handleAll}>
                     <span style={{ fontSize: '1.1rem', marginRight: '5px' }}>Xem tất cả</span>
                     <FontAwesomeIcon icon={faChevronRight} />
@@ -25,13 +51,16 @@ const ListCategory = () => {
             </div>
 
             <div className="list-cate-row">
-                <div style={{ flex: 1 }}>
+                {/* <div style={{ flex: 1 }}>
                     <img src={images.skincare} alt="" style={{ height: 'auto', width: '100%' }} />
-                </div>
-                <div className="list-product">
-                    {products.slice(0, 4).map((item, index) => (
-                        <div>
-                            <ProductItem key={index} props={item} />
+                </div> */}
+                <div
+                    className="list-product"
+                    style={{ display: 'grid', gridTemplateColumns: `repeat(${number}, 1fr)` }}
+                >
+                    {products.slice(0, number).map((item) => (
+                        <div key={item.id}>
+                            <ProductItem props={item} />
                         </div>
                     ))}
                 </div>

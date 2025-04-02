@@ -69,7 +69,7 @@ export const products = [
         type: 'Điện máy - điện lạnh',
         name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
         price: 6400000,
-        img: [images.sanpham4, images.sanpham2],
+        imgs: [images.sanpham4, images.sanpham2],
         discount: 7,
         slug: 'tu-dong-mat',
     },
@@ -78,7 +78,7 @@ export const products = [
         type: 'Điện máy - điện lạnh',
         name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
         price: 6400000,
-        img: [images.sanpham2],
+        imgs: [images.sanpham2],
         slug: 'alaka',
     },
     {
@@ -86,7 +86,7 @@ export const products = [
         type: 'Điện máy - điện lạnh',
         name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
         price: 6400000,
-        img: [images.sanpham2],
+        imgs: [images.sanpham2],
         slug: 'alaka',
     },
     {
@@ -94,7 +94,7 @@ export const products = [
         type: 'Điện máy - điện lạnh',
         name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
         price: 6400000,
-        img: [images.sanpham2],
+        imgs: [images.sanpham2],
         slug: 'alaka',
     },
     {
@@ -102,7 +102,7 @@ export const products = [
         type: 'Điện máy - điện lạnh',
         name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
         price: 6400000,
-        img: [images.sanpham2],
+        imgs: [images.sanpham2],
         slug: 'alaka',
     },
     {
@@ -110,7 +110,7 @@ export const products = [
         type: 'Điện máy - điện lạnh',
         name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
         price: 6400000,
-        img: [images.sanpham2],
+        imgs: [images.sanpham2],
         slug: 'alaka',
     },
 ];

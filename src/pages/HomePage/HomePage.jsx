@@ -10,10 +10,13 @@ import FeaturedCategories from '../../components/FeaturedCategories/FeaturedCate
 import FlashSale from '../../components/FlashSale/FlashSale';
 import ListCategory from '../../components/ListCategory/ListCategory';
 import CategoryTree from '~/components/CategoryTree/CategoryTree';
+import { useGetAll } from '~/hooks/useGetAll';
+import { getAllCategory } from '~/services/CategoryService';
 
 const HomePage = () => {
     const [isVisible, setIsVisible] = useState(true);
     // console.log(isVisible);
+    const { data: categories } = useGetAll(getAllCategory);    
 
     useEffect(() => {
         const toggleVisibility = () => {
@@ -69,9 +72,11 @@ const HomePage = () => {
 
             <FeatureList />
             <FeaturedCategories />
-            <FlashSale />
-            <ListCategory />
-            <ListCategory />
+            {/* <FlashSale /> */}
+            {categories.map((item) => (
+                <ListCategory categoryId={item.id} categoryName={item.name} categorySlug={item.slug} key={item.id} />
+            ))}
+            {/* <ListCategory /> */}
         </div>
     );
 };

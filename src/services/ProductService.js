@@ -1,0 +1,13 @@
+import axiosInstance from '~/apis/axiosConfig';
+
+export const getProductsByCategory = async (limit, page, categoryId) => {
+    const response = await axiosInstance.get(
+        `/products/byCategory?limit=${limit}&page=${page}&categoryId=${categoryId}`,
+    );
+    return response.data.data.array;
+};
+
+export const getProductDetail = async (id) => {
+    const response = await axiosInstance.get(`/products/byId?id=${id}`);
+    return response.data.data;
+};

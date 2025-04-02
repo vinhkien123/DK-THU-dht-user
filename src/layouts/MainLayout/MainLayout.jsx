@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
-import Category from '~/components/Category/Category';
 import HeaderMini from '../components/HeaderMini/HeaderMini';
 import Subcategory from '~/components/Subcategory/Subcategory';
 import CategoryTree from '~/components/CategoryTree/CategoryTree';
 import { useLocation } from 'react-router-dom';
+import Signboard from '~/layouts/components/Signboard/Signboard';
 
 const MainLayout = ({ children }) => {
     const [show, setShow] = useState(false);
@@ -87,6 +87,7 @@ const MainLayout = ({ children }) => {
                 <main style={{ flex: 1 }}>{children}</main>
             </div>
 
+            <Signboard />
             <Footer />
         </div>
     );

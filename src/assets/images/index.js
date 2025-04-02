@@ -37,8 +37,18 @@ import visa from './visa.svg';
 import master from './mastercard.svg';
 import banking from './internet-banking.svg';
 import cash from './cash.svg';
+import tools from './tools-icon-s.webp';
+import shipping from './Shipping-SAKI.webp';
+import uytin from './dich-vu-uy-tin-icon.webp';
+import mess from './messenger-icon.webp';
+import zalo2 from './zalo-icon.webp';
 
 const images = {
+    mess,
+    zalo2,
+    tools,
+    shipping,
+    uytin,
     visa,
     master,
     banking,

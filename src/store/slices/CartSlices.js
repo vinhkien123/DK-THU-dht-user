@@ -1,13 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { updatePrice } from '~/utils/updatePrice';
 
 const cartSlice = createSlice({
     name: 'cart',
     initialState: {
         cartItems: [],
-        totalAmount: 0,
-        totalDiscount: 0,
+        // totalDiscount: 0,
         totalPay: 0,
+        lengthCart: 0,
     },
     reducers: {
         addToCart: (state, action) => {
@@ -17,32 +16,41 @@ const cartSlice = createSlice({
                 state.cartItems[itemIndex].totalPrice += action.payload.totalPrice;
             } else {
                 state.cartItems.push(action.payload);
+                state.lengthCart += 1;
             }
+            state.totalPay = state.cartItems.reduce((total, item) => total + item.totalPrice, 0);
         },
         decrease: (state, action) => {
             const itemIndex = state.cartItems.findIndex((item) => item.item.id === action.payload);
             if (state.cartItems[itemIndex].quantity > 1) {
                 state.cartItems[itemIndex].quantity -= 1;
-                state.cartItems[itemIndex].totalPrice -= updatePrice(
-                    state.cartItems[itemIndex].item.price,
-                    state.cartItems[itemIndex].item.discount,
-                );
+                state.cartItems[itemIndex].totalPrice -=
+                    state.cartItems[itemIndex].item.discount_price ?? state.cartItems[itemIndex].item.price;
             }
+            state.totalPay = state.cartItems.reduce((total, item) => total + item.totalPrice, 0);
         },
         increase: (state, action) => {
             const itemIndex = state.cartItems.findIndex((item) => item.item.id === action.payload);
             state.cartItems[itemIndex].quantity += 1;
-            state.cartItems[itemIndex].totalPrice += updatePrice(
-                state.cartItems[itemIndex].item.price,
-                state.cartItems[itemIndex].item.discount,
-            );
+            state.cartItems[itemIndex].totalPrice +=
+                state.cartItems[itemIndex].item.discount_price ?? state.cartItems[itemIndex].item.price;
+            state.totalPay = state.cartItems.reduce((total, item) => total + item.totalPrice, 0);
         },
         removeFromCart: (state, action) => {
             const newCartItems = state.cartItems.filter((item) => item.item.id !== action.payload);
             state.cartItems = newCartItems;
+            state.lengthCart -= 1;
+            state.totalPay = state.cartItems.reduce((total, item) => total + item.totalPrice, 0);
         },
+        // setTotalPay: (state) => {
+        //     let total = 0;
+        // state.cartItems.forEach((element) => {
+        //     total += element.totalPrice;
+        // });
+        // state.totalPay = total;
+        // },
     },
 });
 
-export const { addToCart, increase, decrease, removeFromCart } = cartSlice.actions;
+export const { addToCart, increase, decrease, removeFromCart, setTotalPay } = cartSlice.actions;
 export default cartSlice.reducer;

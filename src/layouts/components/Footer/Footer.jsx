@@ -5,8 +5,8 @@ import images from '~/assets/images';
 
 const Footer = () => {
     return (
-        <div className="footer-div grid wide">
-            <div className="footer-in">
+        <div className="footer-div">
+            <div className="footer-in grid wide">
                 <div className="d-flex flex-column gap-2">
                     <h5>Tổng đài hỗ trợ</h5>
                     <div className="d-flex align-items-center">
@@ -98,12 +98,37 @@ const Footer = () => {
                 </div>
             </div>
             <hr />
-            <div className='footer-center'>
-              <div>
-                <p>CÔNG TY CỔ PHẦN TẬP ĐOÀN SAKI</p>
-                <p>Trên 16 năm Uy tín cung cấp Dịch vụ Bán hàng & Thu tiền tại nhà toàn quốc</p>
-              </div>
-              <p>Chấp nhận thanh toán</p>
+            <div className="footer-center grid wide">
+                <div>
+                    <p>CÔNG TY CỔ PHẦN TẬP ĐOÀN SAKI</p>
+                    <p>Trên 16 năm Uy tín cung cấp Dịch vụ Bán hàng & Thu tiền tại nhà toàn quốc</p>
+                </div>
+                <div className="pay">
+                    <p>Chấp nhận thanh toán</p>
+                    <div className="d-flex gap-1">
+                        <div>
+                            <img src={images.visa} alt="" />
+                        </div>
+                        <div>
+                            <img src={images.master} alt="" />
+                        </div>
+                        <div>
+                            <img src={images.banking} alt="" />
+                        </div>
+                        <div>
+                            <img src={images.cash} alt="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div className="footer-3">
+                <div className="grid wide">
+                    <p>
+                        © 2022 - Bản quyền thuộc về Công ty CP Tập đoàn SAKI | Mã số DN: 0317513025 do Sở KH và Đầu tư
+                        TP. HCM cấp
+                    </p>
+                    <p>Trụ sở chính: 34 Đường 45, Phường 06, Quận 4, Thành phố Hồ Chí Minh, Việt Nam</p>
+                </div>
             </div>
         </div>
     );

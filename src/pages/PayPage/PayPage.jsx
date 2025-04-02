@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Table } from 'react-bootstrap';
-import Signboard from '~/components/Signboard/Signboard';
 import Title from '~/components/Title/Title';
 
 const PayPage = () => {
@@ -104,7 +103,6 @@ const PayPage = () => {
                     </Table>
                 </div>
             </div>
-            <Signboard />
         </div>
     );
 };

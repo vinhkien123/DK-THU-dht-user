@@ -69,7 +69,7 @@ const FlashSale = () => {
                     </div>}
                     <div className='carousel-track'>
                         {products.map((item, index) => (
-                            <div style={{
+                            <div key={index} style={{
                                 transform: `translateX(-${currentIndex * 100}%)`,
                                 flex: `0 0 ${100 / itemsPerView}%`
                             }}>
