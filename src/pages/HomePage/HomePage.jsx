@@ -12,6 +12,7 @@ import ListCategory from '../../components/ListCategory/ListCategory';
 import CategoryTree from '~/components/CategoryTree/CategoryTree';
 import { useGetAll } from '~/hooks/useGetAll';
 import { getAllCategory } from '~/services/CategoryService';
+import Viewed from '~/components/Viewed/Viewed';
 
 const HomePage = () => {
     const [isVisible, setIsVisible] = useState(true);
@@ -72,7 +73,8 @@ const HomePage = () => {
 
             <FeatureList />
             <FeaturedCategories />
-            {/* <FlashSale /> */}
+            <FlashSale />
+            <Viewed />
             {categories.map((item) => (
                 <ListCategory categoryId={item.id} categoryName={item.name} categorySlug={item.slug} key={item.id} />
             ))}

@@ -3,7 +3,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 
 const CounterButton = ({ count, onMinus, onPlus }) => {
-    console.log(count);
     
     return (
         <div className="counter-div">

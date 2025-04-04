@@ -11,11 +11,11 @@ const SidebarFilter = ({ show, handleClose }) => {
         //         <FilterItem />
         //     </div>
         // </div>
-        <Offcanvas show={show} onHide={handleClose}>
+        <Offcanvas show={show} onHide={handleClose} style={{ width: '280px' }}>
             <Offcanvas.Header closeButton></Offcanvas.Header>
-            <Offcanvas.Body>
+            {/* <Offcanvas.Body> */}
                 <FilterItem />
-            </Offcanvas.Body>
+            {/* </Offcanvas.Body> */}
         </Offcanvas>
     );
 };

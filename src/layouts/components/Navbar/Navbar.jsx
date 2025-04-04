@@ -7,6 +7,8 @@ import { IoSearch, IoTimeSharp } from 'react-icons/io5';
 import { MdEmail } from 'react-icons/md';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import Help from '~/components/Help/Help';
+import Hotline from '../Hotline/Hotline';
 
 const Navbar = () => {
     const lengthCart = useSelector((state) => state.cart.lengthCart);
@@ -35,22 +37,7 @@ const Navbar = () => {
                         <div className="drop2">
                             <div className="corner"></div>
                             <div className="item-div">
-                                <Link className="d-flex align-items-center gap-1 item">
-                                    <IoSearch />
-                                    <p>Tra cứu đơn hàng</p>
-                                </Link>
-                                <Link className="d-flex align-items-center gap-1 item">
-                                    <FaHome />
-                                    <p>Trung tâm bảo hành</p>
-                                </Link>
-                                <Link className="d-flex align-items-center gap-1 item">
-                                    <FaQuestionCircle />
-                                    <p>Tư vấn trả góp</p>
-                                </Link>
-                                <Link className="d-flex align-items-center gap-1 item">
-                                    <FaLightbulb />
-                                    <p>Kinh nghiệm cho vay</p>
-                                </Link>
+                                <Help />
                             </div>
                         </div>
                     </div>
@@ -67,18 +54,7 @@ const Navbar = () => {
                         <div className="drop2">
                             <div className="corner"></div>
                             <div className="item-div">
-                                <Link className="d-flex align-items-center gap-1 item">
-                                    <FaPhoneAlt />
-                                    <p>01234567</p>
-                                </Link>
-                                <Link className="d-flex align-items-center gap-1 item">
-                                    <IoTimeSharp />
-                                    <p>Thời gian: 9h - 18h</p>
-                                </Link>
-                                <Link className="d-flex align-items-center gap-1 item">
-                                    <MdEmail />
-                                    <p>Email: abc@gmail.com</p>
-                                </Link>
+                                <Hotline />
                             </div>
                         </div>
                     </div>

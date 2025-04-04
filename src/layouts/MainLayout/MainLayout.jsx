@@ -9,8 +9,8 @@ import Signboard from '~/layouts/components/Signboard/Signboard';
 
 const MainLayout = ({ children }) => {
     const [show, setShow] = useState(false);
-    // const [showCate, setShowCate] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
+    const [isVisible2, setIsVisible2] = useState(false);
     const location = useLocation();
 
     const handleShow = useCallback(() => {
@@ -23,8 +23,10 @@ const MainLayout = ({ children }) => {
 
     useEffect(() => {
         const toggleVisibility = () => {
-            if (window.scrollY > 300) setIsVisible(true);
+            if (window.scrollY > 250) setIsVisible(true);
+            if (window.scrollY > 300) setIsVisible2(true);
             if (window.scrollY === 0) setIsVisible(false);
+            if (window.scrollY === 0) setIsVisible2(false);
         };
 
         window.addEventListener('scroll', toggleVisibility);
@@ -33,60 +35,37 @@ const MainLayout = ({ children }) => {
 
     return (
         <div className="d-flex min-vh-100 flex-column" style={{ position: 'relative' }}>
-            <div>
-                <Header />
-                <div className="grid wide" style={{ position: 'relative' }}>
-                    <div className="grid wide header-mini-div">
-                        <HeaderMini
-                            onMouseEnter={location.pathname !== '/' && handleShow}
-                            onMouseLeave={location.pathname !== '/' && handleClose}
-                        />
-                    </div>
-                    <div className="grid wide">
-                        {show && (
-                            <div
-                                style={{
-                                    position: 'absolute',
-                                    // top: '100%',
-                                    left: 0,
-                                    width: '100%',
-                                    zIndex: 1000,
-                                }}
-                            >
-                                <CategoryTree onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)} />
-                            </div>
-                        )}
-                    </div>
-                </div>
-            </div>
-            <div className={`header-transform ${isVisible ? 'show' : 'hidden'}`}>
+            <div className={`${!isVisible ? '' : `header-transform ${isVisible2 ? 'show' : 'hidden'}`}`}>
                 <Header />
                 <div className="grid wide" style={{ position: 'relative' }}>
                     <div className="grid wide header-mini-div">
                         <HeaderMini onMouseEnter={handleShow} onMouseLeave={handleClose} />
                     </div>
-                    <div className="grid wide">
-                        {show && (
-                            <div
-                                style={{
-                                    position: 'absolute',
-                                    top: '100%',
-                                    left: 0,
-                                    width: '100%',
-                                    zIndex: 100,
-                                }}
-                            >
-                                <CategoryTree onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)} />
-                            </div>
-                        )}
-                    </div>
+                    {(location.pathname !== '/' || isVisible) && (
+                        <div className="grid wide">
+                            {show && (
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        top: '100%',
+                                        left: 0,
+                                        width: '100%',
+                                        zIndex: 100,
+                                    }}
+                                >
+                                    <CategoryTree
+                                        onMouseEnter={() => setShow(true)}
+                                        onMouseLeave={() => setShow(false)}
+                                    />
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
-
             <div className="grid wide">
                 <main style={{ flex: 1 }}>{children}</main>
             </div>
-
             <Signboard />
             <Footer />
         </div>

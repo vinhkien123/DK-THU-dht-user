@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Row } from 'react-bootstrap';
 import giare from '../../../assets/images/gia-re-moi-ngay.webp';
 import { BsList } from 'react-icons/bs';
+import images from '~/assets/images';
 
 const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
     const [show, setShow] = useState(0);
@@ -29,6 +30,7 @@ const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
                 // padding: '10px',
                 height: '50px',
                 backgroundColor: 'white',
+                // boxShadow: '-1px 0 5px rgba(0, 0, 0, 0.2)',
             }}
         >
             <div
@@ -46,10 +48,10 @@ const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
                 <BsList size={30} color="var(--primary)" className="icon-list" />
                 <h5>Danh mục sản phẩm</h5>
             </div>
-            <div className="d-flex">
+            <div className="d-flex align-items-center">
                 <h5 style={{ fontWeight: 'bold' }}>KHUYẾN MÃI</h5>
-                {/* <img src={gift} alt="" style={{transform: 'scale(0.5)'}} /> */}
-                <p className="ms-3">{texts[show]}</p>
+                <img src={images.gift} alt="" style={{ transform: 'scale(0.5)' }} />
+                <p className="ms-2">{texts[show]}</p>
             </div>
             <img src={giare} alt="" />
         </div>

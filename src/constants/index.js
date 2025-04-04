@@ -66,72 +66,14 @@ export const listCate = [
 export const products = [
     {
         id: 1,
-        type: 'Điện máy - điện lạnh',
+        // type: 'Điện máy - điện lạnh',
         name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
         price: 6400000,
-        imgs: [images.sanpham4, images.sanpham2],
-        discount: 7,
+        imgs: ['image-1743488428838.jpeg'],
+        // discount: 7,
         slug: 'tu-dong-mat',
     },
-    {
-        id: 2,
-        type: 'Điện máy - điện lạnh',
-        name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
-        price: 6400000,
-        imgs: [images.sanpham2],
-        slug: 'alaka',
-    },
-    {
-        id: 2,
-        type: 'Điện máy - điện lạnh',
-        name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
-        price: 6400000,
-        imgs: [images.sanpham2],
-        slug: 'alaka',
-    },
-    {
-        id: 2,
-        type: 'Điện máy - điện lạnh',
-        name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
-        price: 6400000,
-        imgs: [images.sanpham2],
-        slug: 'alaka',
-    },
-    {
-        id: 2,
-        type: 'Điện máy - điện lạnh',
-        name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
-        price: 6400000,
-        imgs: [images.sanpham2],
-        slug: 'alaka',
-    },
-    {
-        id: 2,
-        type: 'Điện máy - điện lạnh',
-        name: 'TỦ ĐÔNG MÁT ALASKA 2 CÁNH NẮP DỠ FCA-4600N (450 LÍT)',
-        price: 6400000,
-        imgs: [images.sanpham2],
-        slug: 'alaka',
-    },
 ];
-
-export const responsive = {
-    desktop: {
-        breakpoint: { max: 3000, min: 1024 },
-        items: 5,
-        slidesToSlide: 5, // optional, default to 1.
-    },
-    tablet: {
-        breakpoint: { max: 1024, min: 768 },
-        items: 3,
-        slidesToSlide: 3, // optional, default to 1.
-    },
-    mobile: {
-        breakpoint: { max: 767, min: 464 },
-        items: 2,
-        slidesToSlide: 1, // optional, default to 1.
-    },
-};
 
 export const priceRange = [
     '1 triệu - 10 triệu',

@@ -21,9 +21,9 @@ const FeaturedCategories = () => {
         <div className="fetucate mt-4">
             <h5>Danh mục nổi bật</h5>
             <div className="fetucate-list mt-4">
-                {visibleList.map((item, index) => (
-                    <Link to={`/${item.slug}`} className="link-no-underline">
-                        <div key={index} className="fetucate-item">
+                {visibleList.map((item) => (
+                    <Link key={item.id} to={`/shop/${item.slug}`} className="link-no-underline">
+                        <div className="fetucate-item">
                             <img
                                 src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
                                 alt=""

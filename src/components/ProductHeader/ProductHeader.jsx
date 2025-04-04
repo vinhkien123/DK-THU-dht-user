@@ -14,11 +14,20 @@ import { parseImages } from '~/utils/parseImages';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { updateDiscount } from '~/utils/updateDiscount';
 import { successToast } from '~/utils/successToast';
+import 'react-inner-image-zoom/lib/styles.min.css';
+import InnerImageZoom from 'react-inner-image-zoom';
+import Carousel from 'react-multi-carousel';
+import 'react-multi-carousel/lib/styles.css';
+import ModalImage from 'react-modal-image';
+import { responsive } from '~/utils/responsive';
+import AliceCarousel from 'react-alice-carousel';
+import 'react-alice-carousel/lib/alice-carousel.css';
 
 const ProductHeader = ({ product, count, onMinus, onPlus }) => {
     const [contactInfo, setContactInfo] = useState(false);
     const dispatch = useDispatch();
-    // console.log(product);
+    const [selectImg, setSelectImg] = useState(0);
+    console.log(selectImg);
 
     const handleAddCart = () => {
         dispatch(
@@ -31,23 +40,35 @@ const ProductHeader = ({ product, count, onMinus, onPlus }) => {
         successToast('Sản phẩm đã được thêm vào giỏ hàng');
     };
 
+    // const imgs = parseImages(product.imgs);
+
     return (
         <div className="product-main common-div">
             <div className="image-grid">
-                <img
-                    src={`${API_CONFIG.IMAGE_URL}/${parseImages(product.imgs)[0]}`}
+                {/* <ModalImage
+                    small={`${API_CONFIG.IMAGE_URL}/${
+                        ['image-1743488428838.jpeg', 'image-1743238240723.png'][selectImg]
+                        }`}
+                        large={`${API_CONFIG.IMAGE_URL}/${
+                        ['image-1743488428838.jpeg', 'image-1743238240723.png'][selectImg]
+                        }`}
                     alt=""
-                    style={{ width: '90%', height: 'auto', objectFit: 'contain', margin: 'auto' }}
+                    /> */}
+                <InnerImageZoom
+                    src={`${API_CONFIG.IMAGE_URL}/${parseImages(product.imgs)[selectImg]}`}
+                    alt=""
+                    style={{ width: '100%', height: 'auto', objectFit: 'contain', margin: 'auto' }}
                 />
                 <div className="list-image">
-                    {parseImages(product.imgs).map((item, index) => (
-                        <img
-                            key={index}
-                            src={`${API_CONFIG.IMAGE_URL}/${item}`}
-                            alt=""
-                            style={{ width: '100px', height: 'auto', objectFit: 'cover' }}
-                        />
-                    ))}
+                    {/* <Carousel responsive={responsive(4, 3, 2)} swipeable={true} draggable={true} infinite={false}>
+                        {parseImages(product.imgs).map((item, index) => (
+                            <div className="img-div" onClick={() => setSelectImg(index)}>
+                                <img key={index} src={`${API_CONFIG.IMAGE_URL}/${item}`} alt="" className="item-img" />
+                                {selectImg !== index && <div className="overlay"></div>}
+                            </div>
+                        ))}
+                    </Carousel> */}
+                    {/* <AliceCarousel mouseTracking items={parseImages(product.imgs)} /> */}
                 </div>
             </div>
             <div className="general-info">
@@ -97,7 +118,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus }) => {
                 <div className="mt-4" style={{ fontSize: '1.2rem' }}>
                     <span>Trạng thái:</span>
                     <span style={{ marginLeft: '20px', color: 'rgb(247, 47, 47)' }}>
-                        {product.stock > 0 ? 'Còn hàng' : 'Hết hàng'}
+                        {product.stock > 0 ? `Còn ${product.stock} sản phẩm có sẵn` : 'Hết hàng'}
                     </span>
                 </div>
                 <div className="mt-4" style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>

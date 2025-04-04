@@ -11,6 +11,8 @@ import PurchaseHistoryPage from '~/pages/PurchaseHistoryPage/PurchaseHistoryPage
 import ViewedPage from '~/pages/ViewedPage/ViewedPage';
 import DiscountPage from '~/pages/DiscountPage/DiscountPage';
 import LookUpPage from '~/pages/LookUpPage/LookUpPage';
+import WarrantyCenter from '~/pages/WarrantyCenter/WarrantyCenter';
+import NotFoundPage from '~/pages/NotFoundPage/NotFoundPage';
 
 const routes = [
     {
@@ -26,7 +28,7 @@ const routes = [
         component: CartPage,
     },
     {
-        path: '/:slug',
+        path: '/shop/:slug',
         component: CategoryPage,
     },
     {
@@ -74,6 +76,14 @@ const routes = [
         path: '/account/look-up-orders',
         component: LookUpPage,
         account: true,
+    },
+    {
+        path: '/warranty-center',
+        component: WarrantyCenter,
+    },
+    {
+        path: '/*',
+        component: NotFoundPage,
     },
 ];
 

@@ -5,7 +5,7 @@ const LookUpPage = () => {
     return (
         <div className="lookup-div">
             <h5>Tra cứu đơn hàng</h5>
-            <div className="crossbar mt-3"></div>
+            <hr />
             <p className='text'>
                 Để theo dõi đơn hàng của bạn xin vui lòng nhập ID đơn hàng của bạn vào ô dưới đây và nhấn nút "Theo
                 dõi". ID đơn hàng đã được gửi cho bạn qua biên lai và qua email xác nhận mà bạn nhận được.

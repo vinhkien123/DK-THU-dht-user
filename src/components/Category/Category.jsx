@@ -17,7 +17,7 @@ const Category = ({ onHover, subCategories, mouseLeave }) => {
         <div>
             <ul className="cate-list">
                 {categories.map((item, index) => (
-                    <Link key={index} to={`/${item.slug}`} style={{ textDecoration: 'none' }}>
+                    <Link key={index} to={`/shop/${item.slug}`} style={{ textDecoration: 'none' }}>
                         <li
                             className={`cate-item ${hover === item.name && mouseLeave ? 'select' : ''}`}
                             onMouseEnter={() => {

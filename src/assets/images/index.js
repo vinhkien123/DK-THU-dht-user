@@ -42,8 +42,14 @@ import shipping from './Shipping-SAKI.webp';
 import uytin from './dich-vu-uy-tin-icon.webp';
 import mess from './messenger-icon.webp';
 import zalo2 from './zalo-icon.webp';
+import gift from './gift.webp';
+import fs_vang from './fs-vang.webp';
+import icon_daxem from './icon-da-xem.webp';
 
 const images = {
+    icon_daxem,
+    fs_vang,
+    gift,
     mess,
     zalo2,
     tools,

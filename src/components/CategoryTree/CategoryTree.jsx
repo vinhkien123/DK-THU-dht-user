@@ -23,7 +23,7 @@ const CategoryTree = ({ onMouseEnter, onMouseLeave }) => {
                     <div className="subcate-div">
                         {sub.map((item) => (
                             <div key={item.id}>
-                                <Link to={`/${item.slug}`} className="link-no-underline">
+                                <Link to={`/shop/${item.slug}`} className="link-no-underline">
                                     <p>{item.name}</p>
                                 </Link>
                             </div>

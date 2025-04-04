@@ -8,8 +8,10 @@ import { AxiosError } from 'axios';
 
 const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     const navigate = useNavigate();
-    const [products, setProducts] = useState([]);
     const [number, setNumber] = useState(5);
+    const [products, setProducts] = useState([]);
+    console.log(products);
+    
 
     useEffect(() => {
         const fetch = async () => {
@@ -31,13 +33,15 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
             let limit = widthDiv >= 1024 ? 5 : widthDiv >= 740 ? 3 : 2;
             setNumber(limit);
         };
+
+        handleResize();
         window.addEventListener('resize', handleResize);
 
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     const handleAll = () => {
-        navigate(`/${categorySlug}`);
+        navigate(`/shop/${categorySlug}`);
     };
 
     return (

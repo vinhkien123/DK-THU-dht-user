@@ -80,6 +80,10 @@ div {
     position: fixed;
     opacity: 0;
     visibility: hidden;
+    left: 0;
+    right: 0;
+    background-color: white;
+    box-shadow: -1px 0 5px rgba(0, 0, 0, 0.2);
 
     &.show {
         transform: translateY(0);
@@ -201,12 +205,13 @@ div {
             .item-div {
                 margin-top: 15px;
                 background-color: white;
-                padding: 10px;
+                padding: 0 10px;
                 box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
                 border-radius: 3px;
                 flex-direction: column;
                 display: flex;
                 gap: 10px;
+                cursor: default;
 
                 .item {
                     text-decoration: none;
@@ -306,13 +311,22 @@ div {
         &:hover {
             background-color: rgb(227, 227, 227);
         }
+
+        .arrow {
+            transform: rotate(0);
+            transition: transform 0.3s ease-in-out;
+
+            &.up {
+                transform: rotate(-180deg);
+            }
+        }
     }
 
     .item-child {
         max-height: 0;
-        visibility: hidden;
-        opacity: 0;
-        transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        overflow: hidden;
+        // opacity: 0;
+        transition: max-height 0.3s ease-in-out;
         padding: 0 20px;
 
         .link {
@@ -321,11 +335,16 @@ div {
         }
 
         &.show {
-            opacity: 1;
+            // opacity: 1;
             max-height: 200px;
-            visibility: visible;
+            overflow: visible;
         }
     }
+}
+
+.link-down {
+    text-decoration: none;
+    color: gray;
 }
 
 @media (max-width: 1023px) {
@@ -509,6 +528,7 @@ input:focus {
 
 .flash-sale-div {
     background-color: white;
+    margin-top: 10px;
 
     .header-sale {
         background-color: var(--primary);
@@ -545,31 +565,31 @@ input:focus {
     //     justify-content: space-between;
 
     // }
-    .carousel {
-        position: relative;
-        width: 100%;
-        overflow: hidden;
+    // .carousel {
+    //     position: relative;
+    //     width: 100%;
+    //     overflow: hidden;
 
-        .carousel-track {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
+    //     .carousel-track {
+    //         display: flex;
+    //         transition: transform 0.5s ease-in-out;
+    //     }
 
-        .icon-slide {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 1px solid gray;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 10;
-            cursor: pointer;
-        }
-    }
+    //     .icon-slide {
+    //         width: 30px;
+    //         height: 30px;
+    //         border-radius: 50%;
+    //         border: 1px solid gray;
+    //         display: flex;
+    //         justify-content: center;
+    //         align-items: center;
+    //         position: absolute;
+    //         top: 50%;
+    //         transform: translateY(-50%);
+    //         z-index: 10;
+    //         cursor: pointer;
+    //     }
+    // }
 }
 
 .product-item {
@@ -582,6 +602,7 @@ input:focus {
     cursor: pointer;
     border: 1px solid transparent;
     height: 100%;
+    position: relative;
 
     .banner-dis {
         position: absolute;
@@ -589,8 +610,8 @@ input:focus {
         border-radius: 20px;
         background-color: rgb(231, 165, 41);
         color: white;
-        right: 10px;
-        top: 10px;
+        right: 5px;
+        top: 5px;
     }
 }
 
@@ -645,23 +666,46 @@ input:focus {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    width: 100%;
     // align-items: flex-start;
 
     .image-grid {
         flex: 3;
+        width: 100%;
         display: flex;
         align-self: flex-start;
         flex-direction: column;
         justify-content: flex-start;
+        padding: 0 10px;
+        width: 100%;
 
         .list-image {
-            margin: auto;
-            width: 90%;
-            display: flex;
-            justify-content: flex-start;
-            gap: 10px;
+            flex: 1;
+            // max-width: 100%;
+            // width: fit-content;
             margin-top: 20px;
-            align-self: flex-start;
+            z-index: 12;
+
+            .img-div {
+                position: relative;
+                // width: fit-content;
+                cursor: pointer;
+
+                .item-img {
+                    width: 100px;
+                    height: 100px;
+                }
+
+                .overlay {
+                    content: none;
+                    width: 100%;
+                    height: 100%;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    background-color: #ffffffa8;
+                }
+            }
         }
     }
 
@@ -1346,6 +1390,7 @@ input:focus {
     display: grid;
     grid-template-columns: 1fr 4fr;
     gap: 10px;
+    margin-top: 10px;
 
     .sidebar {
         background-color: white;
@@ -1837,7 +1882,7 @@ input:focus {
         flex-direction: column;
 
         .text {
-            max-height: 100px;
+            max-height: 200px;
             overflow: hidden;
             transition: max-height 0.3s ease-in-out;
 
@@ -1929,5 +1974,61 @@ input:focus {
         .product-detail-footer {
             grid-template-columns: 1fr;
         }
+    }
+}
+
+.found-div {
+    // height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    margin: 10px 0;
+    gap: 20px;
+
+    .title {
+        font-size: 6rem;
+        font-weight: 800;
+        color: gray;
+    }
+}
+
+.list-viewed {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.list-viewed-page {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 739px) {
+    .list-viewed,
+    .list-viewed-page {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 740px) and (max-width: 1023px) {
+    .list-viewed,
+    .list-viewed-page {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.trash-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background-color: #e8e8e8;
+    border-radius: 3px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--button-color);
+        color: white;
     }
 }

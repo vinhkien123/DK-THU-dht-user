@@ -1,12 +1,14 @@
 import { faCreditCard, faHeadset } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import Comment from '~/components/Comment/Comment';
 import CounterButton from '~/components/CounterButton/CounterButton';
 import ProductHeader from '~/components/ProductHeader/ProductHeader';
 import ProductInformation from '~/components/ProductInformation/ProductInformation';
 import { getProductDetail } from '~/services/ProductService';
+import { addToViewed } from '~/store/slices/ViewedSlices';
 import { currencyFormat } from '~/utils/currencyFormat';
 
 const ProductPage = () => {
@@ -15,6 +17,7 @@ const ProductPage = () => {
     const [product, setProduct] = useState(null);
     // const [sticky, setSticky] = useState(false);
     const { id } = useParams();
+    const dispatch = useDispatch();
 
     const handleMinus = () => {
         count > 1 && setCount((pre) => pre - 1);
@@ -23,6 +26,10 @@ const ProductPage = () => {
     const handlePlus = () => {
         setCount((pre) => pre + 1);
     };
+
+    useEffect(() => {
+        product !== null && dispatch(addToViewed(product));
+    }, [dispatch, product]);
 
     useEffect(() => {
         const toggleVisibility = () => {
