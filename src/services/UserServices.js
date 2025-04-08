@@ -1,0 +1,41 @@
+import axiosInstance from '~/apis/axiosConfig';
+
+export const getProvinces = async () => {
+    try {
+        const response = await axiosInstance.get(`/user/provinces`);
+        return response.data.data;
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+export const getDistricts = async (provinceId) => {
+    try {
+        const response = await axiosInstance.get(`/user/districts?provinceId=${provinceId}`);
+        return response.data.data;
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+export const getWards = async (provinceId, districtId) => {
+    try {
+        const response = await axiosInstance.get(`/user/wards?provinceId=${provinceId}&districtId=${districtId}`);
+        return response.data.data;
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+export const uploadAvatar = async (formData, token) => {
+    try {
+        await axiosInstance.post(`/user/uploadAvatar`, formData, {
+            headers: {
+                authorization: `Bearer ${token}`,
+                'content-type': 'multipart/form-data',
+            },
+        });
+    } catch (error) {
+        console.log(error);
+    }
+};

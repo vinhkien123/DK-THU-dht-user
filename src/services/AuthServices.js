@@ -7,7 +7,7 @@ export const register = async (user, navigate) => {
     try {
         const response = await axiosInstance.post(`/user/signup`, user);
         successToast(response.data.message);
-        navigate('/dang-nhap');
+        navigate('/sign-in', { replace: true });
     } catch (error) {
         showToast(error.response.data.message, 'error');
         console.log(error);
@@ -17,9 +17,9 @@ export const register = async (user, navigate) => {
 export const login = async (user, dispatch, navigate) => {
     try {
         const response = await axiosInstance.post(`/user/login`, user);
-        const { id, email, phone, full_name, token } = response.data.data;
-        dispatch(loginSuccess({ id, email, phone, full_name, token }));
-        navigate('/');
+        const { id, email, phone, full_name, token, avatar } = response.data.data;
+        dispatch(loginSuccess({ id, email, phone, full_name, token, avatar }));
+        navigate('/', { replace: true });
     } catch (error) {
         showToast(error.response.data.message, 'error');
         console.log(error);

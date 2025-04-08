@@ -95,7 +95,7 @@ const AuthForm = ({ mode }) => {
                             </div>
                             <p className="text-center mt-2">
                                 Bạn chưa có tài khoản?
-                                <Link to={'/dang-ky'} className="ms-2">
+                                <Link to={'/sign-up'} className="ms-2">
                                     Đăng ký
                                 </Link>
                             </p>
@@ -168,7 +168,7 @@ const AuthForm = ({ mode }) => {
                             </div>
                             <p className="text-center mt-2">
                                 Bạn đã có tài khoản?
-                                <Link to={'/dang-nhap'} className="ms-2">
+                                <Link to={'/sign-in'} className="ms-2">
                                     Đăng nhập
                                 </Link>
                             </p>

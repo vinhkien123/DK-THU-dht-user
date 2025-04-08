@@ -3,7 +3,7 @@ import { API_CONFIG } from '~/configs/apiConfig';
 
 const axiosInstance = axios.create({
     baseURL: API_CONFIG.BACKEND_URL,
-    timeout: 5000,
+    timeout: 100000,
     headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',

@@ -4,12 +4,14 @@ import { sidebarItem } from '~/constants';
 import { IoIosArrowUp } from 'react-icons/io';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { alert } from '~/utils/alert';
-import Swal from 'sweetalert2';
+import { useDispatch } from 'react-redux';
+import { logoutAccount } from '~/store/slices/authSlices';
+import { successToast } from '~/utils/successToast';
 
 const AccountLayout = ({ children }) => {
     const navigate = useNavigate();
     const location = useLocation();
-
+    const dispatch = useDispatch();
     const [show, setShow] = useState(false);
 
     const currentPath = location.pathname.replace('/account', '');
@@ -19,17 +21,22 @@ const AccountLayout = ({ children }) => {
             navigate(`/account${link}`);
         } else {
             const result = await alert('Bạn có chắc chắn đăng xuất?');
-            
+
             if (result.isConfirmed) {
-                Swal.fire('Saved!', '', 'success');
+                dispatch(logoutAccount());
+                successToast('Đã đăng xuất!');
             }
         }
+    };
+
+    const handleProfile = () => {
+        navigate('/account');
     };
 
     return (
         <div className="account-div">
             <div className="sidebar">
-                <div className="menu-item first">
+                <div className="menu-item first" onClick={handleProfile}>
                     <img className="avatar" src={images.avatar} alt="" />
                     <p>thu</p>
                 </div>
@@ -70,10 +77,10 @@ const AccountLayout = ({ children }) => {
                                 <div className="item-first">
                                     <img
                                         className="icon-menu"
-                                        src={sidebarItem[sidebarItem.findIndex((i) => i.link === currentPath)].icon}
+                                        src={sidebarItem[sidebarItem.findIndex((i) => i.link === currentPath)]?.icon}
                                         alt=""
                                     />
-                                    <p>{sidebarItem[sidebarItem.findIndex((i) => i.link === currentPath)].name}</p>
+                                    <p>{sidebarItem[sidebarItem.findIndex((i) => i.link === currentPath)]?.name}</p>
                                 </div>
                                 <IoIosArrowUp className="arrow" />
                             </div>

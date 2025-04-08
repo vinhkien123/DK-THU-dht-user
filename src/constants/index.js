@@ -117,6 +117,11 @@ export const sidebarItem = [
         link: '/look-up-orders',
     },
     {
+        icon: images.pass,
+        name: 'Đổi mật khẩu',
+        link: '/change-password',
+    },
+    {
         icon: images.dangxuat,
         name: 'Đăng xuất',
         link: null,

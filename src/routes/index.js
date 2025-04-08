@@ -13,8 +13,10 @@ import DiscountPage from '~/pages/DiscountPage/DiscountPage';
 import LookUpPage from '~/pages/LookUpPage/LookUpPage';
 import WarrantyCenter from '~/pages/WarrantyCenter/WarrantyCenter';
 import NotFoundPage from '~/pages/NotFoundPage/NotFoundPage';
+import ProfilePage from '~/pages/ProfilePage/ProfilePage';
+import PasswordPage from '~/pages/PasswordPage/PasswordPage';
 
-const routes = [
+const publicRoutes = [
     {
         path: '/',
         component: HomePage,
@@ -36,17 +38,29 @@ const routes = [
         component: PayPage,
     },
     {
-        path: '/dang-nhap',
+        path: '/sign-in',
         component: LoginPage,
     },
     {
-        path: '/dang-ky',
+        path: '/sign-up',
         component: RegisterPage,
     },
     // {
     //     path: '/account/*',
     //     component: AccountFormat,
     // },
+
+    {
+        path: '/warranty-center',
+        component: WarrantyCenter,
+    },
+    {
+        path: '/*',
+        component: NotFoundPage,
+    },
+];
+
+const privateRoutes = [
     {
         path: '/account/edit-account',
         component: EditAccountPage,
@@ -78,13 +92,15 @@ const routes = [
         account: true,
     },
     {
-        path: '/warranty-center',
-        component: WarrantyCenter,
+        path: '/account/change-password',
+        component: PasswordPage,
+        account: true,
     },
     {
-        path: '/*',
-        component: NotFoundPage,
+        path: '/account',
+        component: ProfilePage,
+        account: true,
     },
 ];
 
-export { routes };
+export { publicRoutes, privateRoutes };

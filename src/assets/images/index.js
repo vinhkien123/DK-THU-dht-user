@@ -45,8 +45,21 @@ import zalo2 from './zalo-icon.webp';
 import gift from './gift.webp';
 import fs_vang from './fs-vang.webp';
 import icon_daxem from './icon-da-xem.webp';
+import dht from './FeDWYaqz915dkX48YfVV.jpg';
+import tietkiem from './vitietkiem.jpg';
+import tieudung from './vitieudung.jpg';
+import hoahong from './vihoahong.jpg';
+import hoahongchuanhan from './hoahongchuanhan.jpg';
+import doanhsohethong from './doanhsohethong.jpg';
+import pass from './password.svg';
 
 const images = {
+    dht,
+    hoahongchuanhan,
+    doanhsohethong,
+    hoahong,
+    tieudung,
+    tietkiem,
     icon_daxem,
     fs_vang,
     gift,
@@ -67,6 +80,7 @@ const images = {
     magiam,
     tracuu,
     dangxuat,
+    pass,
     cate1,
     cate2,
     cate3,

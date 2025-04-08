@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import Help from '~/components/Help/Help';
 import Hotline from '../Hotline/Hotline';
+import { API_CONFIG } from '~/configs/apiConfig';
 
 const Navbar = () => {
     const lengthCart = useSelector((state) => state.cart.lengthCart);
@@ -58,8 +59,16 @@ const Navbar = () => {
                     </div>
                 </li>
                 <li>
-                    <Link to={user === null ? '/dang-nhap' : '/account/edit-account'} className="link-no-underline">
-                        <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
+                    <Link to={user === null ? '/sign-in' : '/account'} className="link-no-underline">
+                        {user?.avatar ? (
+                            <img
+                                src={`${API_CONFIG.AVATAR_URL}/${user.avatar}`}
+                                style={{ width: '35px', height: '35px', borderRadius: '50%', objectFit: 'cover' }}
+                                alt=""
+                            />
+                        ) : (
+                            <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
+                        )}
                         <b className="mb-0 ms-2 text-white">{user !== null ? user.full_name : 'Đăng nhập'}</b>
                     </Link>
                 </li>
