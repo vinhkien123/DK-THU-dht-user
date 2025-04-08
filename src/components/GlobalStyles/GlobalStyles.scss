@@ -664,59 +664,87 @@ input:focus {
 
 .product-main {
     display: flex;
-    flex-wrap: wrap;
+    // flex-wrap: wrap;
     gap: 10px;
     width: 100%;
     // align-items: flex-start;
 
-    .image-grid {
-        flex: 3;
-        width: 100%;
-        display: flex;
-        align-self: flex-start;
-        flex-direction: column;
-        justify-content: flex-start;
-        padding: 0 10px;
-        width: 100%;
+    .product-main-1 {
+        width: 40%;
 
-        .list-image {
-            flex: 1;
-            // max-width: 100%;
-            // width: fit-content;
-            margin-top: 20px;
-            z-index: 12;
+        .image-grid {
+            // flex: 3;
+            width: 100%;
+            display: flex;
+            align-self: flex-start;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 0 10px;
+            max-width: 100%;
+            // height: 700px;
+            gap: 20px;
 
-            .img-div {
-                position: relative;
-                // width: fit-content;
-                cursor: pointer;
-
-                .item-img {
-                    width: 100px;
-                    height: 100px;
+            .img-zoom {
+                .swiper-button-next,
+                .swiper-button-prev {
+                    background: rgba(255, 255, 255, 0.479);
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
                 }
 
-                .overlay {
-                    content: none;
-                    width: 100%;
-                    height: 100%;
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    background-color: #ffffffa8;
+                .swiper-button-next:after,
+                .swiper-button-prev:after {
+                    color: #212121;
+                    font-size: 1.25rem;
+                }
+            }
+
+            .list-image {
+                flex: 1;
+                z-index: 5;
+                // width: auto;
+
+                .list-1 {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 15px;
+
+                    .img-div {
+                        position: relative;
+                        // width: fit-content;
+                        cursor: pointer;
+
+                        .item-img {
+                            width: 100px;
+                            height: 100px;
+                        }
+
+                        .overlay {
+                            content: none;
+                            width: 100%;
+                            height: 100%;
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            background-color: #ffffffa8;
+                        }
+                    }
                 }
             }
         }
     }
 
     .general-info {
-        flex: 3;
+        // flex: 3;
+        width: 45%;
         // padding: 0 10px;
     }
 
     .useful-info {
         background-color: #fafafa;
-        flex: 1;
+        // flex: 1;
+        width: 15%;
         padding: 10px;
         height: fit-content;
 
@@ -732,6 +760,13 @@ input:focus {
 @media (max-width: 1023px) {
     .product-main {
         flex-direction: column;
+        width: 100%;
+
+        .product-main-1,
+        .general-info,
+        .useful-info {
+            width: 100%;
+        }
     }
 }
 
@@ -957,6 +992,7 @@ input:focus {
     text-align: center;
     font-size: 1.2rem;
     // margin-top: 20px;
+    border: none;
 }
 
 .sign-div {
@@ -1165,6 +1201,7 @@ input:focus {
     border: 0.1px solid rgb(208, 208, 208);
     padding: 8px 15px;
     outline: none;
+    width: 100%;
 }
 
 .input-decor:focus {
@@ -1195,9 +1232,15 @@ input:focus {
             margin-bottom: 20px !important;
         }
 
-        input {
-            margin-bottom: 20px;
-            width: 100%;
+        // .input-decor {
+        //     margin-bottom: 20px;
+        //     width: 100%;
+        // }
+
+        .input-div {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
         .pass-link {
@@ -1208,6 +1251,10 @@ input:focus {
             .link-no-underline {
                 margin-left: auto;
             }
+        }
+
+        .button-pay {
+            width: 100%;
         }
     }
 }
@@ -1611,125 +1658,156 @@ input:focus {
     }
 }
 
-.contact-button-div {
+.contact-button {
     position: fixed;
     left: 30px;
     bottom: 30px;
-    background-color: var(--button-color);
-    border-radius: 50%;
-    height: 70px;
-    width: 70px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    animation: contactButton infinite 1s ease-in-out;
-    z-index: 11;
+    // width: fit-content;
+    // height: fit-content;
 
-    .contact-button {
+    .contact-button-2 {
         position: relative;
-        width: 100%;
-        height: 100%;
+        // height: 100%;
 
-        .contact-inside {
-            // transform: translate(50%, 50%);
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        .animation-loang {
+            content: none;
+            background-color: var(--button-color);
+            border-radius: 50%;
+            height: 70px;
+            width: 70px;
             position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            top: 0;
+            animation: loang infinite 2s ease-in-out;
+        }
 
-            b {
-                font-size: 0.8rem;
-                color: white;
-            }
-
-            &.call-now {
+        @keyframes loang {
+            0% {
                 opacity: 0;
-                transform: scale(0);
-                transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
-
-                &.show-call {
-                    opacity: 1;
-                    transform: scale(1);
-                }
+                transform: scale(1);
+            }
+            20% {
+                opacity: 0.1;
+                transform: scale(1.1);
+            }
+            30% {
+                opacity: 0.2;
+                transform: scale(1.2);
+            }
+            60% {
+                opacity: 0.05;
+                transform: scale(1.3);
+            }
+            80% {
+                opacity: 0;
+                transform: scale(1.4);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1);
             }
         }
 
-        .circle {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 45px;
-            height: 45px;
+        .contact-button-div {
+            background-color: var(--button-color);
             border-radius: 50%;
-            background-color: transparent;
+            height: 70px;
+            width: 70px;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background-color 0.2s ease-in-out;
+            z-index: 11;
+            position: relative;
 
-            &.show-circle {
-                background-color: white;
-            }
-
-            .circle-in {
-                position: relative;
+            .contact-inside {
+                // transform: translate(-50%, -50%);
+                top: 0;
+                left: 0;
                 width: 100%;
                 height: 100%;
+                position: absolute;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
 
-                .circle-in-2 {
-                    position: absolute;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
+                b {
+                    font-size: 0.8rem;
+                    color: white;
+                }
 
-                    .phone-volume {
-                        transform: translateX(-100%);
-                        opacity: 0;
-                        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+                &.call-now {
+                    opacity: 0;
+                    transform: scale(0);
+                    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
 
-                        &.show-phone-volume {
-                            opacity: 1;
-                            transform: translateX(0);
-                        }
+                    &.show-call {
+                        opacity: 1;
+                        transform: scale(1);
                     }
+                }
+            }
 
-                    .phone-android {
-                        transform: translateX(100%);
-                        opacity: 0;
-                        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            .circle {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                background-color: transparent;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                transition: background-color 0.2s ease-in-out;
 
-                        &.show-phone-android {
-                            opacity: 1;
-                            transform: translateX(0);
+                &.show-circle {
+                    background-color: white;
+                }
+
+                .circle-in {
+                    position: relative;
+                    width: 100%;
+                    height: 100%;
+
+                    .circle-in-2 {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+
+                        .phone-volume {
+                            transform: translateX(-100%);
+                            opacity: 0;
+                            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+
+                            &.show-phone-volume {
+                                opacity: 1;
+                                transform: translateX(0);
+                            }
                         }
 
-                        &.hidden-phone-android {
-                            // transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+                        .phone-android {
+                            transform: translateX(100%);
                             opacity: 0;
-                            transform: translateX(-100%);
+                            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+
+                            &.show-phone-android {
+                                opacity: 1;
+                                transform: translateX(0);
+                            }
+
+                            &.hidden-phone-android {
+                                // transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+                                opacity: 0;
+                                transform: translateX(-100%);
+                            }
                         }
                     }
                 }
             }
         }
     }
-
-    // @keyframes contactButton {
-    //     from {
-    //         opacity: 0;
-    //         clip-path: inset(0 0 100% 0);
-    //     }
-    //     to {
-    //         opacity: 1;
-    //         clip-path: inset(0 0 0 0);
-    //     }
-    // }
 }
 
 .lookup-div {
@@ -1920,6 +1998,7 @@ input:focus {
     box-shadow: 0px -1px 4px rgba(0, 0, 0, 0.5);
     overflow: hidden;
     opacity: 0;
+    visibility: hidden;
     transform: translateY(-20px);
     transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
     z-index: 10;
@@ -1954,6 +2033,7 @@ input:focus {
         transform: translateY(0);
         overflow: visible;
         opacity: 1;
+        visibility: visible;
     }
 }
 
@@ -2030,5 +2110,17 @@ input:focus {
     &:hover {
         background-color: var(--button-color);
         color: white;
+    }
+}
+
+.input-password {
+    position: relative;
+
+    .eye-icon {
+        position: absolute;
+        right: 15px;
+        // top: 0;
+        top: 50%;
+        transform: translateY(-50%);
     }
 }

@@ -11,7 +11,7 @@ export const responsive = (desk, tab, mod) => {
             slidesToSlide: tab, // optional, default to 1.
         },
         mobile: {
-            breakpoint: { max: 767, min: 464 },
+            breakpoint: { max: 767, min: 0 },
             items: mod,
             slidesToSlide: mod, // optional, default to 1.
         },

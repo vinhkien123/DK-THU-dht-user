@@ -1,61 +1,180 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { AxiosError } from 'axios';
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
 import images from '~/assets/images';
+import InputPassword from '~/InputPassword/InputPassword';
+import { login, register } from '~/services/AuthServices';
+import { showToast } from '~/utils/showToast';
 
 const AuthForm = ({ mode }) => {
     // const [isLogin, setIsLogin] = useState(mode === 'login');
     const isLogin = mode === 'login';
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const [check, setCheck] = useState(false);
+    const [userRegister, setUserRegister] = useState({
+        name: '',
+        phone: '',
+        email: '',
+        password: '',
+        ref: '',
+        confirmPassword: '',
+    });
+    const [userLogin, setUserLogin] = useState({
+        account: '',
+        password: '',
+    });
+
+    const handleChangeRegister = (e) => {
+        const { name, value } = e.target;
+        setUserRegister((pre) => ({
+            ...pre,
+            [name]: value,
+        }));
+    };
+
+    const handleChangeLogin = (e) => {
+        const { name, value } = e.target;
+        setUserLogin((pre) => ({
+            ...pre,
+            [name]: value,
+        }));
+    };
+
+    const handleRegister = async (e) => {
+        e.preventDefault();
+        const { ref, confirmPassword, ...newData } = userRegister;
+        if (confirmPassword !== userRegister.password) {
+            showToast('Mật khẩu không khớp', 'error');
+        } else {
+            check
+                ? await register(ref === '' ? newData : { ref, newData }, navigate)
+                : showToast('Vui lòng đọc và chấp nhận Chính sách & điều khoản sử dụng', 'error');
+        }
+    };
+
+    const handleLogin = async (e) => {
+        e.preventDefault();
+        await login(userLogin, dispatch, navigate);
+    };
 
     return (
-        <div className="login-div">
-            <img src={images.dangnhap} alt="" />
-            <div className="login-frame">
-                <h5>{isLogin ? 'Đăng nhập' : 'Đăng ký'}</h5>
-                {isLogin ? (
-                    <div>
-                        <input className="input-decor" type="text" placeholder="Tên đăng nhập hoặc email" />
-                        <input className="input-decor" type="password" placeholder="Mật khẩu" />
-                        <div className="pass-link">
-                            <Link className="link-no-underline">Quên mật khẩu?</Link>
-                        </div>
-                        <div className="button-pay">
-                            <p>Đăng nhập</p>
-                        </div>
-                        <p className="text-center mt-5">
-                            Bạn chưa có tài khoản?
-                            <Link to={'/dang-ky'} className="ms-2">
-                                Đăng ký
-                            </Link>
-                        </p>
-                    </div>
-                ) : (
-                    <div>
-                        <input className="input-decor" type="text" placeholder="Nhập tên đăng nhập" />
-                        <input className="input-decor" type="password" placeholder="Nhập mật khẩu" />
-                        <input className="input-decor" type="email" placeholder="Nhập email" />
-                        <input className="input-decor" type="text" placeholder="Nhập mã giới thiệu (Nếu có)" />
-                        <div className="button-pay">
-                            <p>Đăng ký tài khoản</p>
-                        </div>
-                        <p className="text-center mt-5">
-                            Bạn đã có tài khoản?
-                            <Link to={'/dang-nhap'} className="ms-2">
-                                Đăng nhập
-                            </Link>
-                        </p>
-                        <p className="text-center mt-5">
-                            Khi Quý khách "Đăng ký" có nghĩa là đồng ý với{' '}
-                            <Link>các chính sách của SAKIMART.vn.</Link>
-                        </p>
-                    </div>
-                )}
-                {/* <div className="button-pay">
-                    <p>Đăng nhập</p>
+        <div>
+            <ToastContainer style={{ zIndex: 1000 }} />
+            <div className="login-div">
+                <img src={images.dangnhap} alt="" />
+                <div className="login-frame">
+                    <h5>{isLogin ? 'Đăng nhập' : 'Đăng ký'}</h5>
+                    {isLogin ? (
+                        <form onSubmit={handleLogin} className="input-div">
+                            <input
+                                className="input-decor"
+                                name="account"
+                                type="text"
+                                value={userLogin.account}
+                                placeholder="Tài khoản"
+                                onChange={handleChangeLogin}
+                            />
+                            <InputPassword
+                                // className="input-decor"
+                                // type="password"
+                                value={userLogin.password}
+                                name="password"
+                                placeholder="Mật khẩu"
+                                onChange={handleChangeLogin}
+                            />
+                            <div>
+                                <div className="pass-link">
+                                    <Link className="link-no-underline">Quên mật khẩu?</Link>
+                                </div>
+                                <button type="submit" className="button-pay">
+                                    <p>Đăng nhập</p>
+                                </button>
+                            </div>
+                            <p className="text-center mt-2">
+                                Bạn chưa có tài khoản?
+                                <Link to={'/dang-ky'} className="ms-2">
+                                    Đăng ký
+                                </Link>
+                            </p>
+                        </form>
+                    ) : (
+                        <form className="input-div" onSubmit={handleRegister}>
+                            <input
+                                className="input-decor"
+                                value={userRegister.name}
+                                name="name"
+                                type="text"
+                                placeholder="Nhập họ và tên"
+                                onChange={handleChangeRegister}
+                            />
+                            <input
+                                className="input-decor"
+                                value={userRegister.phone}
+                                name="phone"
+                                type="text"
+                                placeholder="Nhập số điện thoại"
+                                onChange={handleChangeRegister}
+                            />
+                            <input
+                                className="input-decor"
+                                name="email"
+                                value={userRegister.email}
+                                type="email"
+                                placeholder="Nhập email"
+                                onChange={handleChangeRegister}
+                            />
+                            <input
+                                className="input-decor"
+                                name="ref"
+                                value={userRegister.ref}
+                                type="text"
+                                placeholder="Nhập mã giới thiệu (Nếu có)"
+                                onChange={handleChangeRegister}
+                            />
+                            <InputPassword
+                                className="input-decor"
+                                value={userRegister.password}
+                                name="password"
+                                type="password"
+                                placeholder="Nhập mật khẩu"
+                                onChange={handleChangeRegister}
+                            />
+                            <InputPassword
+                                className="input-decor"
+                                name="confirmPassword"
+                                value={userRegister.confirmPassword}
+                                type="password"
+                                placeholder="Nhập lại mật khẩu"
+                                onChange={handleChangeRegister}
+                            />
+                            <div>
+                                <div className="d-flex align-items-center gap-2 mb-2">
+                                    <input
+                                        type="checkbox"
+                                        id="check"
+                                        value={check}
+                                        onChange={() => setCheck((pre) => !pre)}
+                                    />
+                                    <label htmlFor="check">
+                                        Tôi đã đọc và đồng ý với <Link>Chính sách & điều khoản sử dụng</Link>
+                                    </label>
+                                </div>
+                                <button type="submit" className="button-pay">
+                                    <p>Đăng ký tài khoản</p>
+                                </button>
+                            </div>
+                            <p className="text-center mt-2">
+                                Bạn đã có tài khoản?
+                                <Link to={'/dang-nhap'} className="ms-2">
+                                    Đăng nhập
+                                </Link>
+                            </p>
+                        </form>
+                    )}
                 </div>
-                <p className="text-center mt-5">
-                    Bạn chưa có tài khoản?
-                    <Link className="ms-2">Đăng ký</Link>
-                </p> */}
             </div>
         </div>
     );

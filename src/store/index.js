@@ -3,17 +3,19 @@ import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, 
 import storage from 'redux-persist/lib/storage';
 import cartReducer from './slices/CartSlices';
 import viewedReducer from './slices/ViewedSlices';
+import authReducer from './slices/authSlices';
 
 const persistConfig = {
     key: 'root',
     version: 1,
     storage,
-    whitelist: ['cart', 'viewed'],
+    whitelist: ['cart', 'viewed', 'auth'],
 };
 
 const rootReducer = combineReducers({
     cart: cartReducer,
-    viewed: viewedReducer
+    viewed: viewedReducer,
+    auth: authReducer
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

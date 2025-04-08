@@ -4,6 +4,7 @@ import { sidebarItem } from '~/constants';
 import { IoIosArrowUp } from 'react-icons/io';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { alert } from '~/utils/alert';
+import Swal from 'sweetalert2';
 
 const AccountLayout = ({ children }) => {
     const navigate = useNavigate();
@@ -13,8 +14,16 @@ const AccountLayout = ({ children }) => {
 
     const currentPath = location.pathname.replace('/account', '');
 
-    const handleSelect = (link) => {
-        link !== null ? navigate(`/account${link}`) : alert('Bạn có chắc chắn đăng xuất?');
+    const handleSelect = async (link) => {
+        if (link !== null) {
+            navigate(`/account${link}`);
+        } else {
+            const result = await alert('Bạn có chắc chắn đăng xuất?');
+            
+            if (result.isConfirmed) {
+                Swal.fire('Saved!', '', 'success');
+            }
+        }
     };
 
     return (

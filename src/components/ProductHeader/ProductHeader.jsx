@@ -22,11 +22,16 @@ import ModalImage from 'react-modal-image';
 import { responsive } from '~/utils/responsive';
 import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { A11y, Navigation } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
 
 const ProductHeader = ({ product, count, onMinus, onPlus }) => {
     const [contactInfo, setContactInfo] = useState(false);
     const dispatch = useDispatch();
-    const [selectImg, setSelectImg] = useState(0);
+    const [selectImg, setSelectImg] = useState(null);
+    const [indexImg, setIndexImg] = useState(0);
     console.log(selectImg);
 
     const handleAddCart = () => {
@@ -40,12 +45,16 @@ const ProductHeader = ({ product, count, onMinus, onPlus }) => {
         successToast('Sản phẩm đã được thêm vào giỏ hàng');
     };
 
+    const slideTo = (index) => {
+        selectImg.slideTo(index, 0);
+        setIndexImg(index);
+    };
+
     // const imgs = parseImages(product.imgs);
 
     return (
         <div className="product-main common-div">
-            <div className="image-grid">
-                {/* <ModalImage
+            {/* <ModalImage
                     small={`${API_CONFIG.IMAGE_URL}/${
                         ['image-1743488428838.jpeg', 'image-1743238240723.png'][selectImg]
                         }`}
@@ -54,21 +63,78 @@ const ProductHeader = ({ product, count, onMinus, onPlus }) => {
                         }`}
                     alt=""
                     /> */}
-                <InnerImageZoom
-                    src={`${API_CONFIG.IMAGE_URL}/${parseImages(product.imgs)[selectImg]}`}
-                    alt=""
-                    style={{ width: '100%', height: 'auto', objectFit: 'contain', margin: 'auto' }}
-                />
-                <div className="list-image">
-                    {/* <Carousel responsive={responsive(4, 3, 2)} swipeable={true} draggable={true} infinite={false}>
-                        {parseImages(product.imgs).map((item, index) => (
-                            <div className="img-div" onClick={() => setSelectImg(index)}>
-                                <img key={index} src={`${API_CONFIG.IMAGE_URL}/${item}`} alt="" className="item-img" />
-                                {selectImg !== index && <div className="overlay"></div>}
-                            </div>
-                        ))}
-                    </Carousel> */}
-                    {/* <AliceCarousel mouseTracking items={parseImages(product.imgs)} /> */}
+            <div className="d-flex justify-content-center product-main-1">
+                <div className="image-grid">
+                    <div className="img-zoom">
+                        {/* <InnerImageZoom
+                        src="/path/to/image-1.jpg"
+                        zoomSrc="/path/to/zoom-image-1.jpg"
+                        fullscreenOnMobile={true}
+                        > */}
+                        <Swiper
+                            onActiveIndexChange={({ realIndex }) => {
+                                setIndexImg(realIndex);
+                            }}
+                            onSwiper={setSelectImg}
+                            modules={[A11y, Navigation]}
+                            navigation={true}
+                        >
+                            {parseImages(product.imgs).map((item, index) => (
+                                <SwiperSlide key={index}>
+                                    <InnerImageZoom
+                                        src={`${API_CONFIG.IMAGE_URL}/${item}`}
+                                        zoomSrc={`${API_CONFIG.IMAGE_URL}/${item}`}
+                                        alt=""
+                                        fullscreenOnMobile={true}
+                                        width={750}
+                                        height={500}
+                                        style={{
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: 'contain',
+                                            display: 'block',
+                                        }}
+                                    />
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+                        {/* <InnerImageZoom
+                            src={`${API_CONFIG.IMAGE_URL}/${parseImages(product.imgs)[selectImg]}`}
+                            alt=""
+                            fullscreenOnMobile={true}
+                            width={750}
+                            height={500}
+                            style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'contain',
+                                display: 'block',
+                            }}
+                        /> */}
+                    </div>
+                    <div className="list-image">
+                        <Carousel
+                            responsive={responsive(4, 5, 3)}
+                            swipeable={true}
+                            draggable={true}
+                            infinite={false}
+                            className="list-1"
+                        >
+                            {/* <div className='list-1'> */}
+                            {parseImages(product.imgs).map((item, index) => (
+                                <div className="img-div carousel" onClick={() => slideTo(index)}>
+                                    <img
+                                        key={index}
+                                        src={`${API_CONFIG.IMAGE_URL}/${item}`}
+                                        alt=""
+                                        className="item-img"
+                                    />
+                                    {indexImg !== index && <div className="overlay"></div>}
+                                </div>
+                            ))}
+                            {/* </div> */}
+                        </Carousel>
+                    </div>
                 </div>
             </div>
             <div className="general-info">

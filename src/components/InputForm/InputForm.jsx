@@ -1,4 +1,5 @@
 import React from 'react';
+import InputPassword from '~/InputPassword/InputPassword';
 
 const InputForm = ({ label, placeholder, className, type }) => {
     return (
@@ -6,7 +7,22 @@ const InputForm = ({ label, placeholder, className, type }) => {
             {label.map((item, index) => (
                 <div className="input-item-column" key={index}>
                     <label htmlFor={`input-${item}`}>{item}</label>
-                    <input type={type[index]} id={`input-${item}`} placeholder={placeholder[index]} className="input-decor" />
+                    {type[index] === 'password' ? (
+                        <div style={{backgroundColor: 'black'}}>
+                            <InputPassword
+                                // type={type[index]}
+                                id={`input-${item}`}
+                                placeholder={placeholder[index]}
+                            />
+                        </div>
+                    ) : (
+                        <input
+                            type={type[index]}
+                            id={`input-${item}`}
+                            placeholder={placeholder[index]}
+                            className="input-decor"
+                        />
+                    )}
                 </div>
             ))}
         </div>

@@ -1,10 +1,7 @@
 import { faCartShopping, faCircleQuestion, faPhone, faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useState } from 'react';
-import { FaHome, FaLightbulb, FaPhone, FaPhoneAlt, FaQuestionCircle } from 'react-icons/fa';
 import { IoIosArrowDown } from 'react-icons/io';
-import { IoSearch, IoTimeSharp } from 'react-icons/io5';
-import { MdEmail } from 'react-icons/md';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import Help from '~/components/Help/Help';
@@ -13,6 +10,7 @@ import Hotline from '../Hotline/Hotline';
 const Navbar = () => {
     const lengthCart = useSelector((state) => state.cart.lengthCart);
     const [show, setShow] = useState(null);
+    const user = useSelector((state) => state.auth.user);
 
     const handleShow = (select) => {
         setShow(select);
@@ -60,9 +58,9 @@ const Navbar = () => {
                     </div>
                 </li>
                 <li>
-                    <Link to={'/dang-nhap'} className="link-no-underline">
+                    <Link to={user === null ? '/dang-nhap' : '/account/edit-account'} className="link-no-underline">
                         <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
-                        <b className="mb-0 ms-2 text-white">Đăng nhập</b>
+                        <b className="mb-0 ms-2 text-white">{user !== null ? user.full_name : 'Đăng nhập'}</b>
                     </Link>
                 </li>
                 <li>
