@@ -10,8 +10,7 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     const navigate = useNavigate();
     const [number, setNumber] = useState(5);
     const [products, setProducts] = useState([]);
-    console.log(products);
-    
+    // console.log(products);
 
     useEffect(() => {
         const fetch = async () => {

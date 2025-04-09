@@ -1,4 +1,5 @@
 import React from 'react';
+import { numberWithDots } from '~/utils/numberWithDots';
 
 const WalletItem = ({ img, point, name }) => {
     return (
@@ -7,7 +8,7 @@ const WalletItem = ({ img, point, name }) => {
                 <img src={img} alt="" />
             </div>
             <div className="info-text">
-                <h4>{point} điểm</h4>
+                <h5>{numberWithDots(point)} điểm</h5>
                 <p>{name}</p>
             </div>
         </div>

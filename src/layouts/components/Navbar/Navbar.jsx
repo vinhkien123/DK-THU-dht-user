@@ -3,15 +3,17 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useState } from 'react';
 import { IoIosArrowDown } from 'react-icons/io';
 import { useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
-import Help from '~/components/Help/Help';
+import { Link, useNavigate } from 'react-router-dom';
 import Hotline from '../Hotline/Hotline';
 import { API_CONFIG } from '~/configs/apiConfig';
+import AccountItem from '../AccountItem/AccountItem';
+import Help from '../Help/Help';
 
 const Navbar = () => {
     const lengthCart = useSelector((state) => state.cart.lengthCart);
     const [show, setShow] = useState(null);
     const user = useSelector((state) => state.auth.user);
+    const navigate = useNavigate();
 
     const handleShow = (select) => {
         setShow(select);
@@ -19,6 +21,10 @@ const Navbar = () => {
 
     const handleClose = () => {
         setShow(null);
+    };
+
+    const handleLogin = () => {
+        navigate('/sign-in');
     };
 
     return (
@@ -58,9 +64,13 @@ const Navbar = () => {
                         </div>
                     </div>
                 </li>
-                <li>
-                    <Link to={user === null ? '/sign-in' : '/account'} className="link-no-underline">
-                        {user?.avatar ? (
+                <li
+                    onMouseEnter={() => user.token !== null && handleShow('account')}
+                    onMouseLeave={() => user.token !== null && handleClose()}
+                    style={user.token !== null ? { position: 'relative' } : undefined}
+                >
+                    <div onClick={() => user.token === null && handleLogin()} className="link-no-underline">
+                        {user.avatar !== null ? (
                             <img
                                 src={`${API_CONFIG.AVATAR_URL}/${user.avatar}`}
                                 style={{ width: '35px', height: '35px', borderRadius: '50%', objectFit: 'cover' }}
@@ -69,8 +79,19 @@ const Navbar = () => {
                         ) : (
                             <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
                         )}
-                        <b className="mb-0 ms-2 text-white">{user !== null ? user.full_name : 'Đăng nhập'}</b>
-                    </Link>
+                        <b className="mb-0 mx-2 text-white">{user.full_name !== null ? user.full_name : 'Đăng nhập'}</b>
+                        {user.token !== null && <IoIosArrowDown color="white" className="icon" />}
+                        {user.token !== null && (
+                            <div className={`dropdown ${show === 'account' ? 'show' : ''}`}>
+                                <div className="drop2">
+                                    <div className="corner"></div>
+                                    <div className="item-div">
+                                        <AccountItem />
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </li>
                 <li>
                     <Link to={'/gio-hang'} className="link-no-underline d-flex">

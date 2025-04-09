@@ -36,3 +36,29 @@ export const profile = async (token) => {
         console.log(error);
     }
 };
+
+export const updateInfo = async (token, info) => {
+    try {
+        const response = await axiosInstance.post(`/user/updateInfo`, info, {
+            headers: { authorization: `Bearer ${token}` },
+        });
+        successToast('Cập nhật thông tin thành công!');
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const changePassword = async (token, data) => {
+    try {
+        const response = await axiosInstance.post(`/user/changePassword`, data, {
+            headers: { authorization: `Bearer ${token}` },
+        });
+        successToast('Đổi mật khẩu thành công!');
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};

@@ -9,6 +9,7 @@ import ContactButton from './components/ContactButton/ContactButton';
 import AccountLayout from './layouts/AccountLayout/AccountLayout';
 import ScrollToTop from './components/ScrollToTop/ScrollTopTop';
 import { useSelector } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
 
 function App() {
     const user = useSelector((state) => state.auth.user);
@@ -17,16 +18,17 @@ function App() {
         <>
             <Router>
                 <ScrollToTop />
-
                 <div>
+                    <ToastContainer style={{ zIndex: 1000 }} />
                     <Routes>
                         {publicRoutes.map((route, index) => (
                             <Route
                                 key={index}
                                 path={route.path}
                                 element={
-                                    // route.path !== '/sign-in' && user === null ? (
-                                    route.layout === null ? (
+                                    (route.path === '/sign-in' || route.path === '/sign-up') && user.token !== null ? (
+                                        <Navigate to="/" replace />
+                                    ) : route.layout === null ? (
                                         <Fragment>
                                             <route.component />
                                         </Fragment>
@@ -35,9 +37,6 @@ function App() {
                                             <route.component />
                                         </MainLayout>
                                     )
-                                    // ) : (
-                                    //     <Navigate to="/account" replace />
-                                    // )
                                 }
                             />
                         ))}
@@ -46,7 +45,7 @@ function App() {
                                 key={index}
                                 path={route.path}
                                 element={
-                                    user !== null ? (
+                                    user.token !== null ? (
                                         route.layout === null ? (
                                             <Fragment>
                                                 <route.component />

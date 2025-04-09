@@ -87,15 +87,20 @@ export const priceRange = [
 
 export const sidebarItem = [
     {
+        icon: images.wallet,
+        name: 'Ví',
+        link: '',
+    },
+    {
         icon: images.canhan,
         name: 'Thông tin tài khoản',
         link: '/edit-account',
     },
-    {
-        icon: images.diachi,
-        name: 'Địa chỉ',
-        link: '/address',
-    },
+    // {
+    //     icon: images.diachi,
+    //     name: 'Địa chỉ',
+    //     link: '/address',
+    // },
     {
         icon: images.muahang,
         name: 'Lịch sử mua hàng',

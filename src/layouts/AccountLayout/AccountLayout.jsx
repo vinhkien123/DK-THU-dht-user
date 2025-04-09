@@ -4,11 +4,15 @@ import { sidebarItem } from '~/constants';
 import { IoIosArrowUp } from 'react-icons/io';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { alert } from '~/utils/alert';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { logoutAccount } from '~/store/slices/authSlices';
 import { successToast } from '~/utils/successToast';
+import { removeAllCart } from '~/store/slices/CartSlices';
+import { removeViewed } from '~/store/slices/ViewedSlices';
+import { API_CONFIG } from '~/configs/apiConfig';
 
 const AccountLayout = ({ children }) => {
+    const user = useSelector((state) => state.auth.user);
     const navigate = useNavigate();
     const location = useLocation();
     const dispatch = useDispatch();
@@ -24,21 +28,23 @@ const AccountLayout = ({ children }) => {
 
             if (result.isConfirmed) {
                 dispatch(logoutAccount());
+                dispatch(removeAllCart());
+                dispatch(removeViewed());
                 successToast('Đã đăng xuất!');
             }
         }
     };
 
-    const handleProfile = () => {
-        navigate('/account');
-    };
-
     return (
         <div className="account-div">
             <div className="sidebar">
-                <div className="menu-item first" onClick={handleProfile}>
-                    <img className="avatar" src={images.avatar} alt="" />
-                    <p>thu</p>
+                <div className="menu-item first">
+                    {user.avatar !== null ? (
+                        <img className="avatar" src={`${API_CONFIG.AVATAR_URL}/${user.avatar}`} alt="" />
+                    ) : (
+                        <img className="avatar" src={images.avatar} alt="" />
+                    )}
+                    <p>{user.full_name}</p>
                 </div>
                 <div>
                     <div className={`menu-container ${show ? 'show-list' : ''}`}>

@@ -52,9 +52,11 @@ import hoahong from './vihoahong.jpg';
 import hoahongchuanhan from './hoahongchuanhan.jpg';
 import doanhsohethong from './doanhsohethong.jpg';
 import pass from './password.svg';
+import wallet from './wallet.svg';
 
 const images = {
     dht,
+    wallet,
     hoahongchuanhan,
     doanhsohethong,
     hoahong,

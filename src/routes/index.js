@@ -34,10 +34,6 @@ const publicRoutes = [
         component: CategoryPage,
     },
     {
-        path: '/thanh-toan',
-        component: PayPage,
-    },
-    {
         path: '/sign-in',
         component: LoginPage,
     },
@@ -61,6 +57,10 @@ const publicRoutes = [
 ];
 
 const privateRoutes = [
+    {
+        path: '/thanh-toan',
+        component: PayPage,
+    },
     {
         path: '/account/edit-account',
         component: EditAccountPage,

@@ -4,7 +4,6 @@ const cartSlice = createSlice({
     name: 'cart',
     initialState: {
         cartItems: [],
-        // totalDiscount: 0,
         totalPay: 0,
         lengthCart: 0,
     },
@@ -42,6 +41,11 @@ const cartSlice = createSlice({
             state.lengthCart -= 1;
             state.totalPay = state.cartItems.reduce((total, item) => total + item.totalPrice, 0);
         },
+        removeAllCart: (state) => {
+            state.cartItems = [];
+            state.totalPay = 0;
+            state.lengthCart = 0;
+        },
         // setTotalPay: (state) => {
         //     let total = 0;
         // state.cartItems.forEach((element) => {
@@ -52,5 +56,5 @@ const cartSlice = createSlice({
     },
 });
 
-export const { addToCart, increase, decrease, removeFromCart, setTotalPay } = cartSlice.actions;
+export const { addToCart, increase, decrease, removeFromCart, setTotalPay, removeAllCart } = cartSlice.actions;
 export default cartSlice.reducer;

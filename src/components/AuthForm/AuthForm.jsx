@@ -62,7 +62,7 @@ const AuthForm = ({ mode }) => {
 
     return (
         <div>
-            <ToastContainer style={{ zIndex: 1000 }} />
+            
             <div className="login-div">
                 <img src={images.dangnhap} alt="" />
                 <div className="login-frame">

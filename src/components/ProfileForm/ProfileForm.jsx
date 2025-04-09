@@ -1,28 +1,43 @@
+import moment from 'moment';
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { profile, updateInfo } from '~/services/AuthServices';
 import { getDistricts, getProvinces, getWards } from '~/services/UserServices';
+import { updateFullName } from '~/store/slices/authSlices';
+import { dateFormat } from '~/utils/dateFormat';
 
 const ProfileForm = () => {
     const user = useSelector((state) => state.auth.user);
+    const dispatch = useDispatch();
     const [info, setInfo] = useState({
-        name: user.full_name,
+        full_name: user.full_name,
         gender: 0,
-        birth: '',
-        phone: user.phone,
-        email: user.email,
-        nameProvince: '',
-        nameDistrict: '',
-        ward: '',
+        birthday: '',
+        address: '',
     });
     const [provinces, setProvinces] = useState([]);
-    const [province, setProvince] = useState('');
-    const [nameProvince, setNameProvince] = useState('');
+    const [province, setProvince] = useState('00');
     const [districts, setDistricts] = useState([]);
-    const [district, setDistrict] = useState('');
-    const [nameDistrict, setNameDistrict] = useState('');
+    const [district, setDistrict] = useState('000');
     const [wards, setWards] = useState([]);
-    const [ward, setWard] = useState('');
+    const [ward, setWard] = useState('00000');
     // const [gender, setGender] = useState(0);
+
+    useEffect(() => {
+        const fetch = async () => {
+            const data = await profile(user.token);
+            setInfo({
+                full_name: data.full_name,
+                gender: data.gender,
+                birthday: moment(data.birthday).format('YYYY-MM-DD'),
+                address: data.address,
+            });
+            setProvince(data.province);
+            setDistrict(data.district);
+            setWard(data.ward);
+        };
+        fetch();
+    }, [user.token]);
 
     useEffect(() => {
         const fetch = async () => {
@@ -35,7 +50,7 @@ const ProfileForm = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            if (province !== '') {
+            if (province !== '00') {
                 const data = await getDistricts(province);
                 setDistricts(data);
             }
@@ -45,7 +60,7 @@ const ProfileForm = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            if (province !== '' && district !== '') {
+            if (province !== '00' && district !== '000') {
                 const data = await getWards(province, district);
                 setWards(data);
             }
@@ -56,18 +71,14 @@ const ProfileForm = () => {
     const handleProvince = (e) => {
         const code = e.target.value;
         setProvince(code);
-        setDistrict('');
-        setWard('');
-        // const idProvince = provinces.find((item) => item.code === code);
-        // setNameProvince(idProvince.name);
+        setDistrict('000');
+        setWard('00000');
     };
 
     const handleDistrict = (e) => {
         const code = e.target.value;
         setDistrict(code);
-        setWard('');
-        // const idDistrict = districts.find((item) => item.code === code);
-        // setNameDistrict(idDistrict.name);
+        setWard('00000');
     };
 
     const handleWard = (e) => {
@@ -81,7 +92,18 @@ const ProfileForm = () => {
             [name]: value,
         }));
     };
-    // console.log(info);
+
+    const handleUpdate = async () => {
+        await updateInfo(user.token, {
+            ...info,
+            birthday: info.birthday ? dateFormat(info.birthday) : undefined,
+            province,
+            district,
+            ward,
+        });
+        dispatch(updateFullName(info.full_name));
+    };
+    // console.log({ ...info, birthday: dateFormat(info.birthday), province, district, ward });
 
     return (
         <div className="border-account-div">
@@ -94,7 +116,9 @@ const ProfileForm = () => {
                         id="name"
                         placeholder="Nhập họ và tên"
                         className="input-decor"
-                        value={info.name}
+                        value={info.full_name}
+                        name="full_name"
+                        onChange={handleInfo}
                     />
                 </div>
                 <div className="d-flex gap-3">
@@ -127,7 +151,15 @@ const ProfileForm = () => {
                 </div>
                 <div className="input-item-column">
                     <label htmlFor="birth">Ngày sinh *</label>
-                    <input type="date" id="birth" placeholder="Nhập ngày sinh" className="input-decor" />
+                    <input
+                        type="date"
+                        id="birth"
+                        placeholder="Nhập ngày sinh"
+                        className="input-decor"
+                        value={info.birthday}
+                        name="birthday"
+                        onChange={handleInfo}
+                    />
                 </div>
                 <div className="input-item-column">
                     <label htmlFor="phone">Số điện thoại *</label>
@@ -136,7 +168,8 @@ const ProfileForm = () => {
                         id="phone"
                         placeholder="Nhập số điện thoại"
                         className="input-decor"
-                        value={info.phone}
+                        value={user.phone}
+                        disabled
                     />
                 </div>
                 <div className="input-item-column">
@@ -146,7 +179,8 @@ const ProfileForm = () => {
                         id="email"
                         placeholder="Nhập email"
                         className="input-decor"
-                        value={info.email}
+                        value={user.email}
+                        disabled
                     />
                 </div>
                 <div className="input-item-column">
@@ -159,7 +193,7 @@ const ProfileForm = () => {
                         value={province}
                         onChange={handleProvince}
                     >
-                        <option value="">---Chọn Tỉnh/Thành phố---</option>
+                        <option value="0">---Chọn Tỉnh/Thành phố---</option>
                         {provinces.map((item) => (
                             <option key={item.id} value={item.id}>
                                 {item.name}
@@ -177,7 +211,7 @@ const ProfileForm = () => {
                         value={district}
                         onChange={handleDistrict}
                     >
-                        <option value="">---Chọn Quận/Huyện---</option>
+                        <option value="000">---Chọn Quận/Huyện---</option>
                         {districts.map((item) => (
                             <option key={item.id} value={item.id}>
                                 {item.name}
@@ -195,7 +229,7 @@ const ProfileForm = () => {
                         value={ward}
                         onChange={handleWard}
                     >
-                        <option value="">---Chọn Phường/Xã---</option>
+                        <option value="00000">---Chọn Phường/Xã---</option>
                         {wards.map((item) => (
                             <option key={item.id} value={item.id}>
                                 {item.name}
@@ -205,9 +239,17 @@ const ProfileForm = () => {
                 </div>
                 <div className="input-item-column">
                     <label htmlFor="address">Địa chỉ *</label>
-                    <input type="text" id="address" placeholder="Nhập địa chỉ" className="input-decor" />
+                    <input
+                        type="text"
+                        id="address"
+                        placeholder="Nhập địa chỉ"
+                        className="input-decor"
+                        name="address"
+                        value={info.address}
+                        onChange={handleInfo}
+                    />
                 </div>
-                <div className="button-update" style={{ width: 'fit-content' }}>
+                <div className="button-update" style={{ width: 'fit-content' }} onClick={handleUpdate}>
                     <b>Cập nhật</b>
                 </div>
             </div>

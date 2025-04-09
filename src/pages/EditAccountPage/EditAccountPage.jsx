@@ -7,7 +7,7 @@ import ProfileForm from '~/components/ProfileForm/ProfileForm';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { profile } from '~/services/AuthServices';
 import { uploadAvatar } from '~/services/UserServices';
-import { loginSuccess } from '~/store/slices/authSlices';
+import { updateAvatar } from '~/store/slices/authSlices';
 import { successToast } from '~/utils/successToast';
 
 const EditAccountPage = () => {
@@ -24,9 +24,9 @@ const EditAccountPage = () => {
 
     useEffect(() => {
         return () => {
-            avatar && URL.revokeObjectURL(avatar)
-        }
-    }, [avatar])
+            avatar && URL.revokeObjectURL(avatar);
+        };
+    }, [avatar]);
 
     const handleAvatar = (e) => {
         setAvatar(e.target.files[0]);
@@ -39,7 +39,7 @@ const EditAccountPage = () => {
             formData.append('avatar', avatar);
             await uploadAvatar(formData, user.token);
             const data = await profile(user.token);
-            dispatch(loginSuccess({ ...user, avatar: data.avatar }));
+            dispatch(updateAvatar(data.avatar));
             successToast('Cập nhật avatar thành công!');
         }
     };
@@ -56,7 +56,7 @@ const EditAccountPage = () => {
                             <div className="img">
                                 {avatarBase ? (
                                     <img src={avatarBase} alt="" />
-                                ) : user.avatar ? (
+                                ) : user.avatar !== null ? (
                                     <img src={`${API_CONFIG.AVATAR_URL}/${user.avatar}`} alt="" />
                                 ) : (
                                     <img src={images.avatar} alt="" />
