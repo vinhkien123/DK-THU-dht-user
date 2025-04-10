@@ -15,6 +15,7 @@ import WarrantyCenter from '~/pages/WarrantyCenter/WarrantyCenter';
 import NotFoundPage from '~/pages/NotFoundPage/NotFoundPage';
 import ProfilePage from '~/pages/ProfilePage/ProfilePage';
 import PasswordPage from '~/pages/PasswordPage/PasswordPage';
+import ShopPage from '~/pages/ShopPage/ShopPage';
 
 const publicRoutes = [
     {
@@ -41,14 +42,13 @@ const publicRoutes = [
         path: '/sign-up',
         component: RegisterPage,
     },
-    // {
-    //     path: '/account/*',
-    //     component: AccountFormat,
-    // },
-
     {
         path: '/warranty-center',
         component: WarrantyCenter,
+    },
+    {
+        path: '/search',
+        component: ShopPage,
     },
     {
         path: '/*',

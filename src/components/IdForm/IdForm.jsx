@@ -38,12 +38,12 @@ const IdForm = () => {
             <h5 className="mb-3 text-decoration-underline">CẬP NHẬT KYC</h5>
             <div className="d-flex flex-column gap-3">
                 <div className="input-item-column">
-                    <label htmlFor="cccd">Số căn cước công dân *</label>
+                    <label htmlFor="cccd">Số căn cước công dân <span style={{ color: 'red' }}>*</span></label>
                     <input type="text" id="cccd" placeholder="Nhập số căn cước công dân" className="input-decor" />
                 </div>
 
                 <div className="img-div">
-                    <b>Ảnh căn cước công dân mặt trước *</b>
+                    <b>Ảnh căn cước công dân mặt trước <span style={{ color: 'red' }}>*</span></b>
                     <div className="img-div-2" onClick={handleFileFront}>
                         <div className="img">
                             {frontBase ? (
@@ -65,7 +65,7 @@ const IdForm = () => {
                 </div>
 
                 <div className="img-div">
-                    <b>Ảnh căn cước công dân mặt sau *</b>
+                    <b>Ảnh căn cước công dân mặt sau <span style={{ color: 'red' }}>*</span></b>
                     <div className="img-div-2" onClick={handleFileBackside}>
                         <div className="img">
                             {backside ? (
@@ -87,7 +87,7 @@ const IdForm = () => {
                 </div>
 
                 <div className="img-div">
-                    <b>Ảnh KYC *</b>
+                    <b>Ảnh KYC <span style={{ color: 'red' }}>*</span></b>
                     <div className="img-div-2" onClick={handleFileKyc}>
                         <div className="img">
                             {kyc ? <img src={kyc} alt="" className="img-size" /> : <img src={images.avatar} alt="" />}

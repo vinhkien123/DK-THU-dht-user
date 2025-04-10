@@ -32,14 +32,17 @@ const ProductHeader = ({ product, count, onMinus, onPlus }) => {
     const dispatch = useDispatch();
     const [selectImg, setSelectImg] = useState(null);
     const [indexImg, setIndexImg] = useState(0);
-    console.log(selectImg);
+    // console.log(selectImg);
 
     const handleAddCart = () => {
         dispatch(
             addToCart({
-                item: product,
+                id: product.id,
+                img: parseImages(product.imgs)[0],
+                name: product.name,
                 quantity: count,
-                totalPrice: (product.discount_price ?? product.price) * count,
+                search_text: product.search_text,
+                price: product.discount_price ?? product.price,
             }),
         );
         successToast('Sản phẩm đã được thêm vào giỏ hàng');

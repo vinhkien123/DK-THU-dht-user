@@ -11,3 +11,8 @@ export const getProductDetail = async (id) => {
     const response = await axiosInstance.get(`/ecommerce/products/byId?id=${id}`);
     return response.data.data;
 };
+
+export const search = async (keyword) => {
+    const response = await axiosInstance.get(`/ecommerce/search?keyword=${keyword}`);
+    return response.data.data;
+};

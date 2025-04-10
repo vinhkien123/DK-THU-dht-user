@@ -39,3 +39,16 @@ export const uploadAvatar = async (formData, token) => {
         console.log(error);
     }
 };
+
+export const checkCart = async (data, token) => {
+    try {
+        const response = await axiosInstance.post(`/user/checkCart`, data, {
+            headers: {
+                authorization: `Bearer ${token}`,
+            },
+        });
+        return response.data.data;
+    } catch (error) {
+        console.log(error);
+    }
+};

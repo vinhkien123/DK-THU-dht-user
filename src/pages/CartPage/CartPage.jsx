@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Table } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import CounterButton from '~/components/CounterButton/CounterButton';
-import { decrease, increase, removeFromCart } from '~/store/slices/CartSlices';
+import { decrease, increase, removeFromCart, updatePrice } from '~/store/slices/CartSlices';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
 import Title from '~/components/Title/Title';
 import { Link, useNavigate } from 'react-router-dom';
@@ -11,12 +11,50 @@ import { parseImages } from '~/utils/parseImages';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { MdDiscount } from 'react-icons/md';
 import { FaArrowLeft } from 'react-icons/fa';
+import { checkCart } from '~/services/UserServices';
 
 const CartPage = () => {
+    const user = useSelector((state) => state.auth.user);
     const cartItems = useSelector((state) => state.cart.cartItems);
     const cartPay = useSelector((state) => state.cart.totalPay);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        const fetch = async () => {
+            const cart = {
+                cart: cartItems.map((item) => {
+                    return {
+                        productId: item.id,
+                        quantity: item.quantity,
+                        price: item.price,
+                    };
+                }),
+            };
+            const data = await checkCart(cart, user.token);
+            // console.log('aa', data);
+            data.map((item) => {
+                console.log(item);
+
+                switch (item.status) {
+                    case 'price_changed':
+                        dispatch(updatePrice(item));
+                        break;
+                    case 'out_of_stock':
+                        dispatch(updatePrice(item));
+                        break;
+                    case 'not_found':
+                        item.flag = true;
+                        // dispatch(updatePrice(item));
+                        break;
+                    default:
+                        break;
+                }
+            });
+        };
+        fetch();
+    }, [cartItems, user.token, dispatch]);
+    console.log(cartItems);
 
     const handleMinus = (id) => {
         dispatch(decrease(id));
@@ -53,24 +91,22 @@ const CartPage = () => {
                                 </thead>
                                 <tbody>
                                     {cartItems.map((item) => (
-                                        <tr key={item.id} className="align-middle">
+                                        <tr key={item.id} className="align-middle flag">
                                             <td style={{ maxWidth: '300px' }}>
                                                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                                                     <IoIosCloseCircleOutline
                                                         size={30}
                                                         color="gray"
-                                                        onClick={() => handleRemove(item.item.id)}
+                                                        onClick={() => handleRemove(item.id)}
                                                         style={{ cursor: 'pointer' }}
                                                     />
                                                     <Link
-                                                        to={`/product/${item.item.search_text}/${item.item.id}`}
+                                                        to={`/product/${item.search_text}/${item.id}`}
                                                         className="link-no-underline"
                                                         style={{ display: 'flex', gap: '10px', alignItems: 'center' }}
                                                     >
                                                         <img
-                                                            src={`${API_CONFIG.IMAGE_URL}/${
-                                                                parseImages(item.item.imgs)[0]
-                                                            }`}
+                                                            src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
                                                             style={{
                                                                 width: '90px',
                                                                 height: '100px',
@@ -79,31 +115,32 @@ const CartPage = () => {
                                                             alt=""
                                                         />
                                                         <div>
-                                                            <p>{item.item.name}</p>
+                                                            <p>{item.name}</p>
                                                             <p className="show-td-table price">
-                                                                {item.quantity} x{' '}
-                                                                {currencyFormat(
-                                                                    item.item.discount_price ?? item.item.price,
-                                                                )}
+                                                                {item.quantity} x {currencyFormat(item.price)}
                                                             </p>
                                                         </div>
                                                     </Link>
                                                 </div>
                                             </td>
                                             <td className="hiden-td-table">
-                                                <p className="price">
-                                                    {currencyFormat(item.item.discount_price ?? item.item.price)}
-                                                </p>
+                                                {!item.flag && <p className="price">{currencyFormat(item.price)}</p>}
                                             </td>
                                             <td className="hiden-td-table">
-                                                <CounterButton
-                                                    count={item.quantity}
-                                                    onMinus={() => handleMinus(item.item.id)}
-                                                    onPlus={() => handlePlus(item.item.id)}
-                                                />
+                                                {!item.flag && (
+                                                    <CounterButton
+                                                        count={item.quantity}
+                                                        onMinus={() => handleMinus(item.id)}
+                                                        onPlus={() => handlePlus(item.id)}
+                                                    />
+                                                )}
                                             </td>
                                             <td>
-                                                <p className="price">{currencyFormat(item.totalPrice)}</p>
+                                                {!item.flag && (
+                                                    <p className="price">
+                                                        {currencyFormat(item.price * item.quantity)}
+                                                    </p>
+                                                )}
                                             </td>
                                         </tr>
                                     ))}
@@ -132,10 +169,6 @@ const CartPage = () => {
                                             <p className="price">{currencyFormat(cartPay)}</p>
                                         </td>
                                     </tr>
-                                    <tr>
-                                        <td>Tổng</td>
-                                        <td className="text-end">11</td>
-                                    </tr>
                                 </tbody>
                             </Table>
                             <div className="button-pay" onClick={handlePay} style={{ marginTop: '20px' }}>
@@ -154,9 +187,11 @@ const CartPage = () => {
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <div style={{ border: '1px solid rgb(212, 212, 212)', marginTop: '10px' }}>
-                                            <input type="text" placeholder="Mã ưu đãi" />
-                                        </div>
+                                        <td>
+                                            <div style={{ border: '1px solid rgb(212, 212, 212)', marginTop: '10px' }}>
+                                                <input type="text" placeholder="Mã ưu đãi" />
+                                            </div>
+                                        </td>
                                     </tr>
                                 </tbody>
                             </Table>

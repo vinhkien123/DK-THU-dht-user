@@ -141,3 +141,10 @@ export const sortItem = [
     'Thứ tự theo giá: thấp đến cao',
     'Thứ tự theo giá: cao xuống thấp',
 ];
+
+export const statusCart = {
+    0: 'not_found',
+    1: 'out_of_stock',
+    2: 'price_changed',
+    3: 'ok',
+};

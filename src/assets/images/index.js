@@ -48,14 +48,16 @@ import icon_daxem from './icon-da-xem.webp';
 import dht from './FeDWYaqz915dkX48YfVV.jpg';
 import tietkiem from './vitietkiem.jpg';
 import tieudung from './vitieudung.jpg';
-import hoahong from './vihoahong.jpg';
-import hoahongchuanhan from './hoahongchuanhan.jpg';
-import doanhsohethong from './doanhsohethong.jpg';
+import hoahong from './vihoahong.png';
+import hoahongchuanhan from './hoahongchuanhan.png';
+import doanhsohethong from './doanhsohethong.png';
 import pass from './password.svg';
 import wallet from './wallet.svg';
+import qrtpbank from './QR-Tpbank-Quan-Trong-Dat.jpg';
 
 const images = {
     dht,
+    qrtpbank,
     wallet,
     hoahongchuanhan,
     doanhsohethong,

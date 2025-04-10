@@ -96,6 +96,7 @@ const ProfileForm = () => {
     const handleUpdate = async () => {
         await updateInfo(user.token, {
             ...info,
+            gender: Number(info.gender),
             birthday: info.birthday ? dateFormat(info.birthday) : undefined,
             province,
             district,
@@ -110,7 +111,9 @@ const ProfileForm = () => {
             <h5 className="mb-3 text-decoration-underline">CẬP NHẬT THÔNG TIN CÁ NHÂN</h5>
             <div className="d-flex flex-column gap-3">
                 <div className="input-item-column">
-                    <label htmlFor="name">Họ và tên *</label>
+                    <label htmlFor="name">
+                        Họ và tên <span style={{ color: 'red' }}>*</span>
+                    </label>
                     <input
                         type="text"
                         id="name"
@@ -150,7 +153,9 @@ const ProfileForm = () => {
                     </div>
                 </div>
                 <div className="input-item-column">
-                    <label htmlFor="birth">Ngày sinh *</label>
+                    <label htmlFor="birth">
+                        Ngày sinh <span style={{ color: 'red' }}>*</span>
+                    </label>
                     <input
                         type="date"
                         id="birth"
@@ -162,7 +167,9 @@ const ProfileForm = () => {
                     />
                 </div>
                 <div className="input-item-column">
-                    <label htmlFor="phone">Số điện thoại *</label>
+                    <label htmlFor="phone">
+                        Số điện thoại <span style={{ color: 'red' }}>*</span>
+                    </label>
                     <input
                         type="text"
                         id="phone"
@@ -173,7 +180,9 @@ const ProfileForm = () => {
                     />
                 </div>
                 <div className="input-item-column">
-                    <label htmlFor="email">Email *</label>
+                    <label htmlFor="email">
+                        Email <span style={{ color: 'red' }}>*</span>
+                    </label>
                     <input
                         type="email"
                         id="email"
@@ -184,7 +193,9 @@ const ProfileForm = () => {
                     />
                 </div>
                 <div className="input-item-column">
-                    <label htmlFor="province">Tỉnh/Thành phố *</label>
+                    <label htmlFor="province">
+                        Tỉnh/Thành phố <span style={{ color: 'red' }}>*</span>
+                    </label>
                     <select
                         type="text"
                         id="province"
@@ -202,7 +213,9 @@ const ProfileForm = () => {
                     </select>
                 </div>
                 <div className="input-item-column">
-                    <label htmlFor="district">Quận/Huyện *</label>
+                    <label htmlFor="district">
+                        Quận/Huyện <span style={{ color: 'red' }}>*</span>
+                    </label>
                     <select
                         type="text"
                         id="district"
@@ -220,7 +233,9 @@ const ProfileForm = () => {
                     </select>
                 </div>
                 <div className="input-item-column">
-                    <label htmlFor="ward">Phường/Xã *</label>
+                    <label htmlFor="ward">
+                        Phường/Xã <span style={{ color: 'red' }}>*</span>
+                    </label>
                     <select
                         type="text"
                         id="ward"
@@ -238,7 +253,9 @@ const ProfileForm = () => {
                     </select>
                 </div>
                 <div className="input-item-column">
-                    <label htmlFor="address">Địa chỉ *</label>
+                    <label htmlFor="address">
+                        Địa chỉ <span style={{ color: 'red' }}>*</span>
+                    </label>
                     <input
                         type="text"
                         id="address"
