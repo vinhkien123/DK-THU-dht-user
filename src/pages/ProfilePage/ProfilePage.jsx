@@ -16,6 +16,7 @@ const ProfilePage = () => {
         wallet_saving: 0,
         wallet_consuming: 0,
         wallet_commission: 0,
+        wallet_shopping: 0,
     });
     const user = useSelector((state) => state.auth.user);
 
@@ -27,6 +28,7 @@ const ProfilePage = () => {
                 wallet_saving: data.wallet_saving,
                 wallet_consuming: data.wallet_consuming,
                 wallet_commission: data.wallet_commission,
+                wallet_shopping: data.wallet_shopping,
             });
         };
         fetch();
@@ -39,7 +41,7 @@ const ProfilePage = () => {
                 <WalletItem img={images.tietkiem} name="Ví tiết kiệm" point={info.wallet_saving} />
                 <WalletItem img={images.tieudung} name="Ví tiêu dùng" point={info.wallet_consuming} />
                 <WalletItem img={images.hoahong} name="Ví hoa hồng" point={info.wallet_commission} />
-                <WalletItem img={images.hoahong} name="Ví mua hàng" point={info.wallet_shopping} />
+                <WalletItem img={images.vimuahang} name="Ví mua hàng" point={info.wallet_shopping} />
                 <WalletItem img={images.hoahongchuanhan} name="Hoa hồng chưa nhận" point={0} />
                 <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={0} />
             </div>

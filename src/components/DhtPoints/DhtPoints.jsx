@@ -1,16 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FaCheckDouble } from 'react-icons/fa';
 import { IoMdCopy } from 'react-icons/io';
 import { IoCheckmarkDone } from 'react-icons/io5';
 import { useSelector } from 'react-redux';
-import images from '~/assets/images';
 import { depositBank } from '~/services/BankServices';
+import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
 import { showToast } from '~/utils/showToast';
 
 const DhtPoints = () => {
     const user = useSelector((state) => state.auth.user);
-    const [point, setPoint] = useState();
+    const [point, setPoint] = useState(0);
     const [change, setChange] = useState(false);
     const [info, setInfo] = useState();
     const [copy, setCopy] = useState(false);
@@ -29,10 +28,6 @@ const DhtPoints = () => {
         };
         fetch();
     }, [point, user]);
-
-    const handlePoint = (e) => {
-        setPoint(e.target.value);
-    };
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -53,8 +48,10 @@ const DhtPoints = () => {
             }, 2000);
         } catch (error) {
             showToast('Không thể sao chép!', 'error');
+            console.log(error);
         }
     };
+    console.log(typeof point);
 
     return (
         <div className="border-account-div">
@@ -98,7 +95,15 @@ const DhtPoints = () => {
                         </ul>
                         <img src={info.img} alt="" style={{ width: '150px', height: 'auto' }} />
                     </div>
-                    <div type="submit" className="button-update mt-3" style={{ width: 'fit-content' }}>
+                    <div
+                        type="submit"
+                        className="button-update mt-3"
+                        style={{ width: 'fit-content' }}
+                        onClick={() => {
+                            setChange(false);
+                            setPoint(0);
+                        }}
+                    >
                         <b>Hoàn thành</b>
                     </div>
                 </div>
@@ -112,9 +117,9 @@ const DhtPoints = () => {
                             type="text"
                             placeholder="Nhập số điểm (1 DHT = 1đ)"
                             className="input-decor"
-                            value={point}
+                            value={point > 0 ? numberWithDots(point) : ''}
                             required
-                            onChange={handlePoint}
+                            onChange={(e) => setPoint(justNumbers(e.target.value))}
                             id="dht"
                         />
                     </div>

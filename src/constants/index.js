@@ -148,3 +148,9 @@ export const statusCart = {
     2: 'price_changed',
     3: 'ok',
 };
+
+export const statusOrder = {
+    pending: 'Đang chờ xử lý',
+    success: 'Giao hàng thành công',
+    cancel: 'ĐÃ HỦY',
+};

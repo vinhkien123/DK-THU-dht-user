@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { profile, updateInfo } from '~/services/AuthServices';
@@ -29,7 +29,7 @@ const ProfileForm = () => {
             setInfo({
                 full_name: data.full_name,
                 gender: data.gender,
-                birthday: moment(data.birthday).format('YYYY-MM-DD'),
+                birthday: dayjs(data.birthday).format('YYYY-MM-DD'),
                 address: data.address,
             });
             setProvince(data.province);

@@ -46,11 +46,13 @@ const AuthForm = ({ mode }) => {
     const handleRegister = async (e) => {
         e.preventDefault();
         const { ref, confirmPassword, ...newData } = userRegister;
+        // console.log(newData);
+        
         if (confirmPassword !== userRegister.password) {
             showToast('Mật khẩu không khớp', 'error');
         } else {
             check
-                ? await register(ref === '' ? newData : { ref, newData }, navigate)
+                ? await register(ref === '' ? newData : { ref, ...newData }, navigate)
                 : showToast('Vui lòng đọc và chấp nhận Chính sách & điều khoản sử dụng', 'error');
         }
     };

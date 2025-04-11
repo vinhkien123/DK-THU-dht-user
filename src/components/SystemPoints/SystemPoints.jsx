@@ -1,6 +1,7 @@
 import React from 'react';
 
 const SystemPoints = () => {
+    // const 
     return (
         <div className="border-account-div">
             <h5 className="mb-3 text-decoration-underline">CHUYỂN ĐIỂM HỆ THỐNG</h5>
@@ -9,7 +10,7 @@ const SystemPoints = () => {
                     <label htmlFor="acc1">
                         Tài khoản nhận <span style={{ color: 'red' }}>*</span>
                     </label>
-                    <input type="text" id="acc1" placeholder="Nhập số điện thoại" className="input-decor" />
+                    <input type="text" id="acc1" placeholder="Nhập tài khoản nhận" className="input-decor" />
                 </div>
                 <div className="input-item-column">
                     <label htmlFor="acc2">

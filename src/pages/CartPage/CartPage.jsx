@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Table } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import CounterButton from '~/components/CounterButton/CounterButton';
@@ -7,11 +7,11 @@ import { IoIosCloseCircleOutline } from 'react-icons/io';
 import Title from '~/components/Title/Title';
 import { Link, useNavigate } from 'react-router-dom';
 import { currencyFormat } from '~/utils/currencyFormat';
-import { parseImages } from '~/utils/parseImages';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { MdDiscount } from 'react-icons/md';
 import { FaArrowLeft } from 'react-icons/fa';
 import { checkCart } from '~/services/UserServices';
+import { alert } from '~/utils/alert';
 
 const CartPage = () => {
     const user = useSelector((state) => state.auth.user);
@@ -20,27 +20,22 @@ const CartPage = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
+    const cart = useMemo(() => {
+        return {
+            cart: cartItems.map((item) => ({
+                productId: item.id,
+                quantity: item.quantity,
+                price: item.price,
+            })),
+        };
+    }, [cartItems]);
+
     useEffect(() => {
         const fetch = async () => {
-            const cart = {
-                cart: cartItems.map((item) => {
-                    return {
-                        productId: item.id,
-                        quantity: item.quantity,
-                        price: item.price,
-                    };
-                }),
-            };
             const data = await checkCart(cart, user.token);
-            // console.log('aa', data);
             data.map((item) => {
-                console.log(item);
-
                 switch (item.status) {
                     case 'price_changed':
-                        dispatch(updatePrice(item));
-                        break;
-                    case 'out_of_stock':
                         dispatch(updatePrice(item));
                         break;
                     case 'not_found':
@@ -53,8 +48,8 @@ const CartPage = () => {
             });
         };
         fetch();
-    }, [cartItems, user.token, dispatch]);
-    console.log(cartItems);
+    }, [cart, user.token, dispatch]);
+    // console.log(cartItems);
 
     const handleMinus = (id) => {
         dispatch(decrease(id));
@@ -68,7 +63,20 @@ const CartPage = () => {
         dispatch(removeFromCart(id));
     };
 
-    const handlePay = () => {
+    const handlePay = async () => {
+        const data = await checkCart(cart, user.token);
+        for (const item of data) {
+            if (item.status !== 'ok') {
+                const result = await alert(
+                    'Đã có sản phẩm bị thay đổi trong giỏ hàng, hệ thống sẽ load lại thông tin để tiếp tục!',
+                );
+                if (result.isConfirmed) {
+                    dispatch(updatePrice(item));
+                }
+                return;
+            }
+        }
+
         navigate('/thanh-toan');
     };
 
@@ -83,7 +91,8 @@ const CartPage = () => {
                             <Table style={{ height: 'fit-content' }}>
                                 <thead>
                                     <tr>
-                                        <th>SẢN PHẨM</th>
+                                        {/* <th></th> */}
+                                        <th colSpan={2}>SẢN PHẨM</th>
                                         <th className="hiden-td-table">GIÁ</th>
                                         <th className="hiden-td-table">SỐ LƯỢNG</th>
                                         <th>TẠM TÍNH</th>
@@ -91,15 +100,17 @@ const CartPage = () => {
                                 </thead>
                                 <tbody>
                                     {cartItems.map((item) => (
-                                        <tr key={item.id} className="align-middle flag">
+                                        <tr key={item.id} className={`align-middle ${item.flag ? 'flag' : ''}`}>
+                                            <td>
+                                                <IoIosCloseCircleOutline
+                                                    size={30}
+                                                    color="gray"
+                                                    onClick={() => handleRemove(item.id)}
+                                                    style={{ cursor: 'pointer' }}
+                                                />
+                                            </td>
                                             <td style={{ maxWidth: '300px' }}>
                                                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                                                    <IoIosCloseCircleOutline
-                                                        size={30}
-                                                        color="gray"
-                                                        onClick={() => handleRemove(item.id)}
-                                                        style={{ cursor: 'pointer' }}
-                                                    />
                                                     <Link
                                                         to={`/product/${item.search_text}/${item.id}`}
                                                         className="link-no-underline"

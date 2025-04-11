@@ -48,6 +48,7 @@ import icon_daxem from './icon-da-xem.webp';
 import dht from './FeDWYaqz915dkX48YfVV.jpg';
 import tietkiem from './vitietkiem.jpg';
 import tieudung from './vitieudung.jpg';
+import vimuahang from './vimuahang.png';
 import hoahong from './vihoahong.png';
 import hoahongchuanhan from './hoahongchuanhan.png';
 import doanhsohethong from './doanhsohethong.png';
@@ -59,6 +60,7 @@ const images = {
     dht,
     qrtpbank,
     wallet,
+    vimuahang,
     hoahongchuanhan,
     doanhsohethong,
     hoahong,

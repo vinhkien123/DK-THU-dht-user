@@ -13,12 +13,14 @@ const PasswordPage = () => {
     const handleUpdate = async () => {
         if (confirmPass === '') {
             showToast('Chưa đủ thông tin', 'error');
-        } else if (confirmPass !== password) {
+        } else if (confirmPass !== newPassword) {
             showToast('Mật khẩu không khớp!', 'error');
         } else {
             await changePassword(user.token, { password, newPassword });
         }
     };
+    // console.log(confirmPass, newPassword);
+    
     return (
         <div>
             <h5>Đổi mật khẩu</h5>
