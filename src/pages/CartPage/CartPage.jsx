@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { Table } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import CounterButton from '~/components/CounterButton/CounterButton';
-import { decrease, increase, removeFromCart, updatePrice } from '~/store/slices/CartSlices';
+import { decrease, increase, inputCart, removeFromCart, updatePrice } from '~/store/slices/CartSlices';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
 import Title from '~/components/Title/Title';
 import { Link, useNavigate } from 'react-router-dom';
@@ -32,7 +32,7 @@ const CartPage = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await checkCart(cart, user.token);
+            const data = await checkCart(cart);
             data.map((item) => {
                 switch (item.status) {
                     case 'price_changed':
@@ -64,7 +64,7 @@ const CartPage = () => {
     };
 
     const handlePay = async () => {
-        const data = await checkCart(cart, user.token);
+        const data = await checkCart(cart);
         for (const item of data) {
             if (item.status !== 'ok') {
                 const result = await alert(
@@ -78,6 +78,9 @@ const CartPage = () => {
         }
 
         navigate('/thanh-toan');
+    };
+    const handleCount = (value, id) => {
+        dispatch(inputCart({ id, count: value }));
     };
 
     return (
@@ -143,6 +146,7 @@ const CartPage = () => {
                                                         count={item.quantity}
                                                         onMinus={() => handleMinus(item.id)}
                                                         onPlus={() => handlePlus(item.id)}
+                                                        onCount={(value) => handleCount(value, item.id)}
                                                     />
                                                 )}
                                             </td>
@@ -214,9 +218,13 @@ const CartPage = () => {
                 ) : (
                     <div className="d-flex flex-column align-items-center p-5">
                         <p style={{ fontSize: '1.2rem' }}>Chưa có sản phẩm nào trong giỏ hàng.</p>
-                        <div className="button-pay" style={{ width: 'fit-content', marginTop: '20px' }}>
+                        <Link
+                            to={'/'}
+                            className="button-pay"
+                            style={{ width: 'fit-content', marginTop: '20px', textDecoration: 'none' }}
+                        >
                             <p>Quay lại cửa hàng</p>
-                        </div>
+                        </Link>
                     </div>
                 )}
             </div>

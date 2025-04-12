@@ -1,19 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IoMdCopy } from 'react-icons/io';
 import { IoCheckmarkDone } from 'react-icons/io5';
 import { useSelector } from 'react-redux';
+import { useCopy } from '~/hooks/useCopy';
 import { depositBank } from '~/services/BankServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
-import { showToast } from '~/utils/showToast';
 
 const DhtPoints = () => {
     const user = useSelector((state) => state.auth.user);
     const [point, setPoint] = useState(0);
     const [change, setChange] = useState(false);
     const [info, setInfo] = useState();
-    const [copy, setCopy] = useState(false);
-    const timeout = useRef();
+    const { copy, handleCopy } = useCopy();
 
     useEffect(() => {
         const fetch = async () => {
@@ -34,25 +33,6 @@ const DhtPoints = () => {
         setChange(true);
     };
 
-    const handleCopy = async () => {
-        try {
-            await navigator.clipboard.writeText(info.accountNumber);
-            setCopy(true);
-
-            if (timeout.current) {
-                clearTimeout(timeout.current);
-            }
-
-            timeout.current = setTimeout(() => {
-                setCopy(false);
-            }, 2000);
-        } catch (error) {
-            showToast('Không thể sao chép!', 'error');
-            console.log(error);
-        }
-    };
-    console.log(typeof point);
-
     return (
         <div className="border-account-div">
             <h5 className="mb-3 text-decoration-underline">NẠP ĐIỂM DHT</h5>
@@ -69,7 +49,7 @@ const DhtPoints = () => {
                             </div>
                         ) : (
                             <div
-                                onClick={handleCopy}
+                                onClick={() => handleCopy(info.accountNumber)}
                                 className="d-flex align-items-center gap-1"
                                 style={{ cursor: 'pointer' }}
                             >
@@ -91,6 +71,9 @@ const DhtPoints = () => {
                             </li>
                             <li>
                                 <b>Nội dung CK:</b> DHT{user.phone}
+                            </li>
+                            <li>
+                                <b>Ghi chú:</b> Vui lòng chuyển khoản đúng số tiền và nội dung
                             </li>
                         </ul>
                         <img src={info.img} alt="" style={{ width: '150px', height: 'auto' }} />

@@ -1,28 +1,30 @@
 import dayjs from 'dayjs';
-import moment from 'moment';
 import React, { useState } from 'react';
-import { FaAngleDown } from 'react-icons/fa';
+import { IoIosArrowDown } from 'react-icons/io';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { statusOrder } from '~/constants';
 import { currencyFormat } from '~/utils/currencyFormat';
 import { parseImages } from '~/utils/parseImages';
 
 const ItemOrder = ({ props }) => {
-    console.log('aa', new Date('2025-04-11T01:07:44.000Z').toLocaleString('vi-VN'));
+    // console.log('aa', new Date('2025-04-11T01:07:44.000Z').toLocaleString('vi-VN'));
     const [show, setShow] = useState(false);
 
     return (
         <div className="item-order-div">
-            <div className="d-flex justify-content-between">
-                <div>
-                    <p>
-                        <span className="hidden-p">ID đơn hàng:</span> <b>{props.orderId} </b>
+            <div>
+                <p>
+                    <span>ID đơn hàng:</span> <b>{props.orderId} </b>
+                </p>
+                <div className="d-flex justify-content-between align-items-end">
+                    <p className="time-order">
+                        Thời gian đặt hàng:{' '}
+                        <span style={{ color: 'var(--primary)' }}>
+                            {dayjs(props.created_at).format('HH:mm DD/MM/YYYY')}
+                        </span>
                     </p>
-                    <p>(Thời gian đặt hàng: {moment(props.created_at).format('HH:mm DD/MM/YYYY')})</p>
-                </div>
-                <div>
-                    <p>
-                        <span className="hidden-p">Trạng thái:</span>
+                    <p className="time-order right">
+                        <span>Trạng thái:</span>
                         <span style={{ color: 'var(--primary)' }}>
                             {' '}
                             {statusOrder[props.status]}{' '}
@@ -35,7 +37,7 @@ const ItemOrder = ({ props }) => {
             <div>
                 {JSON.parse(props.cartSnapshot).map((item) => (
                     <div key={item.productId}>
-                        <div className="d-flex justify-content-between align-items-center">
+                        <div className="d-flex justify-content-between align-items-center gap-5">
                             <div className="d-flex gap-3">
                                 <img
                                     src={`${API_CONFIG.IMAGE_URL}/${parseImages(item.productDetail.imgs)[0]}`}
@@ -62,27 +64,29 @@ const ItemOrder = ({ props }) => {
                 ))}
             </div>
             <div>
-                <div className="d-flex justify-content-between">
+                <div className="d-flex flex-column left">
+                    <p>
+                        Phương thức thanh toán:{' '}
+                        <span style={{ color: 'var(--primary)' }}>
+                            {props.walletName === 'wallet_dht' ? 'Thanh toán qua ví DHT' : 'Thanh toán qua ví mua hàng'}
+                        </span>
+                    </p>
+                </div>
+                <div className="d-flex justify-content-between mt-2">
                     <div
                         className="d-flex align-items-center gap-1"
                         onClick={() => setShow((pre) => !pre)}
                         style={{ cursor: 'pointer' }}
                     >
                         <p>Xem chi tiết</p>
-                        <FaAngleDown className={`icon-detail ${show ? 'down' : ''}`} />
+                        <IoIosArrowDown className={`icon-detail ${show ? 'down' : ''}`} />
                     </div>
-                    <div className="d-flex align-items-end flex-column">
-                        <p>
-                            Phương thức thanh toán:{' '}
-                            {props.walletName === 'wallet_dht' ? 'Thanh toán qua ví DHT' : 'Thanh toán qua ví mua hàng'}
-                        </p>
-                        <b>
-                            Tổng:{' '}
-                            <span className="price" style={{ fontSize: '1.2rem' }}>
-                                {currencyFormat(props.totalAmount)}
-                            </span>
-                        </b>
-                    </div>
+                    <b>
+                        <span style={{ fontSize: '1.1rem' }}>Tổng: </span>
+                        <span className="price" style={{ fontSize: '1.2rem' }}>
+                            {currencyFormat(props.totalAmount)}
+                        </span>
+                    </b>
                 </div>
                 <div className={`more-oder ${show ? 'show' : ''}`}>
                     <p>

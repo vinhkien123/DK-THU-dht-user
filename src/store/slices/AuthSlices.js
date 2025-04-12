@@ -11,6 +11,7 @@ const authSlice = createSlice({
             full_name: null,
             token: null,
             avatar: null,
+            refCode: null,
         },
     },
     reducers: {

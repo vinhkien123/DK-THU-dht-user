@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import images from '~/assets/images';
 import { sidebarItem } from '~/constants';
-import { IoIosArrowUp } from 'react-icons/io';
+import { IoIosArrowUp, IoMdCopy } from 'react-icons/io';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { alert } from '~/utils/alert';
 import { useDispatch, useSelector } from 'react-redux';
@@ -10,6 +10,8 @@ import { successToast } from '~/utils/successToast';
 import { removeAllCart } from '~/store/slices/CartSlices';
 import { removeViewed } from '~/store/slices/ViewedSlices';
 import { API_CONFIG } from '~/configs/apiConfig';
+import { useCopy } from '~/hooks/useCopy';
+import { IoCheckmarkDone } from 'react-icons/io5';
 
 const AccountLayout = ({ children }) => {
     const user = useSelector((state) => state.auth.user);
@@ -17,6 +19,7 @@ const AccountLayout = ({ children }) => {
     const location = useLocation();
     const dispatch = useDispatch();
     const [show, setShow] = useState(false);
+    const { copy, handleCopy } = useCopy();
 
     const currentPath = location.pathname.replace('/account', '');
 
@@ -27,10 +30,11 @@ const AccountLayout = ({ children }) => {
             const result = await alert('Bạn có chắc chắn đăng xuất?');
 
             if (result.isConfirmed) {
+                localStorage.removeItem('access_token')
                 dispatch(logoutAccount());
                 dispatch(removeAllCart());
                 dispatch(removeViewed());
-                successToast('Đã đăng xuất!');
+                // successToast('Đã đăng xuất!');
             }
         }
     };
@@ -44,7 +48,29 @@ const AccountLayout = ({ children }) => {
                     ) : (
                         <img className="avatar" src={images.avatar} alt="" />
                     )}
-                    <p>{user.full_name}</p>
+                    <div>
+                        <p>{user.full_name}</p>
+                        {copy ? (
+                            <div
+                                className="d-flex align-items-center gap-1"
+                                style={{ cursor: 'pointer', fontSize: '0.9rem' }}
+                            >
+                                <IoCheckmarkDone />
+                                <p>Đã sao chép</p>
+                            </div>
+                        ) : (
+                            <div
+                                onClick={() =>
+                                    handleCopy(`https://sakimart.hhuuthien.cloud/sign-up?refCode=${user.refCode}`)
+                                }
+                                className="d-flex align-items-center gap-1"
+                                style={{ cursor: 'pointer', fontSize: '0.9rem', color: 'var(--blue-primary)' }}
+                            >
+                                <IoMdCopy />
+                                <p>Link giới thiệu</p>
+                            </div>
+                        )}
+                    </div>
                 </div>
                 <div>
                     <div className={`menu-container ${show ? 'show-list' : ''}`}>

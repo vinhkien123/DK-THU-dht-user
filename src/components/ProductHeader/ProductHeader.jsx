@@ -27,7 +27,7 @@ import { A11y, Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 
-const ProductHeader = ({ product, count, onMinus, onPlus }) => {
+const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
     const [contactInfo, setContactInfo] = useState(false);
     const dispatch = useDispatch();
     const [selectImg, setSelectImg] = useState(null);
@@ -193,7 +193,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus }) => {
                 <div className="mt-4" style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
                     <span>Chọn số lượng:</span>
                     <div>
-                        <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} />
+                        <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} onCount={onCount} />
                     </div>
                     <div className="add-cart-button" onClick={handleAddCart}>
                         <FontAwesomeIcon icon={faCartShopping} size="lg" color="rgb(17, 166, 189)" />

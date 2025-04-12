@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
 import InputPassword from '~/InputPassword/InputPassword';
 import { changePassword } from '~/services/AuthServices';
 import { showToast } from '~/utils/showToast';
 
 const PasswordPage = () => {
-    const user = useSelector((state) => state.auth.user);
     const [password, setPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPass, setConfirmPass] = useState('');
@@ -16,11 +14,11 @@ const PasswordPage = () => {
         } else if (confirmPass !== newPassword) {
             showToast('Mật khẩu không khớp!', 'error');
         } else {
-            await changePassword(user.token, { password, newPassword });
+            await changePassword({ password, newPassword });
         }
     };
     // console.log(confirmPass, newPassword);
-    
+
     return (
         <div>
             <h5>Đổi mật khẩu</h5>

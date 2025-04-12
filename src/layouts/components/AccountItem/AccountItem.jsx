@@ -12,6 +12,7 @@ const AccountItem = () => {
     const dispatch = useDispatch();
 
     const handleLogout = () => {
+        localStorage.removeItem('access_token');
         dispatch(logoutAccount());
         dispatch(removeAllCart());
         dispatch(removeViewed());

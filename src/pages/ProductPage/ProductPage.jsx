@@ -48,6 +48,11 @@ const ProductPage = () => {
         fetch();
     }, [id]);
 
+    const handleCount = (value) => {
+        console.log(value);
+        setCount(value);
+    };
+
     // useEffect(() => {
     //     const handleScroll = () => {
     //         const stickyElement = document.getElementById('sticky-element');
@@ -61,7 +66,13 @@ const ProductPage = () => {
     return (
         product !== null && (
             <div className="product-detail-div">
-                <ProductHeader product={product} count={count} onMinus={handleMinus} onPlus={handlePlus} />
+                <ProductHeader
+                    product={product}
+                    count={count}
+                    onMinus={handleMinus}
+                    onPlus={handlePlus}
+                    onCount={(value) => handleCount(value)}
+                />
                 <div className="product-detail-footer">
                     <div>
                         <ProductInformation infomation={product.detail} />
@@ -92,7 +103,12 @@ const ProductPage = () => {
                             <div style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
                                 <span>Chọn số lượng:</span>
                                 <div>
-                                    <CounterButton count={count} onMinus={handleMinus} onPlus={handlePlus} />
+                                    <CounterButton
+                                        count={count}
+                                        onMinus={handleMinus}
+                                        onPlus={handlePlus}
+                                        onCount={(value) => handleCount(value)}
+                                    />
                                 </div>
                             </div>
                         </div>

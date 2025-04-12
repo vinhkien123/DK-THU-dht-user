@@ -10,6 +10,7 @@ import { profile } from '~/services/AuthServices';
 import { createOrder } from '~/services/UserServices';
 import { removeAllCart } from '~/store/slices/CartSlices';
 import { currencyFormat } from '~/utils/currencyFormat';
+import { showToast } from '~/utils/showToast';
 import { successToast } from '~/utils/successToast';
 
 const PayPage = () => {
@@ -27,21 +28,23 @@ const PayPage = () => {
     });
     const [walletDht, setWalletDht] = useState(0);
     const [walletShopping, setWalletShopping] = useState(0);
-    const [infoAddress, setInfoAddress] = useState();
     const dispatch = useDispatch();
     // console.log(cartItems);
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await profile(user.token);
-            const pro = dataAddress.filter((item) => item.level1_id === data.province);
-            const dis = pro[0].level2s.filter((item) => item.level2_id === data.district);
-            const ward = dis[0].level3s.filter((item) => item.level3_id === data.ward);
-            setInfoAddress({ address: data.address, ward: ward[0].name, district: dis[0].name, province: pro[0].name });
-            setInfo((pre) => ({
-                ...pre,
-                orderAddress: `${data.address}, ${ward[0].name}, ${dis[0].name}, ${pro[0].name}`,
-            }));
+            const data = await profile();
+
+            console.log('sjhdsjhdjsd', data);
+            if (data.province !== '00') {
+                const pro = dataAddress.filter((item) => item.level1_id === data.province);
+                const dis = pro[0].level2s.filter((item) => item.level2_id === data.district);
+                const ward = dis[0].level3s.filter((item) => item.level3_id === data.ward);
+                setInfo((pre) => ({
+                    ...pre,
+                    orderAddress: `${data.address}, ${ward[0].name}, ${dis[0].name}, ${pro[0].name}`,
+                }));
+            }
             setWalletDht(data.wallet_dht);
             setWalletShopping(data.wallet_shopping);
         };
@@ -58,30 +61,36 @@ const PayPage = () => {
     console.log(info);
 
     const handlePay = async () => {
-        Swal.fire({
-            title: 'Đang xử lý thanh toán...',
-            text: 'Vui lòng không tắt trình duyệt.',
-            allowOutsideClick: false,
-            didOpen: () => {
-                Swal.showLoading();
-            },
-        });
-        const data = {
-            cart: cartItems.map((item) => {
-                return {
-                    productId: item.id,
-                    quantity: item.quantity,
-                    price: item.price,
-                };
-            }),
-            info,
-            walletName,
-        };
-        const result = await createOrder(data, user.token);
-        if (result) {
-            successToast('Đặt hàng thành công!');
-            dispatch(removeAllCart());
-            navigate('/account/orders');
+        if (info.orderAddress === '' || info.orderEmail === '' || info.orderName === '' || info.orderPhone === '') {
+            showToast('Vui lòng nhập thông tin giao hàng', 'error');
+        } else {
+            Swal.fire({
+                title: 'Đang xử lý thanh toán...',
+                text: 'Vui lòng không tắt trình duyệt.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                },
+            });
+            const data = {
+                cart: cartItems.map((item) => {
+                    return {
+                        productId: item.id,
+                        quantity: item.quantity,
+                        price: item.price,
+                    };
+                }),
+                info,
+                walletName,
+            };
+            const result = await createOrder(data);
+            if (result) {
+                successToast('Đặt hàng thành công!');
+                dispatch(removeAllCart());
+                navigate('/account/orders');
+            } else {
+                Swal.close();
+            }
         }
     };
 
@@ -143,10 +152,7 @@ const PayPage = () => {
                                 name="orderAddress"
                                 id="orderAddress"
                                 placeholder="Địa chỉ"
-                                value={
-                                    info.orderAddress ||
-                                    `${infoAddress?.address}, ${infoAddress?.ward}, ${infoAddress?.district}, ${infoAddress?.province}`
-                                }
+                                value={info.orderAddress}
                                 onChange={handleInfo}
                             />
                         </div>
@@ -222,9 +228,7 @@ const PayPage = () => {
                                         />
                                         <label htmlFor="wallet_dht">Thanh toán bằng Ví DHT</label>
                                     </div>
-                                    <p>
-                                        Ví còn lại: {currencyFormat(walletDht)}
-                                    </p>
+                                    <p>Ví còn lại: {currencyFormat(walletDht)}</p>
                                 </td>
                             </tr>
                             <tr>
@@ -239,9 +243,7 @@ const PayPage = () => {
                                         />
                                         <label htmlFor="wallet_shopping">Thanh toán bằng Ví mua hàng</label>
                                     </div>
-                                    <p>
-                                        Ví còn lại: {currencyFormat(walletShopping)}
-                                    </p>
+                                    <p>Ví còn lại: {currencyFormat(walletShopping)}</p>
                                 </td>
                             </tr>
                         </tbody>

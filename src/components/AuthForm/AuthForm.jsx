@@ -1,8 +1,6 @@
-import { AxiosError } from 'axios';
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
-import { ToastContainer } from 'react-toastify';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import images from '~/assets/images';
 import InputPassword from '~/InputPassword/InputPassword';
 import { login, register } from '~/services/AuthServices';
@@ -14,18 +12,21 @@ const AuthForm = ({ mode }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [check, setCheck] = useState(false);
+    const [searchParams] = useSearchParams();
+    const refCode = searchParams.get('refCode');
     const [userRegister, setUserRegister] = useState({
         name: '',
         phone: '',
         email: '',
         password: '',
-        ref: '',
+        ref: refCode || '',
         confirmPassword: '',
     });
     const [userLogin, setUserLogin] = useState({
         account: '',
         password: '',
     });
+    // console.log(searchParams.get('refcode'));
 
     const handleChangeRegister = (e) => {
         const { name, value } = e.target;
@@ -47,7 +48,7 @@ const AuthForm = ({ mode }) => {
         e.preventDefault();
         const { ref, confirmPassword, ...newData } = userRegister;
         // console.log(newData);
-        
+
         if (confirmPassword !== userRegister.password) {
             showToast('Mật khẩu không khớp', 'error');
         } else {
@@ -64,7 +65,6 @@ const AuthForm = ({ mode }) => {
 
     return (
         <div>
-            
             <div className="login-div">
                 <img src={images.dangnhap} alt="" />
                 <div className="login-frame">
@@ -131,10 +131,11 @@ const AuthForm = ({ mode }) => {
                             <input
                                 className="input-decor"
                                 name="ref"
-                                value={userRegister.ref}
+                                value={refCode ?? userRegister.ref}
                                 type="text"
                                 placeholder="Nhập mã giới thiệu (Nếu có)"
                                 onChange={handleChangeRegister}
+                                disabled={refCode}
                             />
                             <InputPassword
                                 className="input-decor"

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import images from '~/assets/images';
 import CommissionPoints from '~/components/CommissionPoints/CommissionPoints';
 import ConsumerWallet from '~/components/ConsumerWallet/ConsumerWallet';
@@ -17,22 +16,25 @@ const ProfilePage = () => {
         wallet_consuming: 0,
         wallet_commission: 0,
         wallet_shopping: 0,
+        pendingCommission: 0,
+        revenue: 0,
     });
-    const user = useSelector((state) => state.auth.user);
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await profile(user.token);
+            const data = await profile();
             setInfo({
                 wallet_dht: data.wallet_dht,
                 wallet_saving: data.wallet_saving,
                 wallet_consuming: data.wallet_consuming,
                 wallet_commission: data.wallet_commission,
                 wallet_shopping: data.wallet_shopping,
+                pendingCommission: data.pendingCommission,
+                revenue: data.revenue,
             });
         };
         fetch();
-    }, [user.token]);
+    }, []);
 
     return (
         <div className="profile-container">
@@ -42,8 +44,8 @@ const ProfilePage = () => {
                 <WalletItem img={images.tieudung} name="Ví tiêu dùng" point={info.wallet_consuming} />
                 <WalletItem img={images.hoahong} name="Ví hoa hồng" point={info.wallet_commission} />
                 <WalletItem img={images.vimuahang} name="Ví mua hàng" point={info.wallet_shopping} />
-                <WalletItem img={images.hoahongchuanhan} name="Hoa hồng chưa nhận" point={0} />
-                <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={0} />
+                <WalletItem img={images.hoahongchuanhan} name="Hoa hồng chưa nhận" point={info.pendingCommission} />
+                <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={info.revenue} />
             </div>
             <hr className="my-5" />
             <div className="profile-div-2">

@@ -37,8 +37,8 @@ const EditAccountPage = () => {
         if (avatar) {
             const formData = new FormData();
             formData.append('avatar', avatar);
-            await uploadAvatar(formData, user.token);
-            const data = await profile(user.token);
+            await uploadAvatar(formData);
+            const data = await profile();
             dispatch(updateAvatar(data.avatar));
             successToast('Cập nhật avatar thành công!');
         }

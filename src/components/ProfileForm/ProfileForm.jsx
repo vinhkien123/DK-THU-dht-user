@@ -25,7 +25,7 @@ const ProfileForm = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await profile(user.token);
+            const data = await profile();
             setInfo({
                 full_name: data.full_name,
                 gender: data.gender,
@@ -37,7 +37,7 @@ const ProfileForm = () => {
             setWard(data.ward);
         };
         fetch();
-    }, [user.token]);
+    }, []);
 
     useEffect(() => {
         const fetch = async () => {
@@ -94,7 +94,7 @@ const ProfileForm = () => {
     };
 
     const handleUpdate = async () => {
-        await updateInfo(user.token, {
+        await updateInfo({
             ...info,
             gender: Number(info.gender),
             birthday: info.birthday ? dateFormat(info.birthday) : undefined,

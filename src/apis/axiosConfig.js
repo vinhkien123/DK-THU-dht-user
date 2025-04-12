@@ -10,23 +10,36 @@ const axiosInstance = axios.create({
     },
 });
 
-// axiosInstance.interceptors.request.use(
-//     (config) => {
-//         // Add auth token
-//         // const token = Cookies.get(ACCESS_TOKEN_KEY);
-//         // const token = localStorage.getItem(ACCESS_TOKEN_KEY);
-//         const token = useSelector((state) => state.auth.accessToken);
+axiosInstance.interceptors.request.use(
+    (config) => {
+        // Add auth token
+        // const token = Cookies.get(ACCESS_TOKEN_KEY);
+        const token = localStorage.getItem('access_token');
 
-//         if (token) {
-//             config.headers.Authorization = `Bearer ${token}`;
-//         }
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
 
-//         // Add language
-//         config.headers['Accept-Language'] = 'vi';
+        // Add language
+        config.headers['Accept-Language'] = 'vi';
 
-//         return config;
-//     },
-//     (error) => Promise.reject(error),
-// );
+        return config;
+    },
+    (error) => Promise.reject(error),
+);
+
+axiosInstance.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        // Xử lý lỗi ví dụ: thông báo nếu token hết hạn
+        if (error.response && error.response.status === 401) {
+            // Xử lý lỗi 401 (chưa xác thực) tại đây, ví dụ: điều hướng đến trang đăng nhập
+            localStorage.removeItem('persist:root');
+            localStorage.removeItem('access_token');
+            window.location.reload();
+        }
+        return Promise.reject(error);
+    },
+);
 
 export default axiosInstance;

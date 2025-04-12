@@ -1,3 +1,4 @@
+import Swal from 'sweetalert2';
 import axiosInstance from '~/apis/axiosConfig';
 import { showToast } from '~/utils/showToast';
 
@@ -37,11 +38,10 @@ export const getAddress = async (provinceId, districtId) => {
     }
 };
 
-export const uploadAvatar = async (formData, token) => {
+export const uploadAvatar = async (formData) => {
     try {
         await axiosInstance.post(`/user/uploadAvatar`, formData, {
             headers: {
-                authorization: `Bearer ${token}`,
                 'content-type': 'multipart/form-data',
             },
         });
@@ -50,28 +50,21 @@ export const uploadAvatar = async (formData, token) => {
     }
 };
 
-export const checkCart = async (data, token) => {
+export const checkCart = async (data) => {
     try {
-        const response = await axiosInstance.post(`/user/checkCart`, data, {
-            headers: {
-                authorization: `Bearer ${token}`,
-            },
-        });
+        const response = await axiosInstance.post(`/user/checkCart`, data);
         return response.data.data;
     } catch (error) {
         console.log(error);
     }
 };
 
-export const createOrder = async (data, token) => {
+export const createOrder = async (data) => {
     try {
-        const response = await axiosInstance.post(`/user/createOrder`, data, {
-            headers: {
-                authorization: `Bearer ${token}`,
-            },
-        });
+        const response = await axiosInstance.post(`/user/createOrder`, data);
         return response.data.data;
     } catch (error) {
+        // Swal.close();
         showToast(error.response.data.message, 'error');
         console.log(error);
     }
@@ -84,7 +77,7 @@ export const getOrders = async (token, limit, page, status) => {
                 authorization: `Bearer ${token}`,
             },
         });
-        return response.data.data.array;
+        return response.data.data;
     } catch (error) {
         // showToast(error.response.data.message, 'error');
         console.log(error);

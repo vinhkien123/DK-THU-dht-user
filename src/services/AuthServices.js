@@ -17,8 +17,9 @@ export const register = async (user, navigate) => {
 export const login = async (user, dispatch, navigate) => {
     try {
         const response = await axiosInstance.post(`/user/login`, user);
-        const { id, email, phone, full_name, token, avatar } = response.data.data;
-        dispatch(loginSuccess({ id, email, phone, full_name, token, avatar }));
+        const { id, email, phone, full_name, token, avatar, refCode } = response.data.data;
+        localStorage.setItem('access_token', token);
+        dispatch(loginSuccess({ id, email, phone, full_name, token, avatar, refCode }));
         navigate('/', { replace: true });
     } catch (error) {
         showToast(error.response.data.message, 'error');
@@ -26,22 +27,18 @@ export const login = async (user, dispatch, navigate) => {
     }
 };
 
-export const profile = async (token) => {
+export const profile = async () => {
     try {
-        const response = await axiosInstance.get(`/user/profile`, {
-            headers: { authorization: `Bearer ${token}` },
-        });
+        const response = await axiosInstance.get(`/user/profile`);
         return response.data.data;
     } catch (error) {
         console.log(error);
     }
 };
 
-export const updateInfo = async (token, info) => {
+export const updateInfo = async (info) => {
     try {
-        const response = await axiosInstance.post(`/user/updateInfo`, info, {
-            headers: { authorization: `Bearer ${token}` },
-        });
+        const response = await axiosInstance.post(`/user/updateInfo`, info);
         successToast('Cập nhật thông tin thành công!');
         return response.data.data;
     } catch (error) {
@@ -50,11 +47,9 @@ export const updateInfo = async (token, info) => {
     }
 };
 
-export const changePassword = async (token, data) => {
+export const changePassword = async (data) => {
     try {
-        const response = await axiosInstance.post(`/user/changePassword`, data, {
-            headers: { authorization: `Bearer ${token}` },
-        });
+        const response = await axiosInstance.post(`/user/changePassword`, data);
         successToast('Đổi mật khẩu thành công!');
         return response.data.data;
     } catch (error) {
