@@ -16,6 +16,7 @@ import NotFoundPage from '~/pages/NotFoundPage/NotFoundPage';
 import ProfilePage from '~/pages/ProfilePage/ProfilePage';
 import PasswordPage from '~/pages/PasswordPage/PasswordPage';
 import ShopPage from '~/pages/ShopPage/ShopPage';
+import WalletHistory from '~/pages/WalletHistory/WalletHistory';
 
 const publicRoutes = [
     {
@@ -74,6 +75,11 @@ const privateRoutes = [
     {
         path: '/account/orders',
         component: PurchaseHistoryPage,
+        account: true,
+    },
+    {
+        path: '/account/history-wallet',
+        component: WalletHistory,
         account: true,
     },
     {

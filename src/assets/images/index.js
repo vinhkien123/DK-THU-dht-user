@@ -55,9 +55,11 @@ import doanhsohethong from './doanhsohethong.png';
 import pass from './password.svg';
 import wallet from './wallet.svg';
 import qrtpbank from './QR-Tpbank-Quan-Trong-Dat.jpg';
+import lichsusodu from './lichsusodu.svg';
 
 const images = {
     dht,
+    lichsusodu,
     qrtpbank,
     wallet,
     vimuahang,

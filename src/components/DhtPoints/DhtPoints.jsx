@@ -6,6 +6,7 @@ import { useCopy } from '~/hooks/useCopy';
 import { depositBank } from '~/services/BankServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
+import { showToast } from '~/utils/showToast';
 
 const DhtPoints = () => {
     const user = useSelector((state) => state.auth.user);
@@ -30,6 +31,10 @@ const DhtPoints = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (point === 0) {
+            showToast('Nhập đủ thông tin', 'error');
+            return;
+        }
         setChange(true);
     };
 
@@ -101,13 +106,13 @@ const DhtPoints = () => {
                             placeholder="Nhập số điểm (1 DHT = 1đ)"
                             className="input-decor"
                             value={point > 0 ? numberWithDots(point) : ''}
-                            required
+                            // required
                             onChange={(e) => setPoint(justNumbers(e.target.value))}
                             id="dht"
                         />
                     </div>
                     <div className="d-flex align-items-center gap-1">
-                        <input type="checkbox" name="" id="checkdht" required />
+                        <input type="checkbox" name="checksys" id="checkdht" required />
                         <label htmlFor="checkdht">
                             <b>Tôi đồng ý</b>
                         </label>

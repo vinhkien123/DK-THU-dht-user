@@ -13,6 +13,8 @@ import { ToastContainer } from 'react-toastify';
 
 function App() {
     const user = useSelector((state) => state.auth.user);
+    // const data = localStorage.getItem('persist:root');
+    // console.log(JSON.parse(JSON.parse(data).auth).user.token);
 
     return (
         <>

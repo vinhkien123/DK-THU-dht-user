@@ -1,3 +1,4 @@
 import dataAddress from './dvhc.json';
+import banks from './bank.json';
 
-export { dataAddress };
+export { dataAddress, banks };

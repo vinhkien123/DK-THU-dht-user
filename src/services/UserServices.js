@@ -1,6 +1,7 @@
 import Swal from 'sweetalert2';
 import axiosInstance from '~/apis/axiosConfig';
 import { showToast } from '~/utils/showToast';
+import { successToast } from '~/utils/successToast';
 
 export const getProvinces = async () => {
     try {
@@ -70,16 +71,57 @@ export const createOrder = async (data) => {
     }
 };
 
-export const getOrders = async (token, limit, page, status) => {
+export const getOrders = async (limit, page, status) => {
     try {
-        const response = await axiosInstance.get(`/user/orders?limit=${limit}&page=${page}&status=${status}`, {
-            headers: {
-                authorization: `Bearer ${token}`,
-            },
-        });
+        const response = await axiosInstance.get(`/user/orders?limit=${limit}&page=${page}&status=${status}`);
         return response.data.data;
     } catch (error) {
         // showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const transfer = async (data) => {
+    try {
+        const response = await axiosInstance.post(`/user/transfer`, data);
+        successToast(response.data.message);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const balanceChangeHistory = async (wallet, limit, page) => {
+    try {
+        const response = await axiosInstance.get(
+            `/user/balanceChangeHistory?wallet=${wallet}&limit=${limit}&page=${page}`,
+        );
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const selfTransfer = async (data) => {
+    try {
+        const response = await axiosInstance.post(`/user/selfTransfer`, data);
+        successToast(response.data.message);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const updateBankInfo = async (data) => {
+    try {
+        const response = await axiosInstance.post(`/user/updateBankInfo`, data);
+        successToast(response.data.message);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
         console.log(error);
     }
 };

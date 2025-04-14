@@ -1,7 +1,8 @@
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { profile, updateInfo } from '~/services/AuthServices';
+import { useProfile } from '~/hooks/useProfile';
+import { updateInfo } from '~/services/AuthServices';
 import { getDistricts, getProvinces, getWards } from '~/services/UserServices';
 import { updateFullName } from '~/store/slices/authSlices';
 import { dateFormat } from '~/utils/dateFormat';
@@ -15,6 +16,8 @@ const ProfileForm = () => {
         birthday: '',
         address: '',
     });
+    const { data: profile } = useProfile();
+
     const [provinces, setProvinces] = useState([]);
     const [province, setProvince] = useState('00');
     const [districts, setDistricts] = useState([]);
@@ -25,19 +28,21 @@ const ProfileForm = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await profile();
-            setInfo({
-                full_name: data.full_name,
-                gender: data.gender,
-                birthday: dayjs(data.birthday).format('YYYY-MM-DD'),
-                address: data.address,
-            });
-            setProvince(data.province);
-            setDistrict(data.district);
-            setWard(data.ward);
+            // const data = await profile();
+            if (profile) {
+                setInfo({
+                    full_name: profile.full_name,
+                    gender: profile.gender,
+                    birthday: dayjs(profile.birthday).format('YYYY-MM-DD'),
+                    address: profile.address,
+                });
+                setProvince(profile.province);
+                setDistrict(profile.district);
+                setWard(profile.ward);
+            }
         };
         fetch();
-    }, []);
+    }, [profile]);
 
     useEffect(() => {
         const fetch = async () => {

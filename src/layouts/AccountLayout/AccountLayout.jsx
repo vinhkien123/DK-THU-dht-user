@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { alert } from '~/utils/alert';
 import { useDispatch, useSelector } from 'react-redux';
 import { logoutAccount } from '~/store/slices/authSlices';
-import { successToast } from '~/utils/successToast';
+// import { successToast } from '~/utils/successToast';
 import { removeAllCart } from '~/store/slices/CartSlices';
 import { removeViewed } from '~/store/slices/ViewedSlices';
 import { API_CONFIG } from '~/configs/apiConfig';

@@ -96,15 +96,15 @@ export const sidebarItem = [
         name: 'Thông tin tài khoản',
         link: '/edit-account',
     },
-    // {
-    //     icon: images.diachi,
-    //     name: 'Địa chỉ',
-    //     link: '/address',
-    // },
     {
         icon: images.muahang,
         name: 'Lịch sử mua hàng',
         link: '/orders',
+    },
+    {
+        icon: images.lichsusodu,
+        name: 'Lịch sử số dư',
+        link: '/history-wallet',
     },
     {
         icon: images.daxem,
@@ -153,4 +153,19 @@ export const statusOrder = {
     pending: 'Đang chờ xử lý',
     success: 'Giao hàng thành công',
     cancel: 'ĐÃ HỦY',
+};
+
+export const typeBalance = {
+    deposit: 'Nạp tiền',
+    order: 'Đơn hàng',
+    cashback: 'Hoàn tiền',
+    cash_back: 'Hoàn tiền',
+    commission: 'Hoa hồng',
+    maxOut: 'Max out',
+    pendingCommission: 'Hoa hồng chờ nhận',
+    admin_update: 'Admin cập nhật',
+    transferPendingCommission: 'Hoa hồng',
+    revenue: 'Doanh số hệ thống',
+    transferConsuming: 'Chuyển điểm',
+    transfer_system: 'Chuyển điểm',
 };

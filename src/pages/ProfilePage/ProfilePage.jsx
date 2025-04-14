@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import images from '~/assets/images';
-import CommissionPoints from '~/components/CommissionPoints/CommissionPoints';
-import ConsumerWallet from '~/components/ConsumerWallet/ConsumerWallet';
 import DhtPoints from '~/components/DhtPoints/DhtPoints';
 import EnergySavings from '~/components/EnergySavings/EnergySavings';
 import SystemPoints from '~/components/SystemPoints/SystemPoints';
+import TransferPersonalPoints from '~/components/TransferPersonalPoints/TransferPersonalPoints';
 import UnCommissionPoints from '~/components/UnCommissionPoints/UnCommissionPoints';
 import WalletItem from '~/components/WalletItem/WalletItem';
-import { profile } from '~/services/AuthServices';
+import { useProfile } from '~/hooks/useProfile';
 
 const ProfilePage = () => {
     const [info, setInfo] = useState({
@@ -20,21 +19,25 @@ const ProfilePage = () => {
         revenue: 0,
     });
 
+    const { data: profile } = useProfile();
+
     useEffect(() => {
         const fetch = async () => {
-            const data = await profile();
-            setInfo({
-                wallet_dht: data.wallet_dht,
-                wallet_saving: data.wallet_saving,
-                wallet_consuming: data.wallet_consuming,
-                wallet_commission: data.wallet_commission,
-                wallet_shopping: data.wallet_shopping,
-                pendingCommission: data.pendingCommission,
-                revenue: data.revenue,
-            });
+            // const data = await profile();
+            if (profile) {
+                setInfo({
+                    wallet_dht: profile.wallet_dht,
+                    wallet_saving: profile.wallet_saving,
+                    wallet_consuming: profile.wallet_consuming,
+                    wallet_commission: profile.wallet_commission,
+                    wallet_shopping: profile.wallet_shopping,
+                    pendingCommission: profile.pendingCommission,
+                    revenue: profile.revenue,
+                });
+            }
         };
         fetch();
-    }, []);
+    }, [profile]);
 
     return (
         <div className="profile-container">
@@ -51,11 +54,29 @@ const ProfilePage = () => {
             <div className="profile-div-2">
                 <div className="profile-item">
                     <DhtPoints />
-                    <SystemPoints />
-                    <ConsumerWallet />
+                    <SystemPoints profile={profile} />
+                    <TransferPersonalPoints
+                        title="CHUYỂN ĐIỂM VÍ TIÊU DÙNG"
+                        selectOptions={[
+                            { value: 'wallet_dht', label: 'Ví DHT' },
+                            { value: 'wallet_commission', label: 'Ví hoa hồng' },
+                        ]}
+                        fromWallet="wallet_consuming"
+                    />
                 </div>
                 <div className="profile-item">
-                    <CommissionPoints />
+                    <TransferPersonalPoints
+                        title="CHUYỂN ĐIỂM VÍ HOA HỒNG"
+                        selectOptions={[
+                            { value: 'wallet_dht', label: 'Ví DHT' },
+                            {
+                                value: 'bank_account',
+                                label: `Tài khoản ngân hàng (thu phí ${profile?.config.withdrawFeePercent}%)`,
+                            },
+                        ]}
+                        fromWallet="wallet_commission"
+                        profile={profile}
+                    />
                     <UnCommissionPoints />
                     <EnergySavings />
                 </div>

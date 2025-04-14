@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { logoutAccount } from '~/store/slices/authSlices';
 import { removeAllCart } from '~/store/slices/CartSlices';
 import { removeViewed } from '~/store/slices/ViewedSlices';
-import { successToast } from '~/utils/successToast';
+// import { successToast } from '~/utils/successToast';
 
 const AccountItem = () => {
     const dispatch = useDispatch();
@@ -16,7 +16,7 @@ const AccountItem = () => {
         dispatch(logoutAccount());
         dispatch(removeAllCart());
         dispatch(removeViewed());
-        successToast('Đã đăng xuất!');
+        // successToast('Đã đăng xuất!');
     };
     return (
         <div className="py-3 d-flex flex-column gap-2">

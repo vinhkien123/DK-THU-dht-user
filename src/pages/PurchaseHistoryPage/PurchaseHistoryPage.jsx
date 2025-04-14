@@ -1,18 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import ItemOrder from '~/components/ItemOrder/ItemOrder';
+import Limit from '~/components/Limit/Limit';
 import Loading from '~/components/Loading/Loading';
 import Pagination from '~/components/Pagination/Pagination';
 import { getOrders } from '~/services/UserServices';
 
 const PurchaseHistoryPage = () => {
-    const user = useSelector((state) => state.auth.user);
     const [status, setStatus] = useState('all');
     const [orders, setOrders] = useState([]);
     const [limit, setLimit] = useState(5);
     const [total, setTotal] = useState(0);
     const [page, setPage] = useState(1);
-    const [loading, setLoading] = useState(true);
+    // const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -21,18 +20,19 @@ const PurchaseHistoryPage = () => {
     useEffect(() => {
         const fetch = async () => {
             try {
-                setLoading(true);
-                const data = await getOrders(user.token, limit, page, status);
+                // setLoading(true);
+                const data = await getOrders(limit, page, status);
                 setOrders(data.array);
                 setTotal(data.total);
             } catch (error) {
                 console.log(error);
-            } finally {
-                setLoading(false);
             }
+            // finally {
+            //     setLoading(false);
+            // }
         };
         fetch();
-    }, [user.token, status, limit, page]);
+    }, [status, limit, page]);
     // console.log(orders);
 
     return (
@@ -80,47 +80,40 @@ const PurchaseHistoryPage = () => {
                 <div className="cross-ordrer"></div>
             </div>
             <div>
-                {loading ? (
-                    <div className="mt-5">
-                        <Loading />
-                    </div>
-                ) : orders.length > 0 ? (
-                    <div>
-                        <div className="d-flex align-items-center gap-2 justify-content-end my-3">
-                            <p>Hiển thị</p>
-                            <select
-                                name=""
-                                id=""
-                                value={limit}
-                                onChange={(e) => {
-                                    setLimit(e.target.value);
+                {
+                    //     loading ? (
+                    //     <div className="mt-5">
+                    //         <Loading />
+                    //     </div>
+                    // ) :
+                    orders.length > 0 ? (
+                        <div>
+                            <Limit
+                                limit={limit}
+                                onLimit={(value) => {
+                                    setLimit(value);
                                     setPage(1);
                                 }}
-                                className="limit-select"
-                            >
-                                <option value="5">5</option>
-                                <option value="10">10</option>
-                                <option value="20">20</option>
-                            </select>
-                            <p>đơn hàng</p>
+                                type="đơn hàng"
+                            />
+                            <div className="d-flex flex-column gap-4">
+                                {orders.map((item) => (
+                                    <ItemOrder key={item.id} props={item} />
+                                ))}
+                            </div>
+                            <Pagination
+                                length={total}
+                                limit={limit}
+                                onCurrentPage={(value) => setPage(value)}
+                                currentPage={page}
+                            />
                         </div>
-                        <div className="d-flex flex-column gap-4">
-                            {orders.map((item) => (
-                                <ItemOrder key={item.id} props={item} />
-                            ))}
+                    ) : (
+                        <div className="mt-3">
+                            <p>Không có đơn hàng nào.</p>
                         </div>
-                        <Pagination
-                            length={total}
-                            limit={limit}
-                            onCurrentPage={(value) => setPage(value)}
-                            currentPage={page}
-                        />
-                    </div>
-                ) : (
-                    <div className="mt-3">
-                        <p>Không có đơn hàng nào.</p>
-                    </div>
-                )}
+                    )
+                }
             </div>
         </div>
     );
