@@ -56,9 +56,11 @@ import pass from './password.svg';
 import wallet from './wallet.svg';
 import qrtpbank from './QR-Tpbank-Quan-Trong-Dat.jpg';
 import lichsusodu from './lichsusodu.svg';
+import maxout from './maxout.svg';
 
 const images = {
     dht,
+    maxout,
     lichsusodu,
     qrtpbank,
     wallet,

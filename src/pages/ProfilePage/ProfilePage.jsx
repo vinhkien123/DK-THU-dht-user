@@ -4,7 +4,6 @@ import DhtPoints from '~/components/DhtPoints/DhtPoints';
 import EnergySavings from '~/components/EnergySavings/EnergySavings';
 import SystemPoints from '~/components/SystemPoints/SystemPoints';
 import TransferPersonalPoints from '~/components/TransferPersonalPoints/TransferPersonalPoints';
-import UnCommissionPoints from '~/components/UnCommissionPoints/UnCommissionPoints';
 import WalletItem from '~/components/WalletItem/WalletItem';
 import { useProfile } from '~/hooks/useProfile';
 
@@ -17,6 +16,7 @@ const ProfilePage = () => {
         wallet_shopping: 0,
         pendingCommission: 0,
         revenue: 0,
+        maxOut: 0,
     });
 
     const { data: profile } = useProfile();
@@ -33,6 +33,7 @@ const ProfilePage = () => {
                     wallet_shopping: profile.wallet_shopping,
                     pendingCommission: profile.pendingCommission,
                     revenue: profile.revenue,
+                    maxOut: profile.maxOut,
                 });
             }
         };
@@ -49,6 +50,7 @@ const ProfilePage = () => {
                 <WalletItem img={images.vimuahang} name="Ví mua hàng" point={info.wallet_shopping} />
                 <WalletItem img={images.hoahongchuanhan} name="Hoa hồng chưa nhận" point={info.pendingCommission} />
                 <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={info.revenue} />
+                <WalletItem img={images.maxout} name="Max out" point={info.maxOut} />
             </div>
             <hr className="my-5" />
             <div className="profile-div-2">
@@ -62,6 +64,7 @@ const ProfilePage = () => {
                             { value: 'wallet_commission', label: 'Ví hoa hồng' },
                         ]}
                         fromWallet="wallet_consuming"
+                        profile={profile}
                     />
                 </div>
                 <div className="profile-item">

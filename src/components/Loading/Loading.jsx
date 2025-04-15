@@ -2,7 +2,7 @@ import React from 'react';
 
 const Loading = () => {
     return (
-        <div className="loading-div">
+        <div className="">
             <p>Đang tải dữ liệu...</p>
         </div>
     );

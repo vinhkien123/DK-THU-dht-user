@@ -1,6 +1,12 @@
 import axiosInstance from '~/apis/axiosConfig';
 
 export const getAllCategory = async () => {
-    const response = await axiosInstance.get(`/ecommerce/categories`);    
-    return response.data.data;
+    try {
+        const response = await axiosInstance.get(`/ecommerce/categories`);
+        console.log(response.data.data);
+
+        return response.data.data;
+    } catch (error) {
+        console.log(error);
+    }
 };

@@ -14,8 +14,8 @@ axiosInstance.interceptors.request.use(
     (config) => {
         // Add auth token
         // const token = Cookies.get(ACCESS_TOKEN_KEY);
-        const token = localStorage.getItem('access_token');
-        // const token = JSON.parse(JSON.parse(data).auth).user.token;
+        // const token = localStorage.getItem('access_token');
+        const token = JSON.parse(JSON.parse(localStorage.getItem('persist:root')).auth).token;
 
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;

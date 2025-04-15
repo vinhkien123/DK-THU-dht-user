@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
 import HeaderMini from '../components/HeaderMini/HeaderMini';
-import Subcategory from '~/components/Subcategory/Subcategory';
 import CategoryTree from '~/components/CategoryTree/CategoryTree';
 import { useLocation } from 'react-router-dom';
 import Signboard from '~/layouts/components/Signboard/Signboard';

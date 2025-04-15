@@ -1,22 +1,20 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useProfile } from '~/hooks/useProfile';
 import { updateInfo } from '~/services/AuthServices';
 import { getDistricts, getProvinces, getWards } from '~/services/UserServices';
-import { updateFullName } from '~/store/slices/authSlices';
 import { dateFormat } from '~/utils/dateFormat';
 
 const ProfileForm = () => {
-    const user = useSelector((state) => state.auth.user);
-    const dispatch = useDispatch();
+    // const user = useSelector((state) => state.auth.user);
+    const { data: profile } = useProfile();
     const [info, setInfo] = useState({
-        full_name: user.full_name,
+        full_name: '',
         gender: 0,
         birthday: '',
         address: '',
     });
-    const { data: profile } = useProfile();
 
     const [provinces, setProvinces] = useState([]);
     const [province, setProvince] = useState('00');
@@ -98,8 +96,17 @@ const ProfileForm = () => {
         }));
     };
 
+    const queryClient = useQueryClient();
+
+    const mutation = useMutation({
+        mutationFn: updateInfo,
+        onSuccess: () => {
+            queryClient.refetchQueries(['profile']);
+        },
+    });
+
     const handleUpdate = async () => {
-        await updateInfo({
+        mutation.mutate({
             ...info,
             gender: Number(info.gender),
             birthday: info.birthday ? dateFormat(info.birthday) : undefined,
@@ -107,7 +114,6 @@ const ProfileForm = () => {
             district,
             ward,
         });
-        dispatch(updateFullName(info.full_name));
     };
     // console.log({ ...info, birthday: dateFormat(info.birthday), province, district, ward });
 
@@ -180,7 +186,7 @@ const ProfileForm = () => {
                         id="phone"
                         placeholder="Nhập số điện thoại"
                         className="input-decor"
-                        value={user.phone}
+                        value={profile?.phone}
                         disabled
                     />
                 </div>
@@ -193,7 +199,7 @@ const ProfileForm = () => {
                         id="email"
                         placeholder="Nhập email"
                         className="input-decor"
-                        value={user.email}
+                        value={profile?.email}
                         disabled
                     />
                 </div>

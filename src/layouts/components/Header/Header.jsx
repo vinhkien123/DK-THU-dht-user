@@ -5,12 +5,12 @@ import Navbar from '../Navbar/Navbar';
 import { BsList } from 'react-icons/bs';
 import { Link } from 'react-router-dom';
 import { useGetAll } from '~/hooks/useGetAll';
-import { getAllCategory } from '~/services/CategoryService';
 import OffcanvasPanel from '../OffcanvasPanel/OffcanvasPanel';
+import Loading from '~/components/Loading/Loading';
 
 const Header = () => {
     const [show, setShow] = useState(false);
-    const { data: categories } = useGetAll(getAllCategory);
+    const { data: categories, isLoading } = useGetAll();
 
     return (
         <div style={{ zIndex: 11 }}>
@@ -48,7 +48,13 @@ const Header = () => {
                 <div className="search-div grid wide">
                     <Search />
                 </div>
-                <OffcanvasPanel categories={categories} show={show} handleClose={() => setShow(false)} />
+                {isLoading ? (
+                    <Loading />
+                ) : (
+                    categories && (
+                        <OffcanvasPanel categories={categories} show={show} handleClose={() => setShow(false)} />
+                    )
+                )}
             </div>
         </div>
     );

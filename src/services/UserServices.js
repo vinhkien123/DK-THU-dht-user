@@ -1,5 +1,6 @@
 import Swal from 'sweetalert2';
 import axiosInstance from '~/apis/axiosConfig';
+import { processing } from '~/utils/processing';
 import { showToast } from '~/utils/showToast';
 import { successToast } from '~/utils/successToast';
 
@@ -83,7 +84,22 @@ export const getOrders = async (limit, page, status) => {
 
 export const transfer = async (data) => {
     try {
+        processing('Đang xử lý giao dịch');
         const response = await axiosInstance.post(`/user/transfer`, data);
+        Swal.close()
+        successToast(response.data.message);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const transferWallet = async (data) => {
+    try {
+        processing('Đang xử lý giao dịch');
+        const response = await axiosInstance.post(`/user/transferWallet`, data);
+        Swal.close()
         successToast(response.data.message);
         return response.data.data;
     } catch (error) {
@@ -106,7 +122,9 @@ export const balanceChangeHistory = async (wallet, limit, page) => {
 
 export const selfTransfer = async (data) => {
     try {
+        processing('Đang xử lý giao dịch');
         const response = await axiosInstance.post(`/user/selfTransfer`, data);
+        Swal.close();
         successToast(response.data.message);
         return response.data.data;
     } catch (error) {

@@ -1,23 +1,13 @@
-import { AxiosError } from 'axios';
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { getAllCategory } from '~/services/CategoryService';
 
-export const useGetAll = (getAPI) => {
-    const [data, setData] = useState([]);
+export const useGetAll = () => {
+    const { data, isLoading, isError, refetch } = useQuery({
+        queryKey: ['categories'], // Phải luôn sử dụng queryKey dưới dạng mảng
+        queryFn: getAllCategory, // Hàm gọi API
+    });
+    // console.log(data, isLoading, isError, refetch);
     
 
-    useEffect(() => {
-        const fetch = async () => {
-            try {
-                const data = await getAPI();
-                setData(data);
-            } catch (error) {
-                if (error instanceof AxiosError) {
-                    // message.error(error.response?.data.message);
-                }
-            }
-        };
-        fetch();
-    }, [getAPI]);
-
-    return { data };
+    return { data, isLoading, isError, refetch };
 };

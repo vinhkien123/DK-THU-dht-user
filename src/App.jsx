@@ -12,9 +12,13 @@ import { useSelector } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 
 function App() {
-    const user = useSelector((state) => state.auth.user);
+    // const user = useSelector((state) => state.auth.user);
     // const data = localStorage.getItem('persist:root');
     // console.log(JSON.parse(JSON.parse(data).auth).user.token);
+    // const token = localStorage.getItem('token');
+    // console.log(JSON.parse('persist:root'));
+
+    const token = useSelector((state) => state.auth.token);    
 
     return (
         <>
@@ -28,7 +32,7 @@ function App() {
                                 key={index}
                                 path={route.path}
                                 element={
-                                    (route.path === '/sign-in' || route.path === '/sign-up') && user.token !== null ? (
+                                    (route.path === '/sign-in' || route.path === '/sign-up') && token !== null ? (
                                         <Navigate to="/" replace />
                                     ) : route.layout === null ? (
                                         <Fragment>
@@ -47,7 +51,7 @@ function App() {
                                 key={index}
                                 path={route.path}
                                 element={
-                                    user.token !== null ? (
+                                    token !== null ? (
                                         route.layout === null ? (
                                             <Fragment>
                                                 <route.component />

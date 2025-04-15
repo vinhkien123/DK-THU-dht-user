@@ -1,21 +1,23 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import React, { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+// import { useDispatch } from 'react-redux';
 import images from '~/assets/images';
 import BankAccountForm from '~/components/BankAccountForm/BankAccountForm';
 import IdForm from '~/components/IdForm/IdForm';
 import ProfileForm from '~/components/ProfileForm/ProfileForm';
 import { API_CONFIG } from '~/configs/apiConfig';
-import { profile } from '~/services/AuthServices';
+import { useProfile } from '~/hooks/useProfile';
 import { uploadAvatar } from '~/services/UserServices';
-import { updateAvatar } from '~/store/slices/authSlices';
+// import { updateAvatar } from '~/store/slices/authSlices';
 import { successToast } from '~/utils/successToast';
 
 const EditAccountPage = () => {
-    const user = useSelector((state) => state.auth.user);
+    // const user = useSelector((state) => state.auth.user);
     const inputFile = useRef(null);
     const [avatar, setAvatar] = useState();
     const [avatarBase, setAvatarBase] = useState();
-    const dispatch = useDispatch();
+    // const dispatch = useDispatch();
+    const { data: profile } = useProfile();
     // console.log(user.avatar, avatar);
 
     const handleFile = () => {
@@ -33,18 +35,23 @@ const EditAccountPage = () => {
         setAvatarBase(URL.createObjectURL(e.target.files[0]));
     };
 
+    const queryClient = useQueryClient();
+
+    const mutation = useMutation({
+        mutationFn: uploadAvatar,
+        onSuccess: () => {
+            queryClient.refetchQueries(['profile']);
+        },
+    });
+
     const handleUpdate = async () => {
         if (avatar) {
             const formData = new FormData();
             formData.append('avatar', avatar);
-            await uploadAvatar(formData);
-            const data = await profile();
-            dispatch(updateAvatar(data.avatar));
+            mutation.mutate(formData);
             successToast('Cập nhật avatar thành công!');
         }
     };
-    // console.log(avatar);
-    // console.log(user.avatar);
 
     return (
         <div className="edit-account-div">
@@ -56,8 +63,8 @@ const EditAccountPage = () => {
                             <div className="img">
                                 {avatarBase ? (
                                     <img src={avatarBase} alt="" />
-                                ) : user.avatar !== null ? (
-                                    <img src={`${API_CONFIG.AVATAR_URL}/${user.avatar}`} alt="" />
+                                ) : profile?.avatar !== null ? (
+                                    <img src={`${API_CONFIG.AVATAR_URL}/${profile?.avatar}`} alt="" />
                                 ) : (
                                     <img src={images.avatar} alt="" />
                                 )}

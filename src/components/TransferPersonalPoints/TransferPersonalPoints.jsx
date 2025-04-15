@@ -49,6 +49,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                                     Chi nhánh: <b>{profile.bank.bankBranch}</b>
                                 </li>
                             )}
+                            <Link to={'/account/edit-account#bank-info'}>Cập nhật</Link>
                         </ul>
                     );
                 });
@@ -63,6 +64,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
         },
     });
 
+    console.log(fromWallet);
     const handleSubmit = (e) => {
         e.preventDefault();
         if (!check) {
@@ -73,11 +75,19 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
             showToast('Nhập đủ thông tin', 'error');
             return;
         }
+
         if (profile[fromWallet] >= amount) {
-            mutation.mutate({ fromWallet, toWallet, amount });
-            setAmount(0);
-            setToWallet(selectOptions[0].value);
-            setDivShow();
+            mutation.mutate(
+                { fromWallet, toWallet, amount },
+                {
+                    onSuccess: () => {
+                        setAmount(0);
+                        setToWallet(selectOptions[0].value);
+                        setDivShow();
+                        setCheck(false);
+                    },
+                },
+            );
         } else {
             showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
         }
@@ -124,6 +134,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                         name=""
                         id={`${fromWallet}-check`}
                         value={check}
+                        checked={check}
                         onChange={() => setCheck((pre) => !pre)}
                     />
                     <label htmlFor={`${fromWallet}-check`}>

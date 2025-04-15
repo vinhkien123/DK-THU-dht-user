@@ -1,5 +1,5 @@
 import axiosInstance from '~/apis/axiosConfig';
-import { loginSuccess } from '~/store/slices/authSlices';
+import { loginToken } from '~/store/slices/authSlices';
 import { showToast } from '~/utils/showToast';
 import { successToast } from '~/utils/successToast';
 
@@ -17,9 +17,7 @@ export const register = async (user, navigate) => {
 export const login = async (user, dispatch, navigate) => {
     try {
         const response = await axiosInstance.post(`/user/login`, user);
-        const { id, email, phone, full_name, token, avatar, refCode } = response.data.data;
-        localStorage.setItem('access_token', token);
-        dispatch(loginSuccess({ id, email, phone, full_name, token, avatar, refCode }));
+        dispatch(loginToken(response.data.data.token));
         navigate('/', { replace: true });
     } catch (error) {
         showToast(error.response.data.message, 'error');

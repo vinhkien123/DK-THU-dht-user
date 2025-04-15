@@ -4,7 +4,7 @@ import { sidebarItem } from '~/constants';
 import { IoIosArrowUp, IoMdCopy } from 'react-icons/io';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { alert } from '~/utils/alert';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { logoutAccount } from '~/store/slices/authSlices';
 // import { successToast } from '~/utils/successToast';
 import { removeAllCart } from '~/store/slices/CartSlices';
@@ -12,9 +12,11 @@ import { removeViewed } from '~/store/slices/ViewedSlices';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { useCopy } from '~/hooks/useCopy';
 import { IoCheckmarkDone } from 'react-icons/io5';
+import { useProfile } from '~/hooks/useProfile';
 
 const AccountLayout = ({ children }) => {
-    const user = useSelector((state) => state.auth.user);
+    // const user = useSelector((state) => state.auth.user);
+    const { data: profile } = useProfile();
     const navigate = useNavigate();
     const location = useLocation();
     const dispatch = useDispatch();
@@ -30,7 +32,7 @@ const AccountLayout = ({ children }) => {
             const result = await alert('Bạn có chắc chắn đăng xuất?');
 
             if (result.isConfirmed) {
-                localStorage.removeItem('access_token')
+                localStorage.removeItem('access_token');
                 dispatch(logoutAccount());
                 dispatch(removeAllCart());
                 dispatch(removeViewed());
@@ -43,13 +45,13 @@ const AccountLayout = ({ children }) => {
         <div className="account-div">
             <div className="sidebar">
                 <div className="menu-item first">
-                    {user.avatar !== null ? (
-                        <img className="avatar" src={`${API_CONFIG.AVATAR_URL}/${user.avatar}`} alt="" />
+                    {profile && profile.avatar !== null ? (
+                        <img className="avatar" src={`${API_CONFIG.AVATAR_URL}/${profile?.avatar}`} alt="" />
                     ) : (
                         <img className="avatar" src={images.avatar} alt="" />
                     )}
                     <div>
-                        <p>{user.full_name}</p>
+                        <p>{profile?.full_name}</p>
                         {copy ? (
                             <div
                                 className="d-flex align-items-center gap-1"
@@ -61,7 +63,7 @@ const AccountLayout = ({ children }) => {
                         ) : (
                             <div
                                 onClick={() =>
-                                    handleCopy(`https://sakimart.hhuuthien.cloud/sign-up?refCode=${user.refCode}`)
+                                    handleCopy(`https://sakimart.hhuuthien.cloud/sign-up?refCode=${profile?.refCode}`)
                                 }
                                 className="d-flex align-items-center gap-1"
                                 style={{ cursor: 'pointer', fontSize: '0.9rem', color: 'var(--blue-primary)' }}

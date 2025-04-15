@@ -1,6 +1,5 @@
 import React, { memo, useCallback, useState } from 'react';
 import Category from '../Category/Category';
-import Subcategory from '../Subcategory/Subcategory';
 import { Link } from 'react-router-dom';
 
 const CategoryTree = ({ onMouseEnter, onMouseLeave }) => {
@@ -13,7 +12,7 @@ const CategoryTree = ({ onMouseEnter, onMouseLeave }) => {
 
     return (
         <div onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} className="cate-tree-div">
-            <div className="cate-tree">
+            <div className={`cate-tree ${showCate ? '' : 'hidden-div'}`}>
                 <Category onHover={handleHover} subCategories={setSub} mouseLeave={showCate} />
                 <div
                     onMouseEnter={() => setShowCate(true)}

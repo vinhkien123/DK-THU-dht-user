@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import { getAllCategory } from '~/services/CategoryService';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { useGetAll } from '~/hooks/useGetAll';
 import { Link } from 'react-router-dom';
+import Loading from '../Loading/Loading';
 
 const FeaturedCategories = () => {
     const [clicked, setClicked] = useState(false);
@@ -13,11 +13,17 @@ const FeaturedCategories = () => {
         setClicked(true);
     };
 
-    const { data: categories } = useGetAll(getAllCategory);
+    const { data: categories, isLoading } = useGetAll();
 
-    const visibleList = clicked ? categories : categories.slice(0, 10);
+    // if (isLoading) {
+    //    return <Loading />;
+    // }
 
-    return (
+    const visibleList = clicked ? categories : categories?.slice(0, 10);
+
+    return isLoading ? (
+        <Loading />
+    ) : (
         <div className="fetucate mt-4">
             <h5>Danh mục nổi bật</h5>
             <div className="fetucate-list mt-4">

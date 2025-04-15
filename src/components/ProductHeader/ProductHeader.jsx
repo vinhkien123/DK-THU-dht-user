@@ -18,9 +18,7 @@ import 'react-inner-image-zoom/lib/styles.min.css';
 import InnerImageZoom from 'react-inner-image-zoom';
 import Carousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
-import ModalImage from 'react-modal-image';
 import { responsive } from '~/utils/responsive';
-import AliceCarousel from 'react-alice-carousel';
 import 'react-alice-carousel/lib/alice-carousel.css';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Navigation } from 'swiper/modules';
@@ -147,8 +145,9 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         annaderita, colagentuoi, collagen, collagennhat, exodanguong, exosome, exosomedanguong,
                         hazalbeauty, lamdep, myphamngoai, nhatban, thucphamchucnang, tpcn, xuhuong
                     </p>
-                </div> */}
+                </div> 
                 <hr />
+                */}
                 <p className="mt-3">
                     Thương hiệu:
                     <span className="ms-2" style={{ color: 'var(--blue-primary)', cursor: 'pointer' }}>

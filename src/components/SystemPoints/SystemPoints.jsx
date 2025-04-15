@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import React, { useState } from 'react';
 // import { useProfile } from '~/hooks/useProfile';
-import { transfer } from '~/services/UserServices';
+import { transfer, transferWallet } from '~/services/UserServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
 import { showToast } from '~/utils/showToast';
@@ -26,7 +26,7 @@ const SystemPoints = ({ profile }) => {
     const queryClient = useQueryClient();
 
     const mutation = useMutation({
-        mutationFn: transfer,
+        mutationFn: data.walletName !== 'wallet' ? transfer : transferWallet,
         onSuccess: () => {
             queryClient.refetchQueries(['profile']);
         },
@@ -42,9 +42,32 @@ const SystemPoints = ({ profile }) => {
             showToast('Nhập đủ thông tin', 'error');
             return;
         }
-        profile[data.walletName] >= data.amount
-            ? mutation.mutate(data)
-            : showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
+        if (data.walletName !== 'wallet') {
+            profile[data.walletName] >= data.amount
+                ? mutation.mutate(data)
+                : showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
+        } else {
+            if (profile.wallet_commission >= data.amount) {
+                mutation.mutate(
+                    {
+                        receiver: data.receiver,
+                        fromWallet: 'wallet_commission',
+                        toWallet: 'wallet_dht',
+                        amount: data.amount,
+                    },
+                    {
+                        onSuccess: () => {
+                            setData({
+                                receiver: '',
+                                walletName: 'wallet_saving',
+                                amount: 0,
+                            });
+                            setCheck(false);
+                        },
+                    },
+                );
+            } else showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
+        }
     };
 
     return (
@@ -67,7 +90,7 @@ const SystemPoints = ({ profile }) => {
                 </div>
                 <div className="input-item-column">
                     <label htmlFor="acc2">
-                        Chuyển điểm đến <span style={{ color: 'red' }}>*</span>
+                        Hình thức <span style={{ color: 'red' }}>*</span>
                     </label>
                     <select
                         id="acc2"
@@ -78,10 +101,15 @@ const SystemPoints = ({ profile }) => {
                     >
                         {/* {profile.config} */}
                         <option value="wallet_saving">
-                            Ví tiết kiệm (thu phí {profile?.config.transferWalletSavingFeePercent}%)
+                            Từ ví tiết kiệm đến ví tiết kiệm (thu phí {profile?.config.transferWalletSavingFeePercent}%)
                         </option>
                         <option value="wallet_consuming">
-                            Ví tiêu dùng (thu phí {profile?.config.transferWalletConsumingFeePercent}%)
+                            Từ ví tiêu dùng đến ví tiêu dùng (thu phí{' '}
+                            {profile?.config.transferWalletConsumingFeePercent}%)
+                        </option>
+                        <option value="wallet">
+                            Từ ví hoa hồng đến ví DHT (thu phí{' '}
+                            {profile?.config.transferWalletCommissionToWalletDHTFeePercent}%)
                         </option>
                     </select>
                 </div>
@@ -105,6 +133,7 @@ const SystemPoints = ({ profile }) => {
                         name="checksys"
                         id="checksys"
                         value={check}
+                        checked={check}
                         onChange={() => setCheck((pre) => !pre)}
                     />
                     <label htmlFor="checksys">

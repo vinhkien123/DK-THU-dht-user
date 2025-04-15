@@ -8,18 +8,19 @@ import { Link, useNavigate } from 'react-router-dom';
 import Help from '~/layouts/components/Help/Help';
 import { API_CONFIG } from '~/configs/apiConfig';
 import Hotline from '../Hotline/Hotline';
-import { useSelector } from 'react-redux';
 import AccountItem from '../AccountItem/AccountItem';
+import { useProfile } from '~/hooks/useProfile';
 
 const OffcanvasPanel = ({ categories, show, handleClose }) => {
     const [select, setSelect] = useState(null);
-    const user = useSelector((state) => state.auth.user);
+    // const user = useSelector((state) => state.auth.user);
+    const { data: profile } = useProfile();
     const indexRef = useRef(2);
     const navigate = useNavigate();
 
     useEffect(() => {
-        user.token !== null ? (indexRef.current = 3) : (indexRef.current = 2);
-    }, [user.token]);
+        profile ? (indexRef.current = 3) : (indexRef.current = 2);
+    }, [profile]);
 
     const handleSelect = (index) => {
         console.log(index);
@@ -61,14 +62,12 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                 <div className="crossbar"></div>
 
                 {/* Tai khoan */}
-                <div className="item" onClick={() => (user.token ? handleSelect(2) : handleLogin())}>
+                <div className="item" onClick={() => (profile ? handleSelect(2) : handleLogin())}>
                     <div className="d-flex align-items-center gap-1">
                         <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
-                        <p className="mb-0 ms-2">{user.full_name !== null ? user.full_name : 'Đăng nhập'}</p>
+                        <p className="mb-0 ms-2">{profile ? profile.full_name : 'Đăng nhập'}</p>
                     </div>
-                    {user.token !== null && (
-                        <IoIosArrowDown size={20} className={`arrow ${select === 2 ? 'up' : ''}`} />
-                    )}
+                    {profile && <IoIosArrowDown size={20} className={`arrow ${select === 2 ? 'up' : ''}`} />}
                 </div>
                 <div className={`item-child ${select === 2 ? 'show' : ''}`}>
                     <AccountItem />
@@ -77,7 +76,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
 
                 {/* Categories */}
                 {categories.map((item, index) => (
-                    <div>
+                    <div key={index}>
                         <div className="item" onClick={() => handleSelect(index + indexRef)}>
                             <div className="d-flex align-items-center gap-1">
                                 <img

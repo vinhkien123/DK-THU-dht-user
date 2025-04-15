@@ -6,15 +6,18 @@ import Swal from 'sweetalert2';
 import Title from '~/components/Title/Title';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { dataAddress } from '~/data';
-import { profile } from '~/services/AuthServices';
+import { useProfile } from '~/hooks/useProfile';
 import { createOrder } from '~/services/UserServices';
 import { removeAllCart } from '~/store/slices/CartSlices';
 import { currencyFormat } from '~/utils/currencyFormat';
+import { justNumbers } from '~/utils/justNumbers';
+import { processing } from '~/utils/processing';
 import { showToast } from '~/utils/showToast';
 import { successToast } from '~/utils/successToast';
 
 const PayPage = () => {
-    const user = useSelector((state) => state.auth.user);
+    // const user = useSelector((state) => state.auth.user);
+    const { data: profile } = useProfile();
     const location = useLocation();
     const cartFromRedux = useSelector((state) => state.cart.cartItems);
     const cartLocation = location.state !== null && [location.state];
@@ -22,18 +25,26 @@ const PayPage = () => {
     const navigate = useNavigate();
     const [walletName, setWalletName] = useState('wallet_dht');
     const [info, setInfo] = useState({
-        orderName: user.full_name,
-        orderPhone: user.phone,
-        orderEmail: user.email,
+        orderName: '',
+        orderPhone: '',
+        orderEmail: '',
         orderAddress: '',
         orderNote: '',
     });
     const [walletDht, setWalletDht] = useState(0);
     const [walletShopping, setWalletShopping] = useState(0);
     const dispatch = useDispatch();
-    // console.log(location);
 
-    // console.log(cartItems);
+    useEffect(() => {
+        if (profile) {
+            setInfo({
+                orderName: profile.full_name,
+                orderPhone: profile.phone,
+                orderEmail: profile.email,
+            });
+        }
+    }, [profile]);
+
     const totalPay = useMemo(() => {
         return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
     }, [cartItems]);
@@ -46,27 +57,27 @@ const PayPage = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await profile();
-            if (data.province !== '00') {
-                const pro = dataAddress.filter((item) => item.level1_id === data.province);
-                const dis = pro[0].level2s.filter((item) => item.level2_id === data.district);
-                const ward = dis[0].level3s.filter((item) => item.level3_id === data.ward);
+            // const data = await profile();
+            if (profile?.province !== '00') {
+                const pro = dataAddress.filter((item) => item.level1_id === profile.province);
+                const dis = pro[0].level2s.filter((item) => item.level2_id === profile.district);
+                const ward = dis[0].level3s.filter((item) => item.level3_id === profile.ward);
                 setInfo((pre) => ({
                     ...pre,
-                    orderAddress: `${data.address}, ${ward[0].name}, ${dis[0].name}, ${pro[0].name}`,
+                    orderAddress: `${profile.address}, ${ward[0].name}, ${dis[0].name}, ${pro[0].name}`,
                 }));
             }
-            setWalletDht(data.wallet_dht);
-            setWalletShopping(data.wallet_shopping);
+            setWalletDht(profile.wallet_dht);
+            setWalletShopping(profile.wallet_shopping);
         };
         fetch();
-    }, [user.token]);
+    }, [profile]);
 
     const handleInfo = (e) => {
         const { name, value } = e.target;
         setInfo((pre) => ({
             ...pre,
-            [name]: value,
+            [name]: name === 'orderPhone' ? justNumbers(value) : value,
         }));
     };
     // console.log(info);
@@ -75,14 +86,7 @@ const PayPage = () => {
         if (info.orderAddress === '' || info.orderEmail === '' || info.orderName === '' || info.orderPhone === '') {
             showToast('Vui lòng nhập thông tin giao hàng', 'error');
         } else {
-            Swal.fire({
-                title: 'Đang xử lý thanh toán...',
-                text: 'Vui lòng không tắt trình duyệt.',
-                allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                },
-            });
+            processing('Đang xử lý thanh toán...');
             const data = {
                 cart: cartItems.map((item) => {
                     return {

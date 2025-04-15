@@ -8,12 +8,16 @@ import Hotline from '../Hotline/Hotline';
 import { API_CONFIG } from '~/configs/apiConfig';
 import AccountItem from '../AccountItem/AccountItem';
 import Help from '../Help/Help';
+import { useProfile } from '~/hooks/useProfile';
 
 const Navbar = () => {
     const lengthCart = useSelector((state) => state.cart.lengthCart);
     const [show, setShow] = useState(null);
-    const user = useSelector((state) => state.auth.user);
+    // const user = useSelector((state) => state.auth.user);
+    const { data: profile } = useProfile();
     const navigate = useNavigate();
+
+    // console.log(profile);
 
     const handleShow = (select) => {
         setShow(select);
@@ -24,6 +28,8 @@ const Navbar = () => {
     };
 
     const handleLogin = () => {
+        // console.log('aa');
+        
         navigate('/sign-in');
     };
 
@@ -65,23 +71,23 @@ const Navbar = () => {
                     </div>
                 </li>
                 <li
-                    onMouseEnter={() => user.token !== null && handleShow('account')}
-                    onMouseLeave={() => user.token !== null && handleClose()}
-                    style={user.token !== null ? { position: 'relative' } : undefined}
+                    onMouseEnter={() => profile && handleShow('account')}
+                    onMouseLeave={() => profile && handleClose()}
+                    style={profile ? { position: 'relative' } : undefined}
                 >
-                    <div onClick={() => user.token === null && handleLogin()} className="link-no-underline">
-                        {user.avatar !== null ? (
+                    <div onClick={() => !profile && handleLogin()} className="link-no-underline">
+                        {profile && profile.avatar !== null ? (
                             <img
-                                src={`${API_CONFIG.AVATAR_URL}/${user.avatar}`}
+                                src={`${API_CONFIG.AVATAR_URL}/${profile.avatar}`}
                                 style={{ width: '35px', height: '35px', borderRadius: '50%', objectFit: 'cover' }}
                                 alt=""
                             />
                         ) : (
                             <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
                         )}
-                        <b className="mb-0 mx-2 text-white">{user.full_name !== null ? user.full_name : 'Đăng nhập'}</b>
-                        {user.token !== null && <IoIosArrowDown color="white" className="icon" />}
-                        {user.token !== null && (
+                        <b className="mb-0 mx-2 text-white">{profile ? profile.full_name : 'Đăng nhập'}</b>
+                        {profile && <IoIosArrowDown color="white" className="icon" />}
+                        {profile && (
                             <div className={`dropdown ${show === 'account' ? 'show' : ''}`}>
                                 <div className="drop2">
                                     <div className="corner"></div>

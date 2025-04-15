@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { IoMdCopy } from 'react-icons/io';
 import { IoCheckmarkDone } from 'react-icons/io5';
-import { useSelector } from 'react-redux';
+// import { useSelector } from 'react-redux';
 import { useCopy } from '~/hooks/useCopy';
+import { useProfile } from '~/hooks/useProfile';
 import { depositBank } from '~/services/BankServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
 import { showToast } from '~/utils/showToast';
+import Loading from '../Loading/Loading';
+import ImgLoad from '../ImgLoad/ImgLoad';
 
 const DhtPoints = () => {
-    const user = useSelector((state) => state.auth.user);
+    // const user = useSelector((state) => state.auth.user);
+    const { data: profile } = useProfile();
     const [point, setPoint] = useState(0);
     const [change, setChange] = useState(false);
     const [info, setInfo] = useState();
@@ -18,17 +22,19 @@ const DhtPoints = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await depositBank();
-            setInfo({
-                ...data,
-                img: data.img
-                    .replace('AMOUNT', point)
-                    .replace('CONTENT', `DHT${user.phone}`)
-                    .replace('CONTENT', data.accountName),
-            });
+            if (profile) {
+                const data = await depositBank();
+                setInfo({
+                    ...data,
+                    img: data.img
+                        .replace('AMOUNT', point)
+                        .replace('CONTENT', `DHT${profile.phone}`)
+                        .replace('CONTENT', data.accountName),
+                });
+            }
         };
         fetch();
-    }, [point, user]);
+    }, [point, profile]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -64,26 +70,30 @@ const DhtPoints = () => {
                             </div>
                         )}
                     </div>
-                    <div className="d-flex gap-2">
-                        <ul>
-                            <li>
-                                <b>Ngân hàng:</b> {info.name}
-                            </li>
-                            <li>
-                                <b>Chủ Tài Khoản:</b> {info.accountName}
-                            </li>
-                            <li>
-                                <b>Số Tài Khoản:</b> {info.accountNumber}
-                            </li>
-                            <li>
-                                <b>Nội dung CK:</b> DHT{user.phone}
-                            </li>
-                            <li>
-                                <b>Ghi chú:</b> Vui lòng chuyển khoản đúng số tiền và nội dung
-                            </li>
-                        </ul>
-                        <img src={info.img} alt="" style={{ width: '150px', height: 'auto' }} />
-                    </div>
+                    {info ? (
+                        <div className="d-flex gap-2">
+                            <ul>
+                                <li>
+                                    <b>Ngân hàng:</b> {info.name}
+                                </li>
+                                <li>
+                                    <b>Chủ Tài Khoản:</b> {info.accountName}
+                                </li>
+                                <li>
+                                    <b>Số Tài Khoản:</b> {info.accountNumber}
+                                </li>
+                                <li>
+                                    <b>Nội dung CK:</b> DHT{profile?.phone}
+                                </li>
+                                <li>
+                                    <b>Ghi chú:</b> Vui lòng chuyển khoản đúng số tiền và nội dung
+                                </li>
+                            </ul>
+                            <img src={info.img} alt="" style={{ width: '150px', height: 'auto' }} />
+                        </div>
+                    ) : (
+                        <Loading />
+                    )}
                     <div
                         type="submit"
                         className="button-update mt-3"
@@ -91,6 +101,7 @@ const DhtPoints = () => {
                         onClick={() => {
                             setChange(false);
                             setPoint(0);
+                            setCheck(false);
                         }}
                     >
                         <b>Hoàn thành</b>

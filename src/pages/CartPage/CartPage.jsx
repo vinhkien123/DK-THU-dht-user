@@ -14,7 +14,8 @@ import { checkCart } from '~/services/UserServices';
 import { alert } from '~/utils/alert';
 
 const CartPage = () => {
-    const user = useSelector((state) => state.auth.user);
+    // const user = useSelector((state) => state.auth.user);
+    const token = useSelector((state) => state.auth.token);
     const cartItems = useSelector((state) => state.cart.cartItems);
     const cartPay = useSelector((state) => state.cart.totalPay);
     const dispatch = useDispatch();
@@ -32,7 +33,7 @@ const CartPage = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            if (user.token !== null) {
+            if (token !== null) {
                 const data = await checkCart(cart);
                 data.map((item) => {
                     switch (item.status) {
@@ -50,7 +51,7 @@ const CartPage = () => {
             }
         };
         fetch();
-    }, [cart, dispatch, user.token]);
+    }, [cart, dispatch, token]);
     // console.log(cartItems);
 
     const handleMinus = (id) => {
