@@ -6,13 +6,14 @@ import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
 import { showToast } from '~/utils/showToast';
 
-const SystemPoints = ({profile}) => {
+const SystemPoints = ({ profile }) => {
     // const { data: profile } = useProfile();
     const [data, setData] = useState({
         receiver: '',
         walletName: 'wallet_saving',
         amount: 0,
     });
+    const [check, setCheck] = useState(false);
 
     const handleData = (e) => {
         const { name, value } = e.target;
@@ -33,6 +34,10 @@ const SystemPoints = ({profile}) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!check) {
+            showToast('Vui lòng đồng ý để tiếp tục', 'error');
+            return;
+        }
         if (data.amount === 0 || data.receiver === '') {
             showToast('Nhập đủ thông tin', 'error');
             return;
@@ -99,7 +104,8 @@ const SystemPoints = ({profile}) => {
                         type="checkbox"
                         name="checksys"
                         id="checksys"
-                        required="Vui lòng đồng ý khi thực hiện giao dịch"
+                        value={check}
+                        onChange={() => setCheck((pre) => !pre)}
                     />
                     <label htmlFor="checksys">
                         <b>Tôi đồng ý</b>

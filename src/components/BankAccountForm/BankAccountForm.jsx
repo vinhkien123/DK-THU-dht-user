@@ -3,6 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { banks } from '~/data';
 import { useProfile } from '~/hooks/useProfile';
 import { updateBankInfo } from '~/services/UserServices';
+import { justLetters } from '~/utils/justLetters';
+import { justNumbers } from '~/utils/justNumbers';
 import { showToast } from '~/utils/showToast';
 
 const BankAccountForm = () => {
@@ -41,7 +43,7 @@ const BankAccountForm = () => {
         const { name, value } = e.target;
         setData((pre) => ({
             ...pre,
-            [name]: value,
+            [name]: name === 'bankHolder' ? justLetters(value) : name === 'bankAccount' ? justNumbers(value) : value,
         }));
     };
 
@@ -101,7 +103,7 @@ const BankAccountForm = () => {
                         placeholder="Nhập chủ tài khoản"
                         className="input-decor"
                         name="bankHolder"
-                        value={data.bankHolder}
+                        value={data.bankHolder.toUpperCase()}
                         onChange={handleData}
                     />
                 </div>

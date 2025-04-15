@@ -1,15 +1,18 @@
 import { faCreditCard, faHeadset } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useQuery } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import Comment from '~/components/Comment/Comment';
 import CounterButton from '~/components/CounterButton/CounterButton';
 import ProductHeader from '~/components/ProductHeader/ProductHeader';
 import ProductInformation from '~/components/ProductInformation/ProductInformation';
-import { getProductDetail } from '~/services/ProductService';
+import { API_CONFIG } from '~/configs/apiConfig';
+import { getProductDetail, getProductsByCategory } from '~/services/ProductService';
 import { addToViewed } from '~/store/slices/ViewedSlices';
 import { currencyFormat } from '~/utils/currencyFormat';
+import { parseImages } from '~/utils/parseImages';
 
 const ProductPage = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -18,6 +21,7 @@ const ProductPage = () => {
     // const [sticky, setSticky] = useState(false);
     const { id } = useParams();
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const handleMinus = () => {
         count > 1 && setCount((pre) => pre - 1);
@@ -44,6 +48,7 @@ const ProductPage = () => {
         const fetch = async () => {
             const data = await getProductDetail(id);
             setProduct(data);
+            setCount(1);
         };
         fetch();
     }, [id]);
@@ -53,15 +58,14 @@ const ProductPage = () => {
         setCount(value);
     };
 
-    // useEffect(() => {
-    //     const handleScroll = () => {
-    //         const stickyElement = document.getElementById('sticky-element');
-    //         setSticky(stickyElement.offsetTop < window.scrollY);
-    //     };
+    const { data: products } = useQuery({
+        queryKey: ['products'],
+        queryFn: () => getProductsByCategory(4, 1, product.category_id),
+    });
 
-    //     window.addEventListener('scroll', handleScroll);
-    //     return () => window.removeEventListener('scroll', handleScroll);
-    // }, []);
+    const handleBuy = () => {
+        navigate('/checkout');
+    };
 
     return (
         product !== null && (
@@ -80,6 +84,27 @@ const ProductPage = () => {
                     </div>
                     <div className={`common-div care-div`} id="sticky-element">
                         <h5>Có thể bạn quan tâm</h5>
+                        {products?.map((item) => (
+                            <Link
+                                to={`/product/${item.slug}/${item.id}`}
+                                className="d-flex gap-2 mt-3 text-decoration-none"
+                            >
+                                <img
+                                    src={`${API_CONFIG.IMAGE_URL}/${parseImages(item.imgs)[0]}`}
+                                    style={{ width: '100px', height: '100px', objectFit: 'cover' }}
+                                    alt=""
+                                />
+                                <div>
+                                    <h6 className="text-black">{item.name.toUpperCase()}</h6>
+                                    <div className="d-flex gap-2">
+                                        <p className="price">{currencyFormat(item.discount_price ?? item.price)}</p>
+                                        {item.discount_price !== null && (
+                                            <p className="text-decoration-line-through">{currencyFormat(item.price)}</p>
+                                        )}
+                                    </div>
+                                </div>
+                            </Link>
+                        ))}
                     </div>
                 </div>
                 <div className={`sticky-product ${isVisible ? 'show' : ''}`}>
@@ -129,7 +154,7 @@ const ProductPage = () => {
                                     <p className="text-center">Tư vấn</p>
                                 </div>
                             </div>
-                            <div className="buy-button button">
+                            <div className="buy-button button" onClick={handleBuy}>
                                 <div className="icon-button">
                                     <FontAwesomeIcon icon={faCreditCard} />
                                     <div

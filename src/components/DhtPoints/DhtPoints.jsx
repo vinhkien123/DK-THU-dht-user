@@ -14,6 +14,7 @@ const DhtPoints = () => {
     const [change, setChange] = useState(false);
     const [info, setInfo] = useState();
     const { copy, handleCopy } = useCopy();
+    const [check, setCheck] = useState(false);
 
     useEffect(() => {
         const fetch = async () => {
@@ -31,11 +32,11 @@ const DhtPoints = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (point === 0) {
+        if (!check) {
+            showToast('Vui lòng đồng ý để tiếp tục', 'error');
+        } else if (point === 0) {
             showToast('Nhập đủ thông tin', 'error');
-            return;
-        }
-        setChange(true);
+        } else setChange(true);
     };
 
     return (
@@ -112,7 +113,13 @@ const DhtPoints = () => {
                         />
                     </div>
                     <div className="d-flex align-items-center gap-1">
-                        <input type="checkbox" name="checksys" id="checkdht" required />
+                        <input
+                            type="checkbox"
+                            name="checksys"
+                            id="checkdht"
+                            value={check}
+                            onChange={() => setCheck((pre) => !pre)}
+                        />
                         <label htmlFor="checkdht">
                             <b>Tôi đồng ý</b>
                         </label>

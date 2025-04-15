@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Table } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import Title from '~/components/Title/Title';
 import { API_CONFIG } from '~/configs/apiConfig';
@@ -15,8 +15,10 @@ import { successToast } from '~/utils/successToast';
 
 const PayPage = () => {
     const user = useSelector((state) => state.auth.user);
-    const cartItems = useSelector((state) => state.cart.cartItems);
-    const totalPay = useSelector((state) => state.cart.totalPay);
+    const location = useLocation();
+    const cartFromRedux = useSelector((state) => state.cart.cartItems);
+    const cartLocation = location.state !== null && [location.state];
+    const cartItems = location.state !== null ? cartLocation : cartFromRedux;
     const navigate = useNavigate();
     const [walletName, setWalletName] = useState('wallet_dht');
     const [info, setInfo] = useState({
@@ -29,13 +31,22 @@ const PayPage = () => {
     const [walletDht, setWalletDht] = useState(0);
     const [walletShopping, setWalletShopping] = useState(0);
     const dispatch = useDispatch();
+    // console.log(location);
+
     // console.log(cartItems);
+    const totalPay = useMemo(() => {
+        return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+    }, [cartItems]);
+
+    useEffect(() => {
+        if (!cartItems || cartItems.length === 0) {
+            navigate('/cart');
+        }
+    }, [cartItems, navigate]);
 
     useEffect(() => {
         const fetch = async () => {
             const data = await profile();
-
-            console.log('sjhdsjhdjsd', data);
             if (data.province !== '00') {
                 const pro = dataAddress.filter((item) => item.level1_id === data.province);
                 const dis = pro[0].level2s.filter((item) => item.level2_id === data.district);
@@ -58,7 +69,7 @@ const PayPage = () => {
             [name]: value,
         }));
     };
-    console.log(info);
+    // console.log(info);
 
     const handlePay = async () => {
         if (info.orderAddress === '' || info.orderEmail === '' || info.orderName === '' || info.orderPhone === '') {

@@ -94,7 +94,7 @@ const Navbar = () => {
                     </div>
                 </li>
                 <li>
-                    <Link to={'/gio-hang'} className="link-no-underline d-flex">
+                    <Link to={'/cart'} className="link-no-underline d-flex">
                         <div className="cart-number">
                             <FontAwesomeIcon icon={faCartShopping} size="xl" className="icon-nav" />
                             {lengthCart > 0 && (

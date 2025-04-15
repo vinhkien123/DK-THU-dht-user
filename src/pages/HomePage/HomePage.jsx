@@ -17,7 +17,7 @@ import Viewed from '~/components/Viewed/Viewed';
 const HomePage = () => {
     const [isVisible, setIsVisible] = useState(true);
     // console.log(isVisible);
-    const { data: categories } = useGetAll(getAllCategory);    
+    const { data: categories } = useGetAll(getAllCategory);
 
     useEffect(() => {
         const toggleVisibility = () => {
@@ -39,7 +39,8 @@ const HomePage = () => {
                         style={{
                             display: 'flex',
                             flexDirection: 'column',
-                            justifyContent: 'space-between',
+                            // justifyContent: 'space-between',
+                            gap: '5px',
                             height: '100%',
                         }}
                     >

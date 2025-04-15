@@ -9,7 +9,7 @@ const ShopPage = () => {
     const [searchParams] = useSearchParams();
     const key = searchParams.get('key');
     const [products, setProducts] = useState([]);
-    console.log(products);
+    // console.log(products);
 
     useEffect(() => {
         const fetch = async () => {
@@ -22,12 +22,19 @@ const ShopPage = () => {
     return (
         <ShopLayout>
             <FeaturedCategories />
-            <div className="list-product">
-                {products.map((item) => (
-                    <ProductItem key={item.id} props={item} />
-                    // <div></div>
-                ))}
-            </div>
+            {products.length > 0 ? (
+                <div className="list-product common-div">
+                    {products.map((item) => (
+                        <ProductItem key={item.id} props={item} />
+                    ))}
+                </div>
+            ) : (
+                <div className="common-div">
+                    <h5>
+                        Không tìm thấy sản phẩm từ "<span style={{ color: 'var(--button-color)' }}>{key}</span>".
+                    </h5>
+                </div>
+            )}
         </ShopLayout>
     );
 };

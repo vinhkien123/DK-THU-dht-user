@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-const EnergySavings = () => {
+const EnergySavings = ({ profile }) => {
+    const [check, setCheck] = useState(false);
+
     return (
         <div>
             <div className="border-account-div">
@@ -13,12 +15,18 @@ const EnergySavings = () => {
                         <input
                             type="text"
                             id="ener"
-                            placeholder="Về ví hoa hồng (hoàn lại 30%)"
+                            placeholder={`Về ví hoa hồng (hoàn lại ${profile?.config.extraCashbackPercent}%)`}
                             className="input-decor"
                         />
                     </div>
                     <div className="d-flex align-items-center gap-1">
-                        <input type="checkbox" name="" id="checkener" required />
+                        <input
+                            type="checkbox"
+                            name=""
+                            id="checkener"
+                            value={check}
+                            onChange={() => setCheck((pre) => !pre)}
+                        />
                         <label htmlFor="checkener">
                             <b>Tôi đồng ý</b>
                         </label>

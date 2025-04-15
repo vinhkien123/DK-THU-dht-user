@@ -111,16 +111,16 @@ export const sidebarItem = [
         name: 'Sản phẩm đã xem',
         link: '/viewed',
     },
-    {
-        icon: images.magiam,
-        name: 'Mã giảm giá',
-        link: '/discount',
-    },
-    {
-        icon: images.tracuu,
-        name: 'Tra cứu đơn hàng',
-        link: '/look-up-orders',
-    },
+    // {
+    //     icon: images.magiam,
+    //     name: 'Mã giảm giá',
+    //     link: '/discount',
+    // },
+    // {
+    //     icon: images.tracuu,
+    //     name: 'Tra cứu đơn hàng',
+    //     link: '/look-up-orders',
+    // },
     {
         icon: images.pass,
         name: 'Đổi mật khẩu',

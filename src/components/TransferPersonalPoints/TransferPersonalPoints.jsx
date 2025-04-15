@@ -8,11 +8,9 @@ import { showToast } from '~/utils/showToast';
 
 const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) => {
     const [amount, setAmount] = useState(0);
-    // const [fromWallet, setFromWallet] = useState();
     const [toWallet, setToWallet] = useState(selectOptions[0].value);
     const [divShow, setDivShow] = useState();
-    // const { data: profile } = useProfile();
-    // console.log(profile);
+    const [check, setCheck] = useState(false);
 
     const queryClient = useQueryClient();
 
@@ -67,13 +65,22 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (!check) {
+            showToast('Vui lòng đồng ý để tiếp tục', 'error');
+            return;
+        }
         if (amount === 0) {
             showToast('Nhập đủ thông tin', 'error');
             return;
         }
-        profile[fromWallet] >= amount
-            ? mutation.mutate({ fromWallet, toWallet, amount })
-            : showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
+        if (profile[fromWallet] >= amount) {
+            mutation.mutate({ fromWallet, toWallet, amount });
+            setAmount(0);
+            setToWallet(selectOptions[0].value);
+            setDivShow();
+        } else {
+            showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
+        }
     };
 
     return (
@@ -110,9 +117,15 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                         ))}
                     </select>
                 </div>
-                <div>{divShow}</div>
+                {divShow}
                 <div className="d-flex align-items-center gap-1">
-                    <input type="checkbox" name="" id={`${fromWallet}-check`} required />
+                    <input
+                        type="checkbox"
+                        name=""
+                        id={`${fromWallet}-check`}
+                        value={check}
+                        onChange={() => setCheck((pre) => !pre)}
+                    />
                     <label htmlFor={`${fromWallet}-check`}>
                         <b>Tôi đồng ý</b>
                     </label>

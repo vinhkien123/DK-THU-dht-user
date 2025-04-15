@@ -77,8 +77,8 @@ const ProfilePage = () => {
                         fromWallet="wallet_commission"
                         profile={profile}
                     />
-                    <UnCommissionPoints />
-                    <EnergySavings />
+                    {/* <UnCommissionPoints /> */}
+                    {profile?.config.isShowExtraCashback === 1 && <EnergySavings profile={profile} />}
                 </div>
             </div>
         </div>

@@ -9,7 +9,7 @@ import { useDispatch } from 'react-redux';
 import { addToCart } from '~/store/slices/CartSlices';
 import { currencyFormat } from '~/utils/currencyFormat';
 import images from '~/assets/images';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { parseImages } from '~/utils/parseImages';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { updateDiscount } from '~/utils/updateDiscount';
@@ -32,7 +32,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
     const dispatch = useDispatch();
     const [selectImg, setSelectImg] = useState(null);
     const [indexImg, setIndexImg] = useState(0);
-    // console.log(selectImg);
+    const navigate = useNavigate();
 
     const handleAddCart = () => {
         dispatch(
@@ -53,27 +53,25 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
         setIndexImg(index);
     };
 
+    const handleBuy = () => {
+        navigate('/checkout', {
+            state: {
+                id: product.id,
+                quantity: count,
+                price: product.discount_price ?? product.price,
+                img: parseImages(product.imgs)[0],
+                name: product.name,
+            },
+        });
+    };
+
     // const imgs = parseImages(product.imgs);
 
     return (
         <div className="product-main common-div">
-            {/* <ModalImage
-                    small={`${API_CONFIG.IMAGE_URL}/${
-                        ['image-1743488428838.jpeg', 'image-1743238240723.png'][selectImg]
-                        }`}
-                        large={`${API_CONFIG.IMAGE_URL}/${
-                        ['image-1743488428838.jpeg', 'image-1743238240723.png'][selectImg]
-                        }`}
-                    alt=""
-                    /> */}
             <div className="d-flex justify-content-center product-main-1">
                 <div className="image-grid">
                     <div className="img-zoom">
-                        {/* <InnerImageZoom
-                        src="/path/to/image-1.jpg"
-                        zoomSrc="/path/to/zoom-image-1.jpg"
-                        fullscreenOnMobile={true}
-                        > */}
                         <Swiper
                             onActiveIndexChange={({ realIndex }) => {
                                 setIndexImg(realIndex);
@@ -101,19 +99,6 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                                 </SwiperSlide>
                             ))}
                         </Swiper>
-                        {/* <InnerImageZoom
-                            src={`${API_CONFIG.IMAGE_URL}/${parseImages(product.imgs)[selectImg]}`}
-                            alt=""
-                            fullscreenOnMobile={true}
-                            width={750}
-                            height={500}
-                            style={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'contain',
-                                display: 'block',
-                            }}
-                        /> */}
                     </div>
                     <div className="list-image">
                         <Carousel
@@ -141,7 +126,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                 </div>
             </div>
             <div className="general-info">
-                <p style={{ fontWeight: 'bold', fontSize: '1.5rem' }}>{product.name}</p>
+                <p style={{ fontWeight: 'bold', fontSize: '1.5rem' }}>{product.name.toUpperCase()}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: '10px' }}>
                     <Rating initialValue={product.rating} size={20} readonly allowFraction />
                     <span>({product.total_rate > 0 ? `${product.total_rate} đánh giá` : 'Chưa có đánh giá nào'})</span>
@@ -153,7 +138,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                     </span>
                 </p>
                 <hr />
-                <div className="mt-3 d-flex">
+                {/* <div className="mt-3 d-flex">
                     <p>Thẻ:</p>
                     <p
                         className="ms-2"
@@ -162,7 +147,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         annaderita, colagentuoi, collagen, collagennhat, exodanguong, exosome, exosomedanguong,
                         hazalbeauty, lamdep, myphamngoai, nhatban, thucphamchucnang, tpcn, xuhuong
                     </p>
-                </div>
+                </div> */}
                 <hr />
                 <p className="mt-3">
                     Thương hiệu:
@@ -184,12 +169,12 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         </span>
                     )}
                 </div>
-                <div className="mt-4" style={{ fontSize: '1.2rem' }}>
+                {/* <div className="mt-4" style={{ fontSize: '1.2rem' }}>
                     <span>Trạng thái:</span>
                     <span style={{ marginLeft: '20px', color: 'rgb(247, 47, 47)' }}>
                         {product.stock > 0 ? `Còn ${product.stock} sản phẩm có sẵn` : 'Hết hàng'}
                     </span>
-                </div>
+                </div> */}
                 <div className="mt-4" style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
                     <span>Chọn số lượng:</span>
                     <div>
@@ -215,7 +200,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                             </p>
                         </div>
                     </div>
-                    <div className="buy-button button">
+                    <div className="buy-button button" onClick={handleBuy}>
                         <div className="icon-button">
                             <FontAwesomeIcon icon={faCreditCard} />
                             <div

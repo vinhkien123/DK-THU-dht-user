@@ -28,7 +28,7 @@ const publicRoutes = [
         component: ProductPage,
     },
     {
-        path: '/gio-hang',
+        path: '/cart',
         component: CartPage,
     },
     {
@@ -59,7 +59,7 @@ const publicRoutes = [
 
 const privateRoutes = [
     {
-        path: '/thanh-toan',
+        path: '/checkout',
         component: PayPage,
     },
     {

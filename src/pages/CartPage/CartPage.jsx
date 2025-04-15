@@ -32,23 +32,25 @@ const CartPage = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await checkCart(cart);
-            data.map((item) => {
-                switch (item.status) {
-                    case 'price_changed':
-                        dispatch(updatePrice(item));
-                        break;
-                    case 'not_found':
-                        item.flag = true;
-                        // dispatch(updatePrice(item));
-                        break;
-                    default:
-                        break;
-                }
-            });
+            if (user.token !== null) {
+                const data = await checkCart(cart);
+                data.map((item) => {
+                    switch (item.status) {
+                        case 'price_changed':
+                            dispatch(updatePrice(item));
+                            break;
+                        case 'not_found':
+                            item.flag = true;
+                            // dispatch(updatePrice(item));
+                            break;
+                        default:
+                            break;
+                    }
+                });
+            }
         };
         fetch();
-    }, [cart, user.token, dispatch]);
+    }, [cart, dispatch, user.token]);
     // console.log(cartItems);
 
     const handleMinus = (id) => {
@@ -77,7 +79,7 @@ const CartPage = () => {
             }
         }
 
-        navigate('/thanh-toan');
+        navigate('/checkout');
     };
     const handleCount = (value, id) => {
         dispatch(inputCart({ id, count: value }));
