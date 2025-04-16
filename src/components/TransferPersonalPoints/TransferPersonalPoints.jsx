@@ -64,7 +64,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
         },
     });
 
-    console.log(fromWallet);
+    // console.log(fromWallet);
     const handleSubmit = (e) => {
         e.preventDefault();
         if (!check) {

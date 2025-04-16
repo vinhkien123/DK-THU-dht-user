@@ -32,7 +32,7 @@ const AccountLayout = ({ children }) => {
             const result = await alert('Bạn có chắc chắn đăng xuất?');
 
             if (result.isConfirmed) {
-                localStorage.removeItem('access_token');
+                // localStorage.removeItem('access_token');
                 dispatch(logoutAccount());
                 dispatch(removeAllCart());
                 dispatch(removeViewed());

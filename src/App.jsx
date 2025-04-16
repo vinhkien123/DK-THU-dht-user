@@ -18,7 +18,7 @@ function App() {
     // const token = localStorage.getItem('token');
     // console.log(JSON.parse('persist:root'));
 
-    const token = useSelector((state) => state.auth.token);    
+    const token = useSelector((state) => state.auth.token);
 
     return (
         <>
@@ -32,9 +32,7 @@ function App() {
                                 key={index}
                                 path={route.path}
                                 element={
-                                    (route.path === '/sign-in' || route.path === '/sign-up') && token !== null ? (
-                                        <Navigate to="/" replace />
-                                    ) : route.layout === null ? (
+                                    route.layout === null ? (
                                         <Fragment>
                                             <route.component />
                                         </Fragment>
@@ -51,7 +49,7 @@ function App() {
                                 key={index}
                                 path={route.path}
                                 element={
-                                    token !== null ? (
+                                    token && token !== null ? (
                                         route.layout === null ? (
                                             <Fragment>
                                                 <route.component />

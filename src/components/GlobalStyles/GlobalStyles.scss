@@ -4,6 +4,10 @@
     --primary: #78ac2d;
     --button-color: #d33838;
     --blue-primary: rgb(12, 116, 185);
+    --success: #78ac2d;
+    --pending: rgb(228, 161, 3);
+    --fail: rgb(234, 4, 4);
+    --cancel: rgb(234, 4, 4);
 }
 
 html {
@@ -11,6 +15,7 @@ html {
 }
 
 body {
+    // background-color: rgb(82, 227, 46) !important;
     background-color: rgb(233, 233, 233) !important;
 }
 
@@ -484,7 +489,7 @@ input:focus {
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
         justify-content: start;
         overflow: hidden;
-        transition: max-height 0.5s ease-in-out;
+        // transition: max-height 0.5s ease-in-out;
 
         .fetucate-item {
             min-height: 200px;
@@ -498,16 +503,16 @@ input:focus {
             cursor: pointer;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                clip-path: inset(0 0 100% 0);
-            }
-            to {
-                opacity: 1;
-                clip-path: inset(0 0 0 0);
-            }
-        }
+        // @keyframes fadeIn {
+        //     from {
+        //         opacity: 0;
+        //         clip-path: inset(0 0 100% 0);
+        //     }
+        //     to {
+        //         opacity: 1;
+        //         clip-path: inset(0 0 0 0);
+        //     }
+        // }
     }
 
     .see-more {
@@ -536,9 +541,9 @@ input:focus {
     .header-sale {
         background-color: var(--primary);
         color: white;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
+        // display: flex;
+        // justify-content: space-between;
+        // align-items: flex-start;
 
         .info-sale {
             border-radius: 3px;
@@ -552,14 +557,18 @@ input:focus {
             padding: 20px;
         }
 
-        .show-sale {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-radius: 0 0 0 10px;
-            background-color: #94c74d;
-            padding: 10px;
-        }
+        // .show-sale {
+        //     display: flex;
+        //     align-items: center;
+        //     gap: 10px;
+        //     border-radius: 0 0 0 10px;
+        //     background-color: #94c74d;
+        //     padding: 10px;
+        // }
+
+        // .list-flash-product {
+        //     display: flex;
+        // }
     }
 
     // .list-sale {
@@ -615,6 +624,32 @@ input:focus {
         color: white;
         right: 5px;
         top: 5px;
+    }
+
+    .img-div {
+        position: relative;
+
+        .img {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.4s ease-in-out, transform 0.8s ease-in-out;
+
+            // transition: opacity 0.4s ease-in-out, transform 0.8s ease-in-out;
+            // &.show {
+            //     opacity: 1;
+            //     transform: scale(1.2);
+            // }
+
+            &.abso {
+                position: absolute;
+                left: 0;
+            }
+
+            &.hidden {
+                opacity: 0;
+                transform: scale(1);
+            }
+        }
     }
 }
 
@@ -721,6 +756,7 @@ input:focus {
                         .item-img {
                             width: 100px;
                             height: 100px;
+                            object-fit: cover;
                         }
 
                         .overlay {
@@ -1489,6 +1525,12 @@ input:focus {
     }
 }
 
+@media (max-width: 739px) {
+    .robot-chat {
+        display: none;
+    }
+}
+
 @keyframes robot {
     0% {
         transform: translateY(0);
@@ -1610,6 +1652,8 @@ input:focus {
         grid-template-columns: 1fr;
 
         .sidebar {
+            position: static;
+
             .one-item {
                 display: block;
             }
@@ -1674,8 +1718,11 @@ input:focus {
 
         .img-div-2 {
             position: relative;
-            cursor: pointer;
             width: fit-content;
+
+            &.pointer {
+                cursor: pointer;
+            }
 
             p {
                 color: white;
@@ -1702,7 +1749,7 @@ input:focus {
                     }
                 }
 
-                &::after {
+                &.select::after {
                     content: '';
                     position: absolute;
                     top: 0;
@@ -2016,6 +2063,42 @@ input:focus {
         justify-content: center;
         align-items: center;
         cursor: pointer;
+    }
+}
+
+@media (max-width: 739px) {
+    .contact-button {
+        left: 10px;
+        bottom: 10px;
+
+        .contact-button-2 {
+            .animation-loang {
+                width: 50px;
+                height: 50px;
+            }
+
+            .contact-button-div {
+                width: 50px;
+                height: 50px;
+
+                .circle {
+                    width: 35px;
+                    height: 35px;
+                }
+
+                .contact-inside {
+                    b {
+                        font-size: 0.5rem;
+                        color: white;
+                    }
+                }
+            }
+        }
+
+        .contact-button-close {
+            width: 50px;
+            height: 50px;
+        }
     }
 }
 
@@ -2632,5 +2715,47 @@ input:focus {
         outline: none;
         border-bottom: 1px solid black;
         padding: 5px 10px;
+    }
+
+    .status {
+        border-radius: 3px;
+        padding: 2px 5px;
+        width: fit-content;
+
+        &.success {
+            border: 1px solid var(--success);
+            background-color: rgb(220, 251, 212);
+            color: var(--success);
+        }
+
+        &.pending {
+            border: 1px solid var(--pending);
+            background-color: rgb(255, 249, 223);
+            color: var(--pending);
+        }
+
+        &.fail {
+            border: 1px solid var(--fail);
+            background-color: rgb(255, 219, 219);
+            color: var(--fail);
+        }
+    }
+}
+
+.img-slise {
+    width: 100%;
+    height: 445px;
+    object-fit: cover;
+}
+
+@media (max-width: 739px) {
+    .img-slise {
+        height: 270px;
+    }
+}
+
+@media (min-width: 740px) and (max-width: 1023px) {
+    .img-slise {
+        height: 400px;
     }
 }

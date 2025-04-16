@@ -17,6 +17,7 @@ import ProfilePage from '~/pages/ProfilePage/ProfilePage';
 import PasswordPage from '~/pages/PasswordPage/PasswordPage';
 import ShopPage from '~/pages/ShopPage/ShopPage';
 import WalletHistory from '~/pages/WalletHistory/WalletHistory';
+import TransactionHistory from '~/pages/TransactionHistory/TransactionHistory';
 
 const publicRoutes = [
     {
@@ -32,7 +33,7 @@ const publicRoutes = [
         component: CartPage,
     },
     {
-        path: '/shop/:slug',
+        path: '/shop/:slug/:id',
         component: CategoryPage,
     },
     {
@@ -80,6 +81,11 @@ const privateRoutes = [
     {
         path: '/account/history-wallet',
         component: WalletHistory,
+        account: true,
+    },
+    {
+        path: '/account/history-transaction',
+        component: TransactionHistory,
         account: true,
     },
     {

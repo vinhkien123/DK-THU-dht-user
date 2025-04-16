@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import Slide from '../../components/Slide/Slide';
-import img1 from '../../assets/images/1-2.webp';
-import img2 from '../../assets/images/2-2.webp';
-import img3 from '../../assets/images/1-4.webp';
-import img4 from '../../assets/images/2-3.webp';
-import img5 from '../../assets/images/3-1.webp';
 import FeatureList from '../../components/FeatureList/FeatureList';
 import FeaturedCategories from '../../components/FeaturedCategories/FeaturedCategories';
 import FlashSale from '../../components/FlashSale/FlashSale';
@@ -13,11 +8,19 @@ import CategoryTree from '~/components/CategoryTree/CategoryTree';
 import { useGetAll } from '~/hooks/useGetAll';
 import Viewed from '~/components/Viewed/Viewed';
 import Loading from '~/components/Loading/Loading';
+import { useQuery } from '@tanstack/react-query';
+import { getBanners } from '~/services/BannersServices';
+import { API_CONFIG } from '~/configs/apiConfig';
 
 const HomePage = () => {
     const [isVisible, setIsVisible] = useState(true);
     // console.log(isVisible);
     const { data: categories, isLoading } = useGetAll();
+
+    const { data: banners, isLoading: isLoadingBanners } = useQuery({
+        queryKey: ['banners'],
+        queryFn: getBanners,
+    });
 
     useEffect(() => {
         const toggleVisibility = () => {
@@ -28,6 +31,12 @@ const HomePage = () => {
         window.addEventListener('scroll', toggleVisibility);
         return () => window.removeEventListener('scroll', toggleVisibility);
     }, []);
+
+    if (isLoadingBanners) {
+        return null;
+    }
+
+    console.log(banners.homepageArrayBanner);
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -46,21 +55,29 @@ const HomePage = () => {
                     >
                         <div style={{ display: 'flex', gap: 5 }}>
                             <div style={{ flex: '3' }}>
-                                <Slide />
+                                {banners && <Slide banners={banners.homepageArrayBanner} />}
                             </div>
 
                             <div style={{ flex: '1', display: 'flex', flexDirection: 'column', gap: 5 }}>
-                                <img src={img1} alt="" style={{ width: '100%', height: '50%', objectFit: 'cover' }} />
-                                <img src={img2} alt="" style={{ width: '100%', height: '50%', objectFit: 'cover' }} />
+                                <img
+                                    src={`${API_CONFIG.IMAGE_URL}/${banners?.homepageImg1}`}
+                                    alt=""
+                                    style={{ width: '100%', height: '50%', objectFit: 'cover' }}
+                                />
+                                <img
+                                    src={`${API_CONFIG.IMAGE_URL}/${banners?.homepageImg2}`}
+                                    alt=""
+                                    style={{ width: '100%', height: '50%', objectFit: 'cover' }}
+                                />
                             </div>
                         </div>
                         <div style={{ display: 'flex', gap: 5 }}>
-                            {[img3, img4, img5].map((img, index) => (
+                            {[banners?.homepageImg3, banners?.homepageImg4, banners?.homepageImg5].map((img, index) => (
                                 <div key={index} style={{ flex: 1 }}>
                                     <img
-                                        src={img}
+                                        src={`${API_CONFIG.IMAGE_URL}/${img}`}
                                         alt=""
-                                        style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
+                                        style={{ width: '100%', height: '95px', objectFit: 'cover' }}
                                     />
                                 </div>
                             ))}
@@ -68,9 +85,7 @@ const HomePage = () => {
                     </div>
                 </div>
             </div>
-            <div className="main-home-small">
-                <Slide />
-            </div>
+            <div className="main-home-small">{banners && <Slide banners={banners.homepageArrayBanner} />}</div>
 
             <FeatureList />
             <FeaturedCategories />

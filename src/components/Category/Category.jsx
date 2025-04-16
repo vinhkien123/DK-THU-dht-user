@@ -10,7 +10,7 @@ const Category = ({ onHover, subCategories, mouseLeave }) => {
     const { data: categories, isLoading } = useGetAll();
 
     const [hover, setHover] = useState(null);
-    console.log(categories);
+    // console.log(categories);
 
     // if (isLoading) {
     //     return <Loading />;
@@ -23,7 +23,7 @@ const Category = ({ onHover, subCategories, mouseLeave }) => {
                     <Loading />
                 ) : (
                     categories?.map((item, index) => (
-                        <Link key={index} to={`/shop/${item.slug}`} style={{ textDecoration: 'none' }}>
+                        <Link key={index} to={`/shop/${item.slug}/${item.id}`} style={{ textDecoration: 'none' }}>
                             <li
                                 className={`cate-item ${hover === item.name && mouseLeave ? 'select' : ''}`}
                                 onMouseEnter={() => {

@@ -19,13 +19,13 @@ const ItemOrder = ({ props }) => {
                 <div className="d-flex justify-content-between align-items-end">
                     <p className="time-order">
                         Thời gian đặt hàng:{' '}
-                        <span style={{ color: 'var(--primary)' }}>
+                        <span style={{ color: 'var(--blue-primary)' }}>
                             {dayjs(props.created_at).format('HH:mm DD/MM/YYYY')}
                         </span>
                     </p>
                     <p className="time-order right">
                         <span>Trạng thái:</span>
-                        <span style={{ color: 'var(--primary)' }}>
+                        <span style={{ color: `var(--${props.status})` }}>
                             {' '}
                             {statusOrder[props.status]}{' '}
                             {/* {props.reviewedAt !== null && `(${(props.reviewedAt).format('HH:mm DD/MM/YYYY')})`} */}

@@ -16,3 +16,8 @@ export const search = async (keyword) => {
     const response = await axiosInstance.get(`/ecommerce/search?keyword=${keyword}`);
     return response.data.data;
 };
+
+export const getProductFlashsale = async () => {
+    const response = await axiosInstance.get(`/ecommerce/products/flashsale`);
+    return response.data.data;
+};

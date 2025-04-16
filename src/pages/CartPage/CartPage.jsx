@@ -33,7 +33,7 @@ const CartPage = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            if (token !== null) {
+            if (token && token !== null) {
                 const data = await checkCart(cart);
                 data.map((item) => {
                     switch (item.status) {

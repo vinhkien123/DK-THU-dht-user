@@ -107,6 +107,11 @@ export const sidebarItem = [
         link: '/history-wallet',
     },
     {
+        icon: images.lichsugiaodich,
+        name: 'Lịch sử giao dịch',
+        link: '/history-transaction',
+    },
+    {
         icon: images.daxem,
         name: 'Sản phẩm đã xem',
         link: '/viewed',
@@ -151,8 +156,8 @@ export const statusCart = {
 
 export const statusOrder = {
     pending: 'Đang chờ xử lý',
-    success: 'Giao hàng thành công',
-    cancel: 'ĐÃ HỦY',
+    success: 'Thành công',
+    cancel: 'Đã huỷ',
 };
 
 export const typeBalance = {
@@ -168,4 +173,18 @@ export const typeBalance = {
     revenue: 'Doanh số hệ thống',
     transferConsuming: 'Chuyển điểm',
     transfer_system: 'Chuyển điểm',
+    selfTransferConsumingDHT: 'Chuyển điểm ví tiêu dùng',
+    selfTransferConsumingCommission: 'Chuyển điểm ví tiêu dùng',
+    selfTransferCommissionDHT: 'Chuyển điểm ví hoa hồng',
+    withdraw: 'Yêu cầu rút tiền',
+    withdraw_refund: 'Hoàn trả yêu cầu rút tiền',
+    extra_cashback: 'Yêu cầu kích hoạt hoàn điểm tiết kiệm',
+    extra_cashback_refund: 'Hoàn trả yêu cầu kích hoạt hoàn điểm tiết kiệm',
+    pendingCommissionDeduction: 'Trừ hoa hồng hết hạn',
+};
+
+export const statusTransaction = {
+    pending: 'Đang chờ duyệt',
+    success: 'Thành công',
+    fail: 'Thất bại',
 };

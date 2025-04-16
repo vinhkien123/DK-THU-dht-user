@@ -57,11 +57,13 @@ import wallet from './wallet.svg';
 import qrtpbank from './QR-Tpbank-Quan-Trong-Dat.jpg';
 import lichsusodu from './lichsusodu.svg';
 import maxout from './maxout.svg';
+import lichsugiaodich from './lichsugiaodich.svg';
 
 const images = {
     dht,
     maxout,
     lichsusodu,
+    lichsugiaodich,
     qrtpbank,
     wallet,
     vimuahang,

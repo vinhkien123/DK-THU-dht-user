@@ -86,7 +86,7 @@ export const transfer = async (data) => {
     try {
         processing('Đang xử lý giao dịch');
         const response = await axiosInstance.post(`/user/transfer`, data);
-        Swal.close()
+        Swal.close();
         successToast(response.data.message);
         return response.data.data;
     } catch (error) {
@@ -99,7 +99,7 @@ export const transferWallet = async (data) => {
     try {
         processing('Đang xử lý giao dịch');
         const response = await axiosInstance.post(`/user/transferWallet`, data);
-        Swal.close()
+        Swal.close();
         successToast(response.data.message);
         return response.data.data;
     } catch (error) {
@@ -137,6 +137,46 @@ export const updateBankInfo = async (data) => {
     try {
         const response = await axiosInstance.post(`/user/updateBankInfo`, data);
         successToast(response.data.message);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const claimExtraCashback = async (data) => {
+    try {
+        processing('Đang xử lý giao dịch');
+        const response = await axiosInstance.post(`/user/claimExtraCashback`, data);
+        Swal.close();
+        successToast(response.data.message);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const updateKYCInfo = async (formData) => {
+    try {
+        // processing('Đang xử lý giao dịch');
+        const response = await axiosInstance.post(`/user/updateKYCInfo`, formData, {
+            headers: {
+                'content-type': 'multipart/form-data',
+            },
+        });
+        // Swal.close();
+        successToast(response.data.message);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const historyData = async (type, limit, page) => {
+    try {
+        const response = await axiosInstance.get(`/user/historyData?type=${type}&limit=${limit}&page=${page}`);
         return response.data.data;
     } catch (error) {
         showToast(error.response.data.message, 'error');

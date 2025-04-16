@@ -59,8 +59,8 @@ const EditAccountPage = () => {
                 <div className="border-account-div">
                     <h5 className="mb-3 text-decoration-underline">CẬP NHẬT ẢNH ĐẠI DIỆN</h5>
                     <div className="img-div">
-                        <div className="img-div-2" onClick={handleFile}>
-                            <div className="img">
+                        <div className="img-div-2 pointer" onClick={handleFile}>
+                            <div className="img select">
                                 {avatarBase ? (
                                     <img src={avatarBase} alt="" />
                                 ) : profile?.avatar !== null ? (

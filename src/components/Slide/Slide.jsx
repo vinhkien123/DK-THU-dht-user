@@ -1,21 +1,27 @@
-import React from 'react'
-import { Carousel } from 'react-bootstrap'
-import img1 from '~/assets/images/My-pham-KL-banner.webp'
-import img2 from '~/assets/images/Exosome-banner-trang-chu-sakimart.webp'
-import img3 from '~/assets/images/sam-den-han-quoc-banner.webp'
+import React, { useEffect } from 'react';
+import { Carousel } from 'react-bootstrap';
+import { API_CONFIG } from '~/configs/apiConfig';
 
+const Slide = ({ banners }) => {
+    // console.log(banners);
+    useEffect(() => {
+        console.log('Images:', banners);
+    }, [banners]);
 
+    return (
+        <Carousel>
+            {banners?.map((img, index) => (
+                <Carousel.Item key={index}>
+                    <img
+                        src={`${API_CONFIG.IMAGE_URL}/${img}`}
+                        alt=""
+                        // style={{ width: '100%', height: '445px', objectFit: 'cover' }}
+                        className="img-slise"
+                    />
+                </Carousel.Item>
+            ))}
+        </Carousel>
+    );
+};
 
-const Slide = () => {
-  return (
-      <Carousel>
-          {[img1, img2, img3].map((img, index) => (
-              <Carousel.Item key={index}>
-                  <img src={img} alt="" style={{ width: '100%', height: 'auto' }} />
-              </Carousel.Item>
-          ))}
-      </Carousel>
-  );
-}
-
-export default Slide
+export default Slide;

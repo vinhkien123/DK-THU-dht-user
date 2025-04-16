@@ -65,7 +65,15 @@ const ProductPage = () => {
     });
 
     const handleBuy = () => {
-        navigate('/checkout');
+        navigate('/checkout', {
+            state: {
+                id: product.id,
+                quantity: count,
+                price: product.discount_price ?? product.price,
+                img: parseImages(product.imgs)[0],
+                name: product.name,
+            },
+        });
     };
 
     return product !== null ? (

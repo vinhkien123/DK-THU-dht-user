@@ -40,7 +40,7 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     }, []);
 
     const handleAll = () => {
-        navigate(`/shop/${categorySlug}`);
+        navigate(`/shop/${categorySlug}/${categoryId}`);
     };
 
     return (

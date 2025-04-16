@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { API_CONFIG } from '~/configs/apiConfig';
+import { store } from '~/store';
 
 const axiosInstance = axios.create({
     baseURL: API_CONFIG.BACKEND_URL,
@@ -15,7 +16,9 @@ axiosInstance.interceptors.request.use(
         // Add auth token
         // const token = Cookies.get(ACCESS_TOKEN_KEY);
         // const token = localStorage.getItem('access_token');
-        const token = JSON.parse(JSON.parse(localStorage.getItem('persist:root')).auth).token;
+        // const token = JSON.parse(JSON.parse(localStorage.getItem('persist:root')).auth).token;
+        const state = store.getState();
+        const token = state.auth?.token;
 
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;

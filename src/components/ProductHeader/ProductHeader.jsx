@@ -135,7 +135,6 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         {product.category_name} {product.sub_category_name && `, ${product.sub_category_name}`}
                     </span>
                 </p>
-                <hr />
                 {/* <div className="mt-3 d-flex">
                     <p>Thẻ:</p>
                     <p
@@ -152,6 +151,13 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                     Thương hiệu:
                     <span className="ms-2" style={{ color: 'var(--blue-primary)', cursor: 'pointer' }}>
                         {product.brand}
+                    </span>
+                </p>
+                <hr />
+                <p className="mt-3">
+                    Mô tả:
+                    <span className="ms-2" style={{ cursor: 'pointer' }}>
+                        {product.description}
                     </span>
                 </p>
                 <hr />

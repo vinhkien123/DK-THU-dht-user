@@ -43,9 +43,18 @@ const SystemPoints = ({ profile }) => {
             return;
         }
         if (data.walletName !== 'wallet') {
-            profile[data.walletName] >= data.amount
-                ? mutation.mutate(data)
-                : showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
+            if (profile[data.walletName] >= data.amount) {
+                mutation.mutate(data, {
+                    onSuccess: () => {
+                        setData({
+                            receiver: '',
+                            walletName: 'wallet_saving',
+                            amount: 0,
+                        });
+                        setCheck(false);
+                    },
+                });
+            } else showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
         } else {
             if (profile.wallet_commission >= data.amount) {
                 mutation.mutate(
