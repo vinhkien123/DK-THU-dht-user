@@ -11,6 +11,7 @@ import Loading from '~/components/Loading/Loading';
 import { useQuery } from '@tanstack/react-query';
 import { getBanners } from '~/services/BannersServices';
 import { API_CONFIG } from '~/configs/apiConfig';
+import ListNews from '~/components/ListNews/ListNews';
 
 const HomePage = () => {
     const [isVisible, setIsVisible] = useState(true);
@@ -36,7 +37,7 @@ const HomePage = () => {
         return null;
     }
 
-    console.log(banners.homepageArrayBanner);
+    // console.log(banners.homepageArrayBanner);
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -103,6 +104,7 @@ const HomePage = () => {
                     />
                 ))
             )}
+            <ListNews />
             {/* <ListCategory /> */}
         </div>
     );

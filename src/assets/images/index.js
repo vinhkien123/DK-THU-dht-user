@@ -58,9 +58,15 @@ import qrtpbank from './QR-Tpbank-Quan-Trong-Dat.jpg';
 import lichsusodu from './lichsusodu.svg';
 import maxout from './maxout.svg';
 import lichsugiaodich from './lichsugiaodich.svg';
+import level from './level.svg';
+import team from './team.svg';
+import pers from './pers.svg';
 
 const images = {
     dht,
+    pers,
+    team,
+    level,
     maxout,
     lichsusodu,
     lichsugiaodich,

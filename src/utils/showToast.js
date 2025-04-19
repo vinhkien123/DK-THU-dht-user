@@ -1,9 +1,9 @@
 import { toast } from 'react-toastify';
 
-export const showToast = (message, type) => {
+export const showToast = (message, type, time = 2000) => {
     toast(message, {
         position: 'top-center',
-        autoClose: 2000,
+        autoClose: time,
         type: type,
         hideProgressBar: true,
         closeOnClick: true,

@@ -60,7 +60,7 @@ const ProductPage = () => {
     };
 
     const { data: products } = useQuery({
-        queryKey: ['products'],
+        queryKey: ['productsByCategory'],
         queryFn: () => getProductsByCategory(4, 1, product.category_id),
     });
 
@@ -92,7 +92,7 @@ const ProductPage = () => {
                 </div>
                 <div className={`common-div care-div`} id="sticky-element">
                     <h5>Có thể bạn quan tâm</h5>
-                    {products?.map((item) => (
+                    {products?.array.map((item) => (
                         <Link
                             to={`/product/${item.slug}/${item.id}`}
                             className="d-flex gap-2 mt-3 text-decoration-none"

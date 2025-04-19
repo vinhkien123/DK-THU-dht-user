@@ -16,6 +16,9 @@ const ProfilePage = () => {
         wallet_shopping: 0,
         pendingCommission: 0,
         revenue: 0,
+        revenuePersonal: 0,
+        revenueTeam: 0,
+        level: 0,
         maxOut: 0,
     });
 
@@ -33,6 +36,9 @@ const ProfilePage = () => {
                     wallet_shopping: profile.wallet_shopping,
                     pendingCommission: profile.pendingCommission,
                     revenue: profile.revenue,
+                    revenuePersonal: profile.revenuePersonal,
+                    revenueTeam: profile.revenueTeam,
+                    level: profile.level,
                     maxOut: profile.maxOut,
                 });
             }
@@ -50,6 +56,9 @@ const ProfilePage = () => {
                 <WalletItem img={images.vimuahang} name="Ví mua hàng" point={info.wallet_shopping} />
                 <WalletItem img={images.hoahongchuanhan} name="Hoa hồng chưa nhận" point={info.pendingCommission} />
                 <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={info.revenue} />
+                <WalletItem img={images.pers} name="Doanh số cá nhân" point={info.revenuePersonal} />
+                <WalletItem img={images.team} name="Doanh số đội nhóm" point={info.revenueTeam} />
+                <WalletItem img={images.level} name="Level" level={info.level} />
                 <WalletItem img={images.maxout} name="Max out" point={info.maxOut} />
             </div>
             <hr className="my-5" />

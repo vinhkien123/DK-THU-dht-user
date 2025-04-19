@@ -2,7 +2,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { privateRoutes, publicRoutes } from './routes';
 import MainLayout from './layouts/MainLayout/MainLayout';
-import { Fragment } from 'react';
+import { Fragment, useEffect } from 'react';
 import ScrollTop from './components/ScrollTop/ScrollTop';
 import RobotChat from './components/RobotChat/RobotChat';
 import ContactButton from './components/ContactButton/ContactButton';
@@ -10,15 +10,35 @@ import AccountLayout from './layouts/AccountLayout/AccountLayout';
 import ScrollToTop from './components/ScrollToTop/ScrollTopTop';
 import { useSelector } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
+import { io } from 'socket.io-client';
+import { API_CONFIG } from './configs/apiConfig';
+import { showToast } from './utils/showToast';
+import { useProfile } from './hooks/useProfile';
+import 'dayjs/locale/vi';
+import dayjs from 'dayjs';
+
+dayjs.locale('vi');
 
 function App() {
-    // const user = useSelector((state) => state.auth.user);
-    // const data = localStorage.getItem('persist:root');
-    // console.log(JSON.parse(JSON.parse(data).auth).user.token);
-    // const token = localStorage.getItem('token');
-    // console.log(JSON.parse('persist:root'));
-
     const token = useSelector((state) => state.auth.token);
+    const { refetch } = useProfile();
+
+    useEffect(() => {
+        if (token && token !== null) {
+            const socket = io(API_CONFIG.SOCKET_URL, {
+                transports: ['websocket', 'polling', 'flashsocket'],
+            });
+            socket.on('connect', () => {
+                // console.log('AAA', socket.id);
+            });
+            socket.emit('register', token);
+
+            socket.on('deposit', (data) => {
+                showToast(data, 'success', 4000);
+                refetch();
+            });
+        }
+    }, [token, refetch]);
 
     return (
         <>
@@ -32,7 +52,9 @@ function App() {
                                 key={index}
                                 path={route.path}
                                 element={
-                                    route.layout === null ? (
+                                    (route.path === '/sign-in' || route.path === '/sign-up') && token !== null ? (
+                                        <Navigate to="/" replace />
+                                    ) : route.layout === null ? (
                                         <Fragment>
                                             <route.component />
                                         </Fragment>

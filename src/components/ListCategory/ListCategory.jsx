@@ -16,7 +16,7 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
         const fetch = async () => {
             try {
                 const data = await getProductsByCategory(5, 1, categoryId);
-                setProducts(data);
+                setProducts(data.array);
             } catch (error) {
                 if (error instanceof AxiosError) {
                     // message.error(error.response?.data.message);
@@ -46,7 +46,7 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     return (
         <div className="list-cate-div pb-5">
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <h5>{categoryName}</h5>
+                <h5>{categoryName.toUpperCase()}</h5>
                 <div style={{ cursor: 'pointer', margin: '5px 10px' }} onClick={handleAll}>
                     <span style={{ fontSize: '1.1rem', marginRight: '5px' }}>Xem tất cả</span>
                     <FontAwesomeIcon icon={faChevronRight} />

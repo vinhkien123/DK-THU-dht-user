@@ -37,7 +37,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
             <div className="header-offcanvas">
                 {/* Ho tro */}
                 <div className="item" onClick={() => handleSelect(0)}>
-                    <div className="d-flex align-items-center gap-1">
+                    <div className="d-flex align-items-center gap-1 item-link">
                         <FontAwesomeIcon icon={faCircleQuestion} size="xl" className="icon-nav" />
                         <p className="mb-0 ms-2">Hỗ trợ</p>
                     </div>
@@ -50,7 +50,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
 
                 {/* Hotline */}
                 <div className="item" onClick={() => handleSelect(1)}>
-                    <div className="d-flex align-items-center gap-1">
+                    <div className="d-flex align-items-center gap-1 item-link">
                         <FontAwesomeIcon icon={faPhone} size="xl" className="icon-nav" />
                         <p className="mb-0 ms-2">Hotline</p>
                     </div>
@@ -63,7 +63,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
 
                 {/* Tai khoan */}
                 <div className="item" onClick={() => (profile ? handleSelect(2) : handleLogin())}>
-                    <div className="d-flex align-items-center gap-1">
+                    <div className="d-flex align-items-center gap-1 item-link">
                         <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
                         <p className="mb-0 ms-2">{profile ? profile.full_name : 'Đăng nhập'}</p>
                     </div>
@@ -77,17 +77,22 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                 {/* Categories */}
                 {categories.map((item, index) => (
                     <div key={index}>
-                        <div className="item" onClick={() => handleSelect(index + indexRef)}>
-                            <div className="d-flex align-items-center gap-1">
+                        <div className="item">
+                            <Link
+                                to={`/shop/${item.slug}/${item.id}`}
+                                style={{ color: 'gray' }}
+                                className="d-flex align-items-center gap-1 text-decoration-none item-link"
+                            >
                                 <img
                                     src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
                                     style={{ height: '20px', width: 'auto' }}
                                     alt=""
                                 />
                                 <p className="mb-0 ms-2">{item.name}</p>
-                            </div>
+                            </Link>
                             {item.sub_categories.length > 0 && (
                                 <IoIosArrowDown
+                                    onClick={() => handleSelect(index + indexRef)}
                                     className={`arrow ${select === index + indexRef ? 'up' : ''}`}
                                     size={20}
                                 />
@@ -98,7 +103,12 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                             <div className={`item-child ${select === index + indexRef ? 'show' : ''}`}>
                                 <div className="py-3 d-flex flex-column gap-2">
                                     {item.sub_categories.map((min) => (
-                                        <Link key={min.id} Link className="d-flex align-items-center gap-1 link">
+                                        <Link
+                                            to={`/shop/${min.slug}/${min.id}`}
+                                            key={min.id}
+                                            Link
+                                            className="d-flex align-items-center gap-1 link"
+                                        >
                                             <p>{min.name}</p>
                                         </Link>
                                     ))}

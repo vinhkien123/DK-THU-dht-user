@@ -10,6 +10,7 @@ const ShopPage = () => {
     const key = searchParams.get('key');
     const [products, setProducts] = useState([]);
     // console.log(products);
+    // const [page, setPage] = useState(1);
 
     useEffect(() => {
         const fetch = async () => {
@@ -23,13 +24,16 @@ const ShopPage = () => {
         <ShopLayout>
             <FeaturedCategories />
             {products.length > 0 ? (
-                <div className="list-product common-div">
-                    {products.map((item) => (
-                        <ProductItem key={item.id} props={item} />
-                    ))}
+                <div className="common-div">
+                    <div className="list-product">
+                        {products.map((item) => (
+                            <ProductItem key={item.id} props={item} />
+                        ))}
+                    </div>
+                    {/* <Pagination currentPage={page} length={products?.total} limit={12} onCurrentPage={setPage} /> */}
                 </div>
             ) : (
-                <div className="common-div">
+                <div className="common-div py-5">
                     <h5>
                         Không tìm thấy sản phẩm từ "<span style={{ color: 'var(--button-color)' }}>{key}</span>".
                     </h5>

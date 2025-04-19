@@ -164,13 +164,14 @@ const CartPage = () => {
                                     ))}
                                 </tbody>
                             </Table>
-                            <div
-                                className="button-pay d-flex align-items-center gap-2"
+                            <Link
+                                to={'/'}
+                                className="button-pay d-flex align-items-center gap-2 text-decoration-none"
                                 style={{ width: 'fit-content', marginTop: '20px' }}
                             >
                                 <FaArrowLeft />
                                 <p>Tiếp tục xem sản phẩm</p>
-                            </div>
+                            </Link>
                         </div>
                         <div className="vertical"></div>
                         <div>
@@ -192,27 +193,16 @@ const CartPage = () => {
                             <div className="button-pay" onClick={handlePay} style={{ marginTop: '20px' }}>
                                 <b>Tiến hành thanh toán</b>
                             </div>
-                            <Table className="mt-4">
-                                <thead>
-                                    <tr>
-                                        <th colSpan={2}>
-                                            <div className="d-flex align-items-center gap-1">
-                                                <MdDiscount color="gray" size={22} />
-                                                <p>Mã ưu đãi</p>
-                                            </div>
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div style={{ border: '1px solid rgb(212, 212, 212)', marginTop: '10px' }}>
-                                                <input type="text" placeholder="Mã ưu đãi" />
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </Table>
+                            <div className="mt-4">
+                                <div className="d-flex align-items-center gap-1">
+                                    <MdDiscount color="gray" size={22} />
+                                    <p>Mã ưu đãi</p>
+                                </div>
+                                <hr />
+                                <div>
+                                    <input className="input-decor" type="text" placeholder="Mã ưu đãi" />
+                                </div>
+                            </div>
                             <div className="button-pay" style={{ marginTop: '20px' }}>
                                 <b>Áp dụng</b>
                             </div>

@@ -56,44 +56,78 @@ const WalletHistory = () => {
                 </div>
             </div>
             <hr />
-            <div>
-                <Limit
-                    limit={limit}
-                    onLimit={(value) => {
-                        setLimit(value);
-                        setPage(1);
-                    }}
-                    type="trang"
-                />
-                <Table bordered striped className="text-center">
-                    <thead>
-                        <tr>
-                            <th>Thời gian</th>
-                            <th>Số tiền</th>
-                            <th>Loại</th>
-                            <th className="text-start">Nội dung</th>
-                            <th>Số dư cuối</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {WalletHistory?.array.map((item) => (
-                            <tr key={item.id}>
-                                <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
-                                <td>{currencyFormat(item.amount)}</td>
-                                <td>{typeBalance[item.action]}</td>
-                                <td className="text-start">{item.note}</td>
-                                <td>{currencyFormat(item.log.amountAfter)}</td>
+            {WalletHistory?.array.length > 0 ? (
+                <div>
+                    <Limit
+                        limit={limit}
+                        onLimit={(value) => {
+                            setLimit(value);
+                            setPage(1);
+                        }}
+                        type="trang"
+                    />
+                    <Table bordered striped className="text-center table-tab">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Số tiền</th>
+                                <th>Loại</th>
+                                <th className="text-start">Nội dung</th>
+                                <th>Số dư cuối</th>
                             </tr>
+                        </thead>
+                        <tbody>
+                            {WalletHistory?.array.map((item) => (
+                                <tr key={item.id}>
+                                    <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
+                                    <td>{currencyFormat(item.amount)}</td>
+                                    <td>{typeBalance[item.action]}</td>
+                                    <td className="text-start">{item.note}</td>
+                                    <td>{currencyFormat(item.log.amountAfter)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                    <div className="d-flex flex-column gap-3">
+                        {WalletHistory?.array.map((item) => (
+                            <Table key={item.id} bordered className="table-mobile">
+                                <tbody>
+                                    <tr>
+                                        <th className="th-color">Thời gian</th>
+                                        <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
+                                    </tr>
+                                    <tr>
+                                        <th className="th-color">Số tiền</th>
+                                        <td>{currencyFormat(item.amount)}</td>
+                                    </tr>
+                                    <tr>
+                                        <th className="th-color">Loại</th>
+                                        <td>{typeBalance[item.action]}</td>
+                                    </tr>
+                                    <tr>
+                                        <th className="th-color">Nội dung</th>
+                                        <td>{item.note}</td>
+                                    </tr>
+                                    <tr>
+                                        <th className="th-color">Số dư cuối</th>
+                                        <td>{currencyFormat(item.log.amountAfter)}</td>
+                                    </tr>
+                                </tbody>
+                            </Table>
                         ))}
-                    </tbody>
-                </Table>
-                <Pagination
-                    length={WalletHistory?.total}
-                    limit={limit}
-                    onCurrentPage={(value) => setPage(value)}
-                    currentPage={page}
-                />
-            </div>
+                    </div>
+                    <Pagination
+                        length={WalletHistory?.total}
+                        limit={limit}
+                        onCurrentPage={(value) => setPage(value)}
+                        currentPage={page}
+                    />
+                </div>
+            ) : (
+                <div>
+                    <p>Không có lịch sử nào</p>
+                </div>
+            )}
         </div>
     );
 };

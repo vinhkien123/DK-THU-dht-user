@@ -32,7 +32,7 @@ const AuthForm = ({ mode }) => {
         const { name, value } = e.target;
         setUserRegister((pre) => ({
             ...pre,
-            [name]: value,
+            [name]: name === 'name' ? (value.length > 50 ? value.slice(0, 50) : value) : value,
         }));
     };
 

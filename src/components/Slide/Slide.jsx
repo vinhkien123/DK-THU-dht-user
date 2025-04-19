@@ -1,12 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Carousel } from 'react-bootstrap';
 import { API_CONFIG } from '~/configs/apiConfig';
 
 const Slide = ({ banners }) => {
-    // console.log(banners);
-    useEffect(() => {
-        console.log('Images:', banners);
-    }, [banners]);
 
     return (
         <Carousel>

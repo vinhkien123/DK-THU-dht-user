@@ -18,6 +18,7 @@ import PasswordPage from '~/pages/PasswordPage/PasswordPage';
 import ShopPage from '~/pages/ShopPage/ShopPage';
 import WalletHistory from '~/pages/WalletHistory/WalletHistory';
 import TransactionHistory from '~/pages/TransactionHistory/TransactionHistory';
+import NewPage from '~/pages/NewPage/NewPage';
 
 const publicRoutes = [
     {
@@ -51,6 +52,10 @@ const publicRoutes = [
     {
         path: '/search',
         component: ShopPage,
+    },
+    {
+        path: '/news/:slug/:id',
+        component: NewPage,
     },
     {
         path: '/*',

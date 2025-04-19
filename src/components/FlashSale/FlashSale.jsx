@@ -1,13 +1,12 @@
 
 import React from 'react';
-import ProductItem from '../ProductItem/ProductItem';
 import Carousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
 import { getProductFlashsale } from '~/services/ProductService';
-import { AxiosError } from 'axios';
 import images from '~/assets/images';
 import { responsive } from '~/utils/responsive';
 import { useQuery } from '@tanstack/react-query';
+import ProductItemFlashsale from '../ProductItemFlashsale/ProductItemFlashsale';
 
 const FlashSale = () => {
     // const [products, setProducts] = useState([]);
@@ -25,7 +24,7 @@ const FlashSale = () => {
         <div className="flash-sale-div">
             <div className="header-sale">
                 <div className="header-sale-left">
-                    <div className="d-flex align-items-center gap-2">
+                    <div className="d-flex align-items-center gap-2 mb-3">
                         <img src={images.fs_vang} style={{ height: '30px', width: 'auto' }} alt="" />
                         <h3>FLASH SALE</h3>
                     </div>
@@ -44,10 +43,10 @@ const FlashSale = () => {
                                 responsive={responsive(5, 3, 2)}
                                 swipeable={true}
                                 draggable={true}
-                                infinite={false}
+                                    infinite={false}
                             >
                                 {flashsale.map((item) => (
-                                    <ProductItem key={item.id} props={item} />
+                                    <ProductItemFlashsale key={item.id} props={item} />
                                 ))}
                             </Carousel>
                         </div>

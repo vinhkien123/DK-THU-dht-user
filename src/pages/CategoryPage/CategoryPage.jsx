@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import FeaturedCategories from '~/components/FeaturedCategories/FeaturedCategories';
 import Pagination from '~/components/Pagination/Pagination';
@@ -9,30 +9,40 @@ import { getProductsByCategory } from '~/services/ProductService';
 
 const CategoryPage = () => {
     const { id } = useParams();
-    // const [page, setPage] = useState(1)
+    const [page, setPage] = useState(1);
 
     const { data: products, isLoading } = useQuery({
-        queryKey: ['productsByCategory', id],
-        queryFn: () => getProductsByCategory(12, 1, id),
+        queryKey: ['productsByCategory', id, page],
+        queryFn: () => getProductsByCategory(12, page, id),
     });
+
+    useEffect(() => {
+        setPage(1);
+    }, [id]);
 
     if (isLoading) {
         return null;
     }
 
-    console.log(products);
+    // console.log(products);
 
     return (
         <ShopLayout>
             <FeaturedCategories />
-            <div className="list-product common-div">
-                {products?.map((item) => (
-                    // <div className=''>
-                    <ProductItem props={item} key={item.id} />
-                    // </div>
-                ))}
-                {/* <Pagination currentPage={page} length={products?.total} /> */}
-            </div>
+            {products?.array.length > 0 ? (
+                <div className="common-div">
+                    <div className="list-product">
+                        {products?.array.map((item) => (
+                            <ProductItem props={item} key={item.id} />
+                        ))}
+                    </div>
+                    <Pagination currentPage={page} length={products?.total} limit={12} onCurrentPage={setPage} />
+                </div>
+            ) : (
+                <div className="common-div py-5">
+                    <h5>Không có sản phẩm nào.</h5>
+                </div>
+            )}
         </ShopLayout>
     );
 };

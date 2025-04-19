@@ -5,6 +5,8 @@ import { useProfile } from '~/hooks/useProfile';
 import { updateInfo } from '~/services/AuthServices';
 import { getDistricts, getProvinces, getWards } from '~/services/UserServices';
 import { dateFormat } from '~/utils/dateFormat';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+dayjs.extend(customParseFormat);
 
 const ProfileForm = () => {
     // const user = useSelector((state) => state.auth.user);
@@ -31,7 +33,7 @@ const ProfileForm = () => {
                 setInfo({
                     full_name: profile.full_name,
                     gender: profile.gender,
-                    birthday: dayjs(profile.birthday).format('YYYY-MM-DD'),
+                    birthday: dayjs(profile.birthday, 'DD/MM/YYYY').format('YYYY-MM-DD'),
                     address: profile.address,
                 });
                 setProvince(profile.province);
@@ -92,7 +94,7 @@ const ProfileForm = () => {
         const { name, value } = e.target;
         setInfo((pre) => ({
             ...pre,
-            [name]: value,
+            [name]: name === 'full_name' ? (value.length > 50 ? value.slice(0, 50) : value) : value,
         }));
     };
 

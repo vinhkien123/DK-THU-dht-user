@@ -24,13 +24,13 @@ const ProductItem = ({ props }) => {
                 <img
                     src={`${API_CONFIG.IMAGE_URL}/${parseImages(props.imgs)[0]}`}
                     alt=""
-                    style={{ width: '100%', height: '250px', objectFit: 'cover' }}
+                    // style={{ width: '100%', height: '250px', objectFit: 'cover' }}
                     className={`img ${parseImages(props.imgs)[1] && (!img2 ? '' : 'hidden')}`}
                 />
                 <img
                     src={`${API_CONFIG.IMAGE_URL}/${parseImages(props.imgs)[1] && parseImages(props.imgs)[1]}`}
                     alt=""
-                    style={{ width: '100%', height: '250px', objectFit: 'cover' }}
+                    // style={{ width: '100%', height: '250px', objectFit: 'cover' }}
                     className={`img abso ${img2 && parseImages(props.imgs)[1] ? '' : 'hidden'}`}
                 />
             </div>
@@ -46,7 +46,7 @@ const ProductItem = ({ props }) => {
                 <p>{props.name}</p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', marginTop: '20px', justifyContent: 'space-between' }}>
-                <b style={{ color: 'rgb(247, 47, 47)' }}>
+                <b className="price">
                     {currencyFormat(props.discount_price === null ? props.price : props.discount_price)}
                 </b>
                 {props.discount_price !== null && (

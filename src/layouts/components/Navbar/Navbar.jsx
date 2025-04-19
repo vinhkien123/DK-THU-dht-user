@@ -17,7 +17,7 @@ const Navbar = () => {
     const { data: profile } = useProfile();
     const navigate = useNavigate();
 
-    // console.log(profile);
+    console.log(show);
 
     const handleShow = (select) => {
         setShow(select);
@@ -29,8 +29,9 @@ const Navbar = () => {
 
     const handleLogin = () => {
         // console.log('aa');
-        
+
         navigate('/sign-in');
+        setShow(null);
     };
 
     return (
@@ -76,17 +77,23 @@ const Navbar = () => {
                     style={profile ? { position: 'relative' } : undefined}
                 >
                     <div onClick={() => !profile && handleLogin()} className="link-no-underline">
-                        {profile && profile.avatar !== null ? (
-                            <img
-                                src={`${API_CONFIG.AVATAR_URL}/${profile.avatar}`}
-                                style={{ width: '35px', height: '35px', borderRadius: '50%', objectFit: 'cover' }}
-                                alt=""
-                            />
-                        ) : (
-                            <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
-                        )}
-                        <b className="mb-0 mx-2 text-white">{profile ? profile.full_name : 'Đăng nhập'}</b>
-                        {profile && <IoIosArrowDown color="white" className="icon" />}
+                        <div className="d-flex align-items-center">
+                            {profile && profile.avatar !== null ? (
+                                <img
+                                    src={`${API_CONFIG.AVATAR_URL}/${profile.avatar}`}
+                                    style={{ width: '35px', height: '35px', borderRadius: '50%', objectFit: 'cover' }}
+                                    alt=""
+                                />
+                            ) : (
+                                <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
+                            )}
+                            <div className="name-wrap">
+                                <b className="mb-0 mx-2 text-white" title={profile && profile.full_name}>
+                                    {profile ? profile.full_name : 'Đăng nhập'}
+                                </b>
+                            </div>
+                            {profile && <IoIosArrowDown color="white" className="icon" />}
+                        </div>
                         {profile && (
                             <div className={`dropdown ${show === 'account' ? 'show' : ''}`}>
                                 <div className="drop2">

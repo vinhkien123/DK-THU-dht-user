@@ -180,10 +180,12 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         {product.stock > 0 ? `Còn ${product.stock} sản phẩm có sẵn` : 'Hết hàng'}
                     </span>
                 </div> */}
-                <div className="mt-4" style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-                    <span>Chọn số lượng:</span>
-                    <div>
-                        <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} onCount={onCount} />
+                <div className="mt-4 row-count" style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', justifyContent: 'space-between' }}>
+                    <div className='d-flex align-items-center gap-2'>
+                        <span>Chọn số lượng:</span>
+                        <div>
+                            <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} onCount={onCount} />
+                        </div>
                     </div>
                     <div className="add-cart-button" onClick={handleAddCart}>
                         <FontAwesomeIcon icon={faCartShopping} size="lg" color="rgb(17, 166, 189)" />

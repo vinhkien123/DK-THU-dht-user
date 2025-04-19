@@ -4,7 +4,7 @@ export const getProductsByCategory = async (limit, page, categoryId) => {
     const response = await axiosInstance.get(
         `/ecommerce/products/byCategory?limit=${limit}&page=${page}&categoryId=${categoryId}`,
     );
-    return response.data.data.array;
+    return response.data.data;
 };
 
 export const getProductDetail = async (id) => {

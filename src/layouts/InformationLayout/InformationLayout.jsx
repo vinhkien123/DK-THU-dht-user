@@ -1,0 +1,46 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+const InformationLayout = ({ children }) => {
+    return (
+        <div className="information-layout">
+            <div className="common-div">{children}</div>
+            <div>
+                <div className="common-div">
+                    <h4>Thông tin về công ty</h4>
+                    <ul className="mt-3 d-flex flex-column gap-3">
+                        <li>Giới thiệu về DHT Group</li>
+                        <li>Liên hệ</li>
+                        <li>Tuyển dụng</li>
+                    </ul>
+                </div>
+                <div className="common-div">
+                    <h4>Chính sách và quy định</h4>
+                    <ul className="mt-3 d-flex flex-column gap-3">
+                        <li>Chính sách và quy định chung</li>
+                        <li>Chính sách bảo mật</li>
+                        <li>Chính sách giao hàng</li>
+                        <li>Chính sách bảo hành</li>
+                    </ul>
+                </div>
+                <div className="common-div">
+                    <h4>Tài khoản và thành viên</h4>
+                    <ul className="mt-3 d-flex flex-column gap-3">
+                        <li>
+                            <Link to={'/sign-in'}>Đăng ký/Đăng nhập</Link>
+                        </li>
+                        <li>Mã giảm giá</li>
+                        <li>
+                            <Link to={'/account/edit-account'}>Thay đổi thông tin</Link>
+                        </li>
+                        <li>
+                            <Link to={'/account/orders'}>Quản lý đơn hàng</Link>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default InformationLayout;

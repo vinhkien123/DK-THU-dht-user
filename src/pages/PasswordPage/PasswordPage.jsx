@@ -15,6 +15,9 @@ const PasswordPage = () => {
             showToast('Mật khẩu không khớp!', 'error');
         } else {
             await changePassword({ password, newPassword });
+            setConfirmPass('');
+            setNewPassword('');
+            setPassword('');
         }
     };
     // console.log(confirmPass, newPassword);

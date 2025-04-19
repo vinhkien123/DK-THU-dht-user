@@ -8,7 +8,7 @@ const CounterButton = ({ count, onMinus, onPlus, onCount }) => {
     // onCount(count);
     return (
         <div className="counter-div">
-            <div className="click" onClick={onMinus}>
+            <div className="click left" onClick={onMinus}>
                 <FontAwesomeIcon icon={faMinus} size="xs" />
             </div>
             <div className="count">
@@ -19,7 +19,7 @@ const CounterButton = ({ count, onMinus, onPlus, onCount }) => {
                     style={{ maxWidth: '35px', textAlign: 'center' }}
                 />
             </div>
-            <div className="click" onClick={onPlus}>
+            <div className="click right" onClick={onPlus}>
                 <FontAwesomeIcon icon={faPlus} size="xs" />
             </div>
         </div>
