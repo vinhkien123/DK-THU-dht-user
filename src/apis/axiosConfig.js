@@ -39,7 +39,7 @@ axiosInstance.interceptors.response.use(
         if (error.response && error.response.status === 401) {
             // Xử lý lỗi 401 (chưa xác thực) tại đây, ví dụ: điều hướng đến trang đăng nhập
             localStorage.removeItem('persist:root');
-            localStorage.removeItem('access_token');
+            // localStorage.removeItem('access_token');
             window.location.reload();
         }
         return Promise.reject(error);

@@ -1,8 +1,15 @@
 import axiosInstance from '~/apis/axiosConfig';
 
-export const getProductsByCategory = async (limit, page, categoryId) => {
+export const getProductsByCategory = async (limit, page, categoryId, order, rangeMin, rangeMax) => {
     const response = await axiosInstance.get(
-        `/ecommerce/products/byCategory?limit=${limit}&page=${page}&categoryId=${categoryId}`,
+        `/ecommerce/products/byCategory?limit=${limit}&page=${page}&categoryId=${categoryId}&order=${order}&rangeMin=${rangeMin}&rangeMax=${rangeMax}`,
+    );
+    return response.data.data;
+};
+
+export const getProductsBySubCategory = async (limit, page, subCategoryId, order, rangeMin, rangeMax) => {
+    const response = await axiosInstance.get(
+        `/ecommerce/products/bySubCategory?limit=${limit}&page=${page}&subCategoryId=${subCategoryId}&order=${order}&rangeMin=${rangeMin}&rangeMax=${rangeMax}`,
     );
     return response.data.data;
 };

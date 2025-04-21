@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import InputPassword from '~/InputPassword/InputPassword';
+import InputPassword from '~/components/InputPassword/InputPassword';
 import { changePassword } from '~/services/AuthServices';
 import { showToast } from '~/utils/showToast';
 

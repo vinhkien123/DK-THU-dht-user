@@ -4,7 +4,7 @@ import FilterItem from '~/components/FilterItem/FilterItem';
 import SidebarFilter from '~/components/SidebarFilter/SidebarFilter';
 import { sortItem } from '~/constants';
 
-const ShopLayout = ({ children }) => {
+const ShopLayout = ({ children, onSort }) => {
     const [showSidebar, setShowSidebar] = useState(false);
 
     return (
@@ -18,10 +18,10 @@ const ShopLayout = ({ children }) => {
                         <LuFilter size={20} />
                         <p>Chọn bộ lọc</p>
                     </div>
-                    <select name="cars" id="cars">
+                    <select name="cars" id="cars" onChange={(e) => onSort(e.target.value)}>
                         {sortItem.map((item, index) => (
-                            <option key={index} value={item}>
-                                {item}
+                            <option key={index} value={item.value}>
+                                {item.label}
                             </option>
                         ))}
                     </select>

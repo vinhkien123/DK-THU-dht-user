@@ -76,13 +76,11 @@ export const products = [
 ];
 
 export const priceRange = [
-    '1 triệu - 10 triệu',
-    '10 triệu - 50 triệu',
-    '100 triệu - 500 triệu',
-    '200K - 500K',
-    '50 triệu - 100 triệu',
-    '500 triệu - 1 tỷ',
-    '500k - 1 triệu',
+    { label: '0 - 500K', value: { fromPrice: 0, toPrice: 500000 } },
+    { label: '500K - 1 triệu', value: { fromPrice: 500000, toPrice: 1000000 } },
+    { label: '1 triệu - 5 triệu', value: { fromPrice: 1000000, toPrice: 5000000 } },
+    { label: '5 triệu - 10 triệu', value: { fromPrice: 5000000, toPrice: 10000000 } },
+    { label: 'Trên 10 triệu', value: { fromPrice: 10000000, toPrice: 9999999999 } },
 ];
 
 export const sidebarItem = [
@@ -139,12 +137,12 @@ export const sidebarItem = [
 ];
 
 export const sortItem = [
-    'Thứ tự mặc định',
-    'Thứ tự theo mức độ phổ biến',
-    'Thứ tự theo điểm đánh giá',
-    'Mới nhất',
-    'Thứ tự theo giá: thấp đến cao',
-    'Thứ tự theo giá: cao xuống thấp',
+    { label: 'Thứ tự mặc định', value: '' },
+    { label: 'Thứ tự theo sản phẩm mới nhất', value: 'newest' },
+    { label: 'Thứ tự theo sản phẩm cũ nhất', value: 'oldest' },
+    { label: 'Thứ tự theo giá: thấp đến cao', value: 'price_asc' },
+    { label: 'Thứ tự theo giá: cao xuống thấp', value: 'price_desc' },
+    { label: 'Thứ tự theo sản phẩm bán chạy nhất', value: 'best_seller' },
 ];
 
 export const statusCart = {

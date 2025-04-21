@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import images from '~/assets/images';
-import InputPassword from '~/InputPassword/InputPassword';
+import InputPassword from '~/components/InputPassword/InputPassword';
 import { login, register } from '~/services/AuthServices';
 import { showToast } from '~/utils/showToast';
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import InputPassword from '~/InputPassword/InputPassword';
+import InputPassword from '~/components/InputPassword/InputPassword';
 
 const InputForm = ({ label, placeholder, className, type }) => {
     return (
@@ -8,7 +8,7 @@ const InputForm = ({ label, placeholder, className, type }) => {
                 <div className="input-item-column" key={index}>
                     <label htmlFor={`input-${item}`}>{item}</label>
                     {type[index] === 'password' ? (
-                        <div style={{backgroundColor: 'black'}}>
+                        <div style={{ backgroundColor: 'black' }}>
                             <InputPassword
                                 // type={type[index]}
                                 id={`input-${item}`}

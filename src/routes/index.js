@@ -19,6 +19,7 @@ import ShopPage from '~/pages/ShopPage/ShopPage';
 import WalletHistory from '~/pages/WalletHistory/WalletHistory';
 import TransactionHistory from '~/pages/TransactionHistory/TransactionHistory';
 import NewPage from '~/pages/NewPage/NewPage';
+import SubCategoryPage from '~/pages/SubCategoryPage/SubCategoryPage';
 
 const publicRoutes = [
     {
@@ -37,6 +38,10 @@ const publicRoutes = [
         path: '/shop/:slug/:id',
         component: CategoryPage,
     },
+    // {
+    //     path: '/shop/:slug/:id',
+    //     component: SubCategoryPage,
+    // },
     {
         path: '/sign-in',
         component: LoginPage,

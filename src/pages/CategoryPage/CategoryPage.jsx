@@ -1,35 +1,44 @@
-import { useQuery } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import FeaturedCategories from '~/components/FeaturedCategories/FeaturedCategories';
+import Loading from '~/components/Loading/Loading';
 import Pagination from '~/components/Pagination/Pagination';
 import ProductItem from '~/components/ProductItem/ProductItem';
+import { useFilterItem } from '~/contexts/FilterItemContext';
+import { useGetProducts } from '~/hooks/useGetProducts';
 import ShopLayout from '~/layouts/ShopLayout/ShopLayout';
-import { getProductsByCategory } from '~/services/ProductService';
 
 const CategoryPage = () => {
     const { id } = useParams();
-    const [page, setPage] = useState(1);
 
-    const { data: products, isLoading } = useQuery({
-        queryKey: ['productsByCategory', id, page],
-        queryFn: () => getProductsByCategory(12, page, id),
+    const [page, setPage] = useState(1);
+    // const location = useLocation();
+    const [sort, setSort] = useState('');
+    const { price } = useFilterItem();
+
+    const { products, isFetching } = useGetProducts({
+        page,
+        id,
+        sort,
+        fromPrice: price.fromPrice,
+        toPrice: price.toPrice,
     });
 
     useEffect(() => {
         setPage(1);
     }, [id]);
 
-    if (isLoading) {
-        return null;
-    }
+    console.log(sort, price);
 
-    // console.log(products);
+    // Bỏ đoạn return <Loading /> hoàn toàn
 
     return (
-        <ShopLayout>
+        <ShopLayout onSort={setSort}>
             <FeaturedCategories />
-            {products?.array.length > 0 ? (
+
+            {isFetching ? (
+                <Loading />
+            ) : products?.array.length > 0 ? (
                 <div className="common-div">
                     <div className="list-product">
                         {products?.array.map((item) => (

@@ -1,7 +1,14 @@
 @import 'normalize.css';
+@font-face {
+    font-family: 'JosefinSans';
+    src: url('../../assets/fonts/JosefinSans-SemiBold.bc571a1c.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
 
 :root {
     --primary: #78ac2d;
+    --text-primary: rgb(68, 116, 0);
     --button-color: #d33838;
     --blue-primary: rgb(12, 116, 185);
     --success: #78ac2d;
@@ -16,6 +23,7 @@ html {
 
 body {
     // background-color: rgb(82, 227, 46) !important;
+    // font-family: 'JosefinSans', sans-serif !important;
     background-color: rgb(233, 233, 233) !important;
 }
 
@@ -108,7 +116,7 @@ div {
 
 @media (max-width: 739px) {
     .header-transform {
-        position: static;
+        display: none;
     }
 }
 
@@ -581,6 +589,36 @@ input:focus {
 
         .header-sale-left {
             padding: 20px;
+
+            .time-item {
+                background-color: black;
+                padding: 1px 7px;
+                border-radius: 5px;
+                transform: translateY(0);
+                transition: transform 0.3s ease-in-out;
+            }
+
+            .time-test-div {
+                height: 23px;
+                width: 60px;
+                background-color: black;
+                position: relative;
+
+                .time-test {
+                    position: absolute;
+                    display: flex;
+                    flex-direction: column;
+                    transform: translateY(0);
+                    // display: none;
+
+                    @for $i from 0 through 9 {
+                        &.time-#{$i} {
+                            transform: translateY(#{$i * 10}px);
+                            // display: block;
+                        }
+                    }
+                }
+            }
         }
 
         // .show-sale {
@@ -687,6 +725,12 @@ input:focus {
         }
     }
 
+    &:hover {
+        border-color: rgb(168, 168, 168);
+        border-radius: 3px;
+        box-sizing: border-box;
+    }
+
     &.flashsale-item {
         background-color: white;
         border-radius: 10px;
@@ -703,16 +747,17 @@ input:focus {
             padding: 8px;
             background-color: var(--button-color);
             color: white;
-            margin-top: 20px;
+            margin-top: 10px;
             border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        &:hover {
+            border-radius: 10px;
         }
     }
-}
-
-.product-item:hover {
-    border-color: rgb(168, 168, 168);
-    border-radius: 3px;
-    box-sizing: border-box;
 }
 
 * {
@@ -1282,8 +1327,25 @@ input:focus {
             gap: 5px;
             padding: 5px;
 
-            label {
+            p {
                 cursor: pointer;
+                font-weight: 500;
+            }
+
+            .check {
+                opacity: 0;
+                transform: scale(0);
+                transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+
+                &.yes {
+                    opacity: 1;
+                    transform: scale(1);
+                    color: var(--text-primary);
+                }
+            }
+
+            .select {
+                color: var(--text-primary);
             }
         }
     }
@@ -2550,6 +2612,8 @@ input:focus {
 }
 
 .profile-container {
+    // position: relative;
+
     .profile-div {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -2938,4 +3002,43 @@ input:focus {
     .information-layout {
         grid-template-columns: 1fr;
     }
+}
+
+.firework-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    z-index: 999;
+}
+
+.firework {
+    position: relative;
+    top: 30%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+
+    .animation {
+        width: 30%;
+        margin: auto;
+        height: auto;
+    }
+
+    .div-alert {
+        background-color: white;
+        position: absolute;
+        color: var(--primary);
+        border-radius: 5px;
+        padding: 30px 30px;
+        width: fit-content;
+        font-size: 1.2rem;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.firework-div {
+    position: relative;
 }

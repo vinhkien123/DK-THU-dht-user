@@ -25,19 +25,27 @@ const NewPage = () => {
                 Array.from(imgs).forEach((img) => {
                     const applyStyle = () => {
                         const screenWidth = document.documentElement.offsetWidth;
-                        if (img.naturalWidth >= 700 || screenWidth < 1024) {
-                            img.style.width = '100%';
-                            img.style.height = 'auto';
+
+                        if (!img.dataset.originalWidth) {
+                            img.dataset.originalWidth = img.getAttribute('width') || img.naturalWidth.toString();
+                        }
+
+                        const originalWidth = parseInt(img.dataset.originalWidth);
+
+                        if (originalWidth >= 700 || screenWidth < 1024) {
+                            img.setAttribute('width', '100%');
+                            img.setAttribute('height', 'auto');
                         } else {
-                            img.style.width = '';
-                            img.style.height = '';
+                            img.setAttribute('width', img.dataset.originalWidth);
+                            img.removeAttribute('height');
                         }
                     };
+                    console.log(img.getAttribute('width'));
 
                     if (img.complete) {
                         applyStyle();
                     } else {
-                        img.onload = applyStyle;
+                        img.addEventListener('load', applyStyle);
                     }
                 });
             }
