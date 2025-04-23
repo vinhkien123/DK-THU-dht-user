@@ -12,6 +12,8 @@ import { MdDiscount } from 'react-icons/md';
 import { FaArrowLeft } from 'react-icons/fa';
 import { checkCart } from '~/services/UserServices';
 import { alert } from '~/utils/alert';
+import { useProfile } from '~/hooks/useProfile';
+import { IoWarningOutline } from 'react-icons/io5';
 
 const CartPage = () => {
     // const user = useSelector((state) => state.auth.user);
@@ -20,6 +22,7 @@ const CartPage = () => {
     const cartPay = useSelector((state) => state.cart.totalPay);
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const { data: profile } = useProfile();
 
     const cart = useMemo(() => {
         return {
@@ -190,9 +193,22 @@ const CartPage = () => {
                                     </tr>
                                 </tbody>
                             </Table>
-                            <div className="button-pay" onClick={handlePay} style={{ marginTop: '20px' }}>
+                            <div
+                                className={`button-pay ${profile?.block === 1 ? 'block' : ''}`}
+                                onClick={() => profile?.block !== 1 && handlePay()}
+                                style={{ marginTop: '20px' }}
+                            >
                                 <b>Tiến hành thanh toán</b>
                             </div>
+                            {profile?.block === 1 && (
+                                <div
+                                    className="d-flex gap-2 align-items-center mt-2"
+                                    style={{ color: 'var(--button-color)' }}
+                                >
+                                    <IoWarningOutline size={20} className="icon" />
+                                    <p>Tài khoản của bạn đã bị khóa</p>
+                                </div>
+                            )}
                             <div className="mt-4">
                                 <div className="d-flex align-items-center gap-1">
                                     <MdDiscount color="gray" size={22} />

@@ -29,8 +29,9 @@ export const useGetProducts = ({ page, id, sort, fromPrice, toPrice }) => {
                       fromPrice !== '' && Number(fromPrice),
                       toPrice !== '' && Number(toPrice),
                   ),
-        // staleTime: 1000 * 60 * 5,
-        // keepPreviousData: true,
+        staleTime: 1000 * 60 * 5,
+        keepPreviousData: true,
+        suspense: true,
         // enabled: toPrice !== 0,
     });
 

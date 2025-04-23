@@ -20,6 +20,7 @@ import WalletHistory from '~/pages/WalletHistory/WalletHistory';
 import TransactionHistory from '~/pages/TransactionHistory/TransactionHistory';
 import NewPage from '~/pages/NewPage/NewPage';
 import SubCategoryPage from '~/pages/SubCategoryPage/SubCategoryPage';
+import SystemPage from '~/pages/SystemPage/SystemPage';
 
 const publicRoutes = [
     {
@@ -101,6 +102,11 @@ const privateRoutes = [
     {
         path: '/account/viewed',
         component: ViewedPage,
+        account: true,
+    },
+    {
+        path: '/account/system',
+        component: SystemPage,
         account: true,
     },
     {

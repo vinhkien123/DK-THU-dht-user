@@ -95,6 +95,11 @@ export const sidebarItem = [
         link: '/edit-account',
     },
     {
+        icon: images.systemtree,
+        name: 'Hệ thống',
+        link: '/system',
+    },
+    {
         icon: images.muahang,
         name: 'Lịch sử mua hàng',
         link: '/orders',

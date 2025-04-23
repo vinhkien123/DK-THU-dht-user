@@ -24,6 +24,7 @@ const TransactionHistory = () => {
         queryFn: () => historyData(wallet, limit, page),
         keepPreviousData: true,
         staleTime: 5 * 60 * 1000,
+        suspense: true,
     });
 
     if (isLoading) {

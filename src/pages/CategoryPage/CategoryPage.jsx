@@ -16,7 +16,7 @@ const CategoryPage = () => {
     const [sort, setSort] = useState('');
     const { price } = useFilterItem();
 
-    const { products, isFetching } = useGetProducts({
+    const { products, isFetching, isLoading } = useGetProducts({
         page,
         id,
         sort,
@@ -28,25 +28,34 @@ const CategoryPage = () => {
         setPage(1);
     }, [id]);
 
-    console.log(sort, price);
+    // if (isLoading) {
+    //     return <Loading />;
+    // }
+
+    // console.log(sort, price);
 
     // Bỏ đoạn return <Loading /> hoàn toàn
 
     return (
         <ShopLayout onSort={setSort}>
-            <FeaturedCategories />
+            <div className="common-div">
+                <FeaturedCategories />
+            </div>
 
-            {isFetching ? (
+            {isLoading ? (
                 <Loading />
-            ) : products?.array.length > 0 ? (
-                <div className="common-div">
-                    <div className="list-product">
-                        {products?.array.map((item) => (
-                            <ProductItem props={item} key={item.id} />
-                        ))}
+            ) : products.array.length > 0 ? (
+                <>
+                    <div className="common-div">
+                        <div className="list-product">
+                            {products.array.map((item) => (
+                                <ProductItem props={item} key={item.id} />
+                            ))}
+                        </div>
+                        <Pagination currentPage={page} length={products?.total} limit={12} onCurrentPage={setPage} />
                     </div>
-                    <Pagination currentPage={page} length={products?.total} limit={12} onCurrentPage={setPage} />
-                </div>
+                    {isFetching && <p>dang tai du lieu</p>}
+                </>
             ) : (
                 <div className="common-div py-5">
                     <h5>Không có sản phẩm nào.</h5>

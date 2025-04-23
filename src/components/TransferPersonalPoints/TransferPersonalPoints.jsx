@@ -65,8 +65,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
     });
 
     // console.log(fromWallet);
-    const handleSubmit = (e) => {
-        e.preventDefault();
+    const handleSubmit = () => {
         if (!check) {
             showToast('Vui lòng đồng ý để tiếp tục', 'error');
             return;
@@ -96,7 +95,13 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
     return (
         <div className="border-account-div">
             <h5 className="mb-3 text-decoration-underline">{title}</h5>
-            <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    profile?.block !== 1 && handleSubmit();
+                }}
+                className="d-flex flex-column gap-3"
+            >
                 <div className="input-item-column">
                     <label htmlFor={`${fromWallet}-amout`}>
                         Nhập số điểm <span style={{ color: 'red' }}>*</span>
@@ -141,7 +146,11 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                         <b>Tôi đồng ý</b>
                     </label>
                 </div>
-                <button type="submit" className="button-update" style={{ width: 'fit-content' }}>
+                <button
+                    type="submit"
+                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                    style={{ width: 'fit-content' }}
+                >
                     <b>Chuyển điểm</b>
                 </button>
             </form>

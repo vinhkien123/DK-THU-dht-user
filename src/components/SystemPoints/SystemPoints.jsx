@@ -32,8 +32,7 @@ const SystemPoints = ({ profile }) => {
         },
     });
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const handleSubmit = async () => {
         if (!check) {
             showToast('Vui lòng đồng ý để tiếp tục', 'error');
             return;
@@ -82,7 +81,13 @@ const SystemPoints = ({ profile }) => {
     return (
         <div className="border-account-div">
             <h5 className="mb-3 text-decoration-underline">CHUYỂN ĐIỂM HỆ THỐNG</h5>
-            <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    profile?.block !== 1 && handleSubmit();
+                }}
+                className="d-flex flex-column gap-3"
+            >
                 <div className="input-item-column">
                     <label htmlFor="acc1">
                         Tài khoản nhận <span style={{ color: 'red' }}>*</span>
@@ -149,7 +154,11 @@ const SystemPoints = ({ profile }) => {
                         <b>Tôi đồng ý</b>
                     </label>
                 </div>
-                <button type="submit" className="button-update" style={{ width: 'fit-content' }}>
+                <button
+                    type="submit"
+                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                    style={{ width: 'fit-content' }}
+                >
                     <b>Chuyển điểm</b>
                 </button>
             </form>

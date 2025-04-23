@@ -24,20 +24,23 @@ const FeaturedCategories = () => {
     return isLoading ? (
         <Loading />
     ) : (
-        <div className="fetucate mt-4">
+        <div className="fetucate">
             <h5>Danh mục nổi bật</h5>
             <div className="fetucate-list mt-4">
                 {visibleList.map((item) => (
                     <Link key={item.id} to={`/shop/${item.slug}/${item.id}`} className="link-no-underline">
                         <div className="fetucate-item">
-                            <img
-                                src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
-                                alt=""
-                                style={{ width: '50px', height: 'auto' }}
-                            />
-                            <p className="text-center mt-2" style={{ fontSize: '1.2rem' }}>
-                                {item.name}
-                            </p>
+                            {/* <div className='item-in'> */}
+                                <img
+                                    src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
+                                    alt=""
+                                    style={{ width: '50px', height: 'auto' }}
+                                />
+                                <p className="text-center mt-2" style={{ fontWeight: 500 }}>
+                                    {item.name}
+                                </p>
+                            {/* </div> */}
+                            {/* <div className="circle-div"></div> */}
                         </div>
                     </Link>
                 ))}

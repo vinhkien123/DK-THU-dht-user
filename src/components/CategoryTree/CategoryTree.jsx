@@ -12,7 +12,7 @@ const CategoryTree = ({ onMouseEnter, onMouseLeave }) => {
 
     return (
         <div onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} className="cate-tree-div">
-            <div className={`cate-tree ${showCate ? '' : 'hidden-div'}`}>
+            <div className={`cate-tree ${showCate ? 'show-div' : 'hidden-div'}`}>
                 <Category onHover={handleHover} subCategories={setSub} mouseLeave={showCate} />
                 <div
                     onMouseEnter={() => setShowCate(true)}

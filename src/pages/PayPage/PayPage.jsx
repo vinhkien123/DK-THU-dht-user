@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Table } from 'react-bootstrap';
+import { IoWarningOutline } from 'react-icons/io5';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
@@ -263,8 +264,24 @@ const PayPage = () => {
                             </tr>
                         </tbody>
                     </Table>
-                    <div className="button-pay" onClick={handlePay}>
-                        <b>Tiến hành thanh toán</b>
+                    <div style={{float: 'inline-end'}}>
+                        <div className='d-flex flex-column '>
+                            <div
+                                className={`button-pay ${profile?.block === 1 ? 'block' : ''}`}
+                                onClick={() => profile?.block !== 1 && handlePay()}
+                            >
+                                <b>Tiến hành thanh toán</b>
+                            </div>
+                            {profile?.block === 1 && (
+                                <div
+                                    className="d-flex gap-2 align-items-center mt-2"
+                                    style={{ color: 'var(--button-color)' }}
+                                >
+                                    <IoWarningOutline size={20} className="icon" />
+                                    <p>Tài khoản của bạn đã bị khóa</p>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>

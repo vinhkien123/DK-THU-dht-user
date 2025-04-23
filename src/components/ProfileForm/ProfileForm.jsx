@@ -1,16 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
-import { useProfile } from '~/hooks/useProfile';
 import { updateInfo } from '~/services/AuthServices';
 import { getDistricts, getProvinces, getWards } from '~/services/UserServices';
 import { dateFormat } from '~/utils/dateFormat';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 dayjs.extend(customParseFormat);
 
-const ProfileForm = () => {
+const ProfileForm = ({ profile }) => {
     // const user = useSelector((state) => state.auth.user);
-    const { data: profile } = useProfile();
     const [info, setInfo] = useState({
         full_name: '',
         gender: 0,
@@ -279,7 +277,11 @@ const ProfileForm = () => {
                         onChange={handleInfo}
                     />
                 </div>
-                <div className="button-update" style={{ width: 'fit-content' }} onClick={handleUpdate}>
+                <div
+                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                    onClick={() => profile.block !== 1 && handleUpdate()}
+                    style={{ width: 'fit-content' }}
+                >
                     <b>Cập nhật</b>
                 </div>
             </div>

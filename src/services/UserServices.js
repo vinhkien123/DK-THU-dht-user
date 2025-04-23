@@ -47,7 +47,9 @@ export const uploadAvatar = async (formData) => {
                 'content-type': 'multipart/form-data',
             },
         });
+        successToast('Cập nhật avatar thành công!');
     } catch (error) {
+        showToast(error.response.data.message, 'error');
         console.log(error);
     }
 };
@@ -90,6 +92,7 @@ export const transfer = async (data) => {
         successToast(response.data.message);
         return response.data.data;
     } catch (error) {
+        Swal.close();
         showToast(error.response.data.message, 'error');
         console.log(error);
     }
@@ -103,6 +106,7 @@ export const transferWallet = async (data) => {
         successToast(response.data.message);
         return response.data.data;
     } catch (error) {
+        Swal.close();
         showToast(error.response.data.message, 'error');
         console.log(error);
     }
@@ -128,6 +132,7 @@ export const selfTransfer = async (data) => {
         successToast(response.data.message);
         return response.data.data;
     } catch (error) {
+        Swal.close();
         showToast(error.response.data.message, 'error');
         console.log(error);
     }
@@ -152,6 +157,7 @@ export const claimExtraCashback = async (data) => {
         successToast(response.data.message);
         return response.data.data;
     } catch (error) {
+        Swal.close();
         showToast(error.response.data.message, 'error');
         console.log(error);
     }
@@ -177,6 +183,16 @@ export const updateKYCInfo = async (formData) => {
 export const historyData = async (type, limit, page) => {
     try {
         const response = await axiosInstance.get(`/user/historyData?type=${type}&limit=${limit}&page=${page}`);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const downline = async () => {
+    try {
+        const response = await axiosInstance.get(`/user/downline`);
         return response.data.data;
     } catch (error) {
         showToast(error.response.data.message, 'error');

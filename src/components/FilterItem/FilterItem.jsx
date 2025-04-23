@@ -4,6 +4,8 @@ import { priceRange } from '~/constants';
 import { useFilterItem } from '~/contexts/FilterItemContext';
 import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
+import { FaRegCircleCheck } from 'react-icons/fa6';
+import { FaRegCircle } from 'react-icons/fa';
 
 const FilterItem = () => {
     const [fromPrice, setPromPrice] = useState('');
@@ -38,16 +40,16 @@ const FilterItem = () => {
                 <h5>KHOẢNG GIÁ</h5>
                 <hr />
                 {priceRange.map((item, index) => (
-                    <div key={index}>
+                    <div key={index} onClick={() => handleSelect(index, item.value)}>
                         {/* <input name='checkPrice' type="radio" id={item} value={item} />
                         <label htmlFor={item}>{item}</label> */}
-                        <IoCheckmarkDoneOutline className={`check ${index === select ? 'yes' : ''}`} />
-                        <p
-                            onClick={() => handleSelect(index, item.value)}
-                            className={`${index === select ? 'select' : ''}`}
-                        >
-                            {item.label}
-                        </p>
+                        {/* <IoCheckmarkDoneOutline className={`check ${index === select ? 'yes' : ''}`} /> */}
+                        {index === select ? (
+                            <FaRegCircleCheck size={16} className={`check ${index === select ? 'yes' : ''}`} />
+                        ) : (
+                            <FaRegCircle size={16} />
+                        )}
+                        <p className={`${index === select ? 'select' : ''}`}>{item.label}</p>
                     </div>
                 ))}
                 <div className="d-flex gap-2">

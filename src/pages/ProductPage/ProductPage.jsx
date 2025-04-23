@@ -183,9 +183,7 @@ const ProductPage = () => {
             </div>
         </div>
     ) : (
-        <div className="vh-100">
-            <p>Đang tải dữ liệu</p>
-        </div>
+        <Loading />
     );
 };
 

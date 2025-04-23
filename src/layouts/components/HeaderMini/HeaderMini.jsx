@@ -27,10 +27,8 @@ const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                // padding: '10px',
                 height: '50px',
                 backgroundColor: 'white',
-                // boxShadow: '-1px 0 5px rgba(0, 0, 0, 0.2)',
             }}
         >
             <div

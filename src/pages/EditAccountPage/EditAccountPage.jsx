@@ -1,24 +1,19 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import React, { useEffect, useRef, useState } from 'react';
-// import { useDispatch } from 'react-redux';
 import images from '~/assets/images';
 import BankAccountForm from '~/components/BankAccountForm/BankAccountForm';
 import IdForm from '~/components/IdForm/IdForm';
+import Loading from '~/components/Loading/Loading';
 import ProfileForm from '~/components/ProfileForm/ProfileForm';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { useProfile } from '~/hooks/useProfile';
 import { uploadAvatar } from '~/services/UserServices';
-// import { updateAvatar } from '~/store/slices/authSlices';
-import { successToast } from '~/utils/successToast';
 
 const EditAccountPage = () => {
-    // const user = useSelector((state) => state.auth.user);
     const inputFile = useRef(null);
     const [avatar, setAvatar] = useState();
     const [avatarBase, setAvatarBase] = useState();
-    // const dispatch = useDispatch();
-    const { data: profile } = useProfile();
-    // console.log(user.avatar, avatar);
+    const { data: profile, isLoading } = useProfile();
 
     const handleFile = () => {
         inputFile.current.click();
@@ -49,9 +44,12 @@ const EditAccountPage = () => {
             const formData = new FormData();
             formData.append('avatar', avatar);
             mutation.mutate(formData);
-            successToast('Cập nhật avatar thành công!');
         }
     };
+
+    if (isLoading) {
+        return <Loading />;
+    }
 
     return (
         <div className="edit-account-div">
@@ -79,16 +77,19 @@ const EditAccountPage = () => {
                                 onChange={handleAvatar}
                             />
                         </div>
-                        <div className="button-update" onClick={handleUpdate}>
+                        <div
+                            className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                            onClick={() => profile.block !== 1 && handleUpdate()}
+                        >
                             <b>Cập nhật Avatar</b>
                         </div>
                     </div>
                 </div>
-                <ProfileForm />
+                <ProfileForm profile={profile} />
             </div>
             <div className="edit-account-2">
-                <IdForm />
-                <BankAccountForm />
+                <IdForm profile={profile} />
+                <BankAccountForm profile={profile} />
             </div>
         </div>
     );

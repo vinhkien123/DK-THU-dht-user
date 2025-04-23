@@ -61,9 +61,19 @@ import lichsugiaodich from './lichsugiaodich.svg';
 import level from './level.svg';
 import team from './team.svg';
 import pers from './pers.svg';
+import blink from './blink.svg';
+import line from './line.svg';
+import crown from './crown.svg';
+import flash from './flash.svg';
+import systemtree from './systemtree.svg';
 
 const images = {
     dht,
+    flash,
+    systemtree,
+    crown,
+    blink,
+    line,
     pers,
     team,
     level,

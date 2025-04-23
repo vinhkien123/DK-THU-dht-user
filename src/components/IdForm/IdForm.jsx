@@ -3,12 +3,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import Swal from 'sweetalert2';
 import images from '~/assets/images';
 import { API_CONFIG } from '~/configs/apiConfig';
-import { useProfile } from '~/hooks/useProfile';
 import { updateKYCInfo } from '~/services/UserServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { showToast } from '~/utils/showToast';
 
-const IdForm = () => {
+const IdForm = ({ profile }) => {
     const inputFront = useRef(null);
     const inputBackside = useRef(null);
     const inputKyc = useRef(null);
@@ -19,7 +18,6 @@ const IdForm = () => {
     const [backImage, setBackImage] = useState();
     const [kyc, setKyc] = useState();
     const [selfieImage, setSelfieImage] = useState();
-    const { data: profile } = useProfile();
     const [again, setAgain] = useState(false);
 
     useEffect(() => {
@@ -249,9 +247,9 @@ const IdForm = () => {
                 </div>
 
                 <div
-                    className="button-update"
+                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                    onClick={() => profile.block !== 1 && (again ? handleAgain() : handleSubmit())}
                     style={{ width: 'fit-content' }}
-                    onClick={() => (again ? handleAgain() : handleSubmit())}
                 >
                     {again ? <b>Cập nhật lại</b> : <b>Cập nhật</b>}
                 </div>

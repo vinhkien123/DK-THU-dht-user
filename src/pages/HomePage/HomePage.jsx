@@ -12,11 +12,13 @@ import { useQuery } from '@tanstack/react-query';
 import { getBanners } from '~/services/BannersServices';
 import { API_CONFIG } from '~/configs/apiConfig';
 import ListNews from '~/components/ListNews/ListNews';
+import { useSelector } from 'react-redux';
 
 const HomePage = () => {
     const [isVisible, setIsVisible] = useState(true);
     // console.log(isVisible);
     const { data: categories, isLoading } = useGetAll();
+    const viewedItems = useSelector((state) => state.viewed.viewedItems);
 
     const { data: banners, isLoading: isLoadingBanners } = useQuery({
         queryKey: ['banners'],
@@ -89,9 +91,9 @@ const HomePage = () => {
             <div className="main-home-small">{banners && <Slide banners={banners.homepageArrayBanner} />}</div>
 
             <FeatureList />
-            <FeaturedCategories />
+            <div className='common-div'><FeaturedCategories /></div>
             <FlashSale />
-            <Viewed />
+            {viewedItems.length > 0 && <Viewed viewedItems={viewedItems} />}
             {isLoading ? (
                 <Loading />
             ) : (

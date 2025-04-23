@@ -11,7 +11,7 @@ import { removeAllCart } from '~/store/slices/CartSlices';
 import { removeViewed } from '~/store/slices/ViewedSlices';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { useCopy } from '~/hooks/useCopy';
-import { IoCheckmarkDone } from 'react-icons/io5';
+import { IoCheckmarkDone, IoWarningOutline } from 'react-icons/io5';
 import { useProfile } from '~/hooks/useProfile';
 
 const AccountLayout = ({ children }) => {
@@ -122,7 +122,15 @@ const AccountLayout = ({ children }) => {
                     )}
                 </div>
             </div>
-            <div className="account-children">{children}</div>
+            <div className="d-flex flex-column">
+                {profile?.block === 1 && (
+                    <div className="block-div">
+                        <IoWarningOutline size={24} className="icon" />
+                        <h5>Tài khoản của bạn đã bị khóa</h5>
+                    </div>
+                )}
+                <div className="account-children">{children}</div>
+            </div>
         </div>
     );
 };

@@ -24,6 +24,9 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import { FaRegClock } from 'react-icons/fa';
+import CountdownClock from '../CountdownClock/CountdownClock';
+import { FcFlashOn } from 'react-icons/fc';
 
 const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
     const [contactInfo, setContactInfo] = useState(false);
@@ -161,18 +164,40 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                     </span>
                 </p>
                 <hr />
-                <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-                    <h3 style={{ color: 'rgb(247, 47, 47)' }}>
-                        {currencyFormat(product.discount_price ?? product.price)}
-                    </h3>
+
+                <div className="price-div">
                     {product.discount_price !== null && (
-                        <span>
-                            <b style={{ textDecoration: 'line-through', fontSize: '1.1rem', marginRight: '20px' }}>
-                                {currencyFormat(product.price)}
-                            </b>
-                            <span>-{updateDiscount(product.price, product.discount_price)}%</span>
-                        </span>
+                        <div className="banner-flashsale">
+                            <img src={images.flash} alt="" />
+                            <div className="d-flex gap-2 align-items-center">
+                                <FaRegClock />
+                                <p>KẾT THÚC TRONG</p>
+                                <CountdownClock />
+                            </div>
+                        </div>
                     )}
+                    <div className="price-div-color" style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+                        <h3 style={{ color: 'rgb(247, 47, 47)' }}>
+                            {currencyFormat(product.discount_price ?? product.price)}
+                        </h3>
+                        {product.discount_price !== null && (
+                            <div className="d-flex">
+                                <b
+                                    style={{
+                                        textDecoration: 'line-through',
+                                        fontSize: '1.1rem',
+                                        marginRight: '20px',
+                                        color: 'gray',
+                                    }}
+                                >
+                                    {currencyFormat(product.price)}
+                                </b>
+                                <div className="percent-banner">
+                                    <p>-{updateDiscount(product.price, product.discount_price)}%</p>
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
                 {/* <div className="mt-4" style={{ fontSize: '1.2rem' }}>
                     <span>Trạng thái:</span>
@@ -180,8 +205,11 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         {product.stock > 0 ? `Còn ${product.stock} sản phẩm có sẵn` : 'Hết hàng'}
                     </span>
                 </div> */}
-                <div className="mt-4 row-count" style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', justifyContent: 'space-between' }}>
-                    <div className='d-flex align-items-center gap-2'>
+                <div
+                    className="mt-4 row-count"
+                    style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', justifyContent: 'space-between' }}
+                >
+                    <div className="d-flex align-items-center gap-2">
                         <span>Chọn số lượng:</span>
                         <div>
                             <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} onCount={onCount} />

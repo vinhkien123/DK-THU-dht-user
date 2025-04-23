@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import InputPassword from '~/components/InputPassword/InputPassword';
+import Loading from '~/components/Loading/Loading';
+import { useProfile } from '~/hooks/useProfile';
 import { changePassword } from '~/services/AuthServices';
 import { showToast } from '~/utils/showToast';
 
@@ -7,6 +9,7 @@ const PasswordPage = () => {
     const [password, setPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPass, setConfirmPass] = useState('');
+    const { data: profile, isLoading } = useProfile();
 
     const handleUpdate = async () => {
         if (confirmPass === '') {
@@ -20,6 +23,10 @@ const PasswordPage = () => {
             setPassword('');
         }
     };
+
+    if (isLoading) {
+        return <Loading />;
+    }
     // console.log(confirmPass, newPassword);
 
     return (
@@ -60,7 +67,11 @@ const PasswordPage = () => {
                         onChange={(e) => setConfirmPass(e.target.value)}
                     />
                 </div>
-                <div className="button-update" style={{ width: 'fit-content' }} onClick={handleUpdate}>
+                <div
+                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                    onClick={() => profile.block !== 1 && handleUpdate()}
+                    style={{ width: 'fit-content' }}
+                >
                     <b>Cập nhật</b>
                 </div>
             </div>

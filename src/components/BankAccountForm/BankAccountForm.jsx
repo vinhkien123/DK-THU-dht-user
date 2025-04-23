@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { banks } from '~/data';
-import { useProfile } from '~/hooks/useProfile';
 import { updateBankInfo } from '~/services/UserServices';
 import { justLetters } from '~/utils/justLetters';
 import { justNumbers } from '~/utils/justNumbers';
 import { showToast } from '~/utils/showToast';
 
-const BankAccountForm = () => {
+const BankAccountForm = ({ profile }) => {
     const [data, setData] = useState({
         bankCode: '',
         bankAccount: '',
@@ -15,7 +14,6 @@ const BankAccountForm = () => {
         bankBranch: '',
     });
     const [check, setCheck] = useState(false);
-    const { data: profile } = useProfile();
     const { hash } = useLocation();
 
     useEffect(() => {
@@ -132,7 +130,11 @@ const BankAccountForm = () => {
                     </label>
                 </div>
 
-                <div className="button-update" style={{ width: 'fit-content' }} onClick={handleUpdate}>
+                <div
+                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                    onClick={() => profile.block !== 1 && handleUpdate()}
+                    style={{ width: 'fit-content' }}
+                >
                     <b>Cập nhật</b>
                 </div>
             </div>

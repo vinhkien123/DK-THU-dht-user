@@ -2,30 +2,49 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductItem from '../ProductItem/ProductItem';
 import images from '~/assets/images';
+import { useNavigate } from 'react-router-dom';
 import { removeViewed } from '~/store/slices/ViewedSlices';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-const Viewed = () => {
-    const viewedItems = useSelector((state) => state.viewed.viewedItems);
+const Viewed = ({ viewedItems }) => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
+    const token = useSelector((state) => state.auth.token);
+
+    const handleAll = () => {
+        navigate('/account/viewed');
+        // dispatch(removeViewed());
+    };
 
     const handleRemove = () => {
         dispatch(removeViewed());
     };
 
     return (
-        <div className="common-div mb-3">
+        <div className="common-div">
             <div className="d-flex justify-content-between">
                 <div className="d-flex align-items-center gap-2 mb-3">
                     <img src={images.icon_daxem} style={{ height: '25px', width: 'auto' }} alt="" />
                     <h4>Bạn đã xem</h4>
                 </div>
-                <p style={{ cursor: 'pointer' }} onClick={handleRemove}>
-                    Xoá lịch sử
-                </p>
+                {token && token !== null ? (
+                    <div
+                        style={{ cursor: 'pointer',gap: '5px', display: 'flex', alignItems: 'center' }}
+                        onClick={handleAll}
+                    >
+                        <span style={{ fontSize: '1.1rem' }}>Xem tất cả</span>
+                        <FontAwesomeIcon icon={faChevronRight} />
+                    </div>
+                ) : (
+                    <p style={{ cursor: 'pointer' }} onClick={handleRemove}>
+                        Xóa lịch sử
+                    </p>
+                )}
             </div>
             {viewedItems.length > 0 ? (
                 <div className="list-viewed">
-                    {viewedItems.map((item) => (
+                    {viewedItems.slice(0, 5).map((item) => (
                         <ProductItem key={item.id} props={item} />
                     ))}
                 </div>

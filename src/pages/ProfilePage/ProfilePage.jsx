@@ -1,14 +1,16 @@
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import React, { useEffect, useState } from 'react';
-import Swal from 'sweetalert2';
+import { IoWarningOutline } from 'react-icons/io5';
 import images from '~/assets/images';
 import DhtPoints from '~/components/DhtPoints/DhtPoints';
 import EnergySavings from '~/components/EnergySavings/EnergySavings';
 import Firework from '~/components/Firework/Firework';
+import Loading from '~/components/Loading/Loading';
 import SystemPoints from '~/components/SystemPoints/SystemPoints';
 import TransferPersonalPoints from '~/components/TransferPersonalPoints/TransferPersonalPoints';
 import WalletItem from '~/components/WalletItem/WalletItem';
 import { useProfile } from '~/hooks/useProfile';
+import { clearConfetti } from '~/services/AuthServices';
 
 const ProfilePage = () => {
     const [info, setInfo] = useState({
@@ -21,30 +23,25 @@ const ProfilePage = () => {
         revenue: 0,
         revenuePersonal: 0,
         revenueTeam: 0,
-        level: 0,
+        levelOld: 0,
+        levelNew: 0,
         maxOut: 0,
     });
-
     const [firework, setFirework] = useState(false);
+    const [ani, setAni] = useState(false);
 
-    const { data: profile } = useProfile();
+    const { data: profile, refetch, isLoading } = useProfile();
 
     useEffect(() => {
-        if (profile && profile.confetti) {
+        if (profile && profile.confetti && profile.confetti !== null) {
             if (profile.confetti.newLevel > profile.confetti.oldLevel) {
                 setFirework(true);
-                // Swal.fire({
-                //     title: `Chúc mừng bạn đã lên level ${profile.confetti.newLevel}.`,
-
-                //     color: 'var(--primary)',
-                // });
             }
         }
     }, [profile]);
 
     useEffect(() => {
         const fetch = async () => {
-            // const data = await profile();
             if (profile) {
                 setInfo({
                     wallet_dht: profile.wallet_dht,
@@ -56,17 +53,55 @@ const ProfilePage = () => {
                     revenue: profile.revenue,
                     revenuePersonal: profile.revenuePersonal,
                     revenueTeam: profile.revenueTeam,
-                    level: profile.level,
+                    levelOld: profile.confetti ? profile.confetti.oldLevel : profile.level,
+                    levelNew: profile.confetti && profile.confetti.newLevel,
                     maxOut: profile.maxOut,
                 });
             }
         };
         fetch();
     }, [profile]);
+    console.log(info);
+
+    useEffect(() => {
+        if (ani) {
+            const el = document.getElementById('star');
+            if (el) {
+                el.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest',
+                    inline: 'nearest',
+                });
+            }
+        }
+    });
+
+    useEffect(() => {
+        if (firework) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = 'unset';
+        }
+
+        return () => {
+            document.body.style.overflow = 'unset';
+        };
+    }, [firework]);
+
+    const handleClose = async () => {
+        setFirework(false);
+        setAni(true);
+        await clearConfetti();
+        refetch();
+    };
+
+    if (isLoading) {
+        return <Loading />;
+    }
 
     return (
         <div>
-            {firework && <Firework />}
+            <Firework show={firework} handleClose={() => handleClose()} level={info.levelNew} />
             <div className="profile-container">
                 <div className="profile-div">
                     <WalletItem img={images.dht} name="Ví DHT" point={info.wallet_dht} />
@@ -78,7 +113,14 @@ const ProfilePage = () => {
                     <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={info.revenue} />
                     <WalletItem img={images.pers} name="Doanh số cá nhân" point={info.revenuePersonal} />
                     <WalletItem img={images.team} name="Doanh số đội nhóm" point={info.revenueTeam} />
-                    <WalletItem img={images.level} name="Level" level={info.level} />
+                    <WalletItem
+                        id="star"
+                        img={images.level}
+                        name="Level"
+                        levelOld={info.levelOld}
+                        levelNew={info.levelNew}
+                        animation={ani}
+                    />
                     <WalletItem img={images.maxout} name="Max out" point={info.maxOut} />
                 </div>
                 <hr className="my-5" />
