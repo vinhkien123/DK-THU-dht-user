@@ -115,15 +115,18 @@ const SystemPoints = ({ profile }) => {
                     >
                         {/* {profile.config} */}
                         <option value="wallet_saving">
-                            Từ ví tiết kiệm đến ví tiết kiệm (thu phí {profile?.config.transferWalletSavingFeePercent}%)
+                            Từ ví tiết kiệm đến ví tiết kiệm
+                            {/* (thu phí {profile?.config.transferWalletSavingFeePercent}%) */}
                         </option>
                         <option value="wallet_consuming">
-                            Từ ví tiêu dùng đến ví tiêu dùng (thu phí{' '}
-                            {profile?.config.transferWalletConsumingFeePercent}%)
+                            Từ ví tiêu dùng đến ví tiêu dùng
+                            {/* (thu phí{' '}
+                            {profile?.config.transferWalletConsumingFeePercent}%) */}
                         </option>
                         <option value="wallet">
-                            Từ ví hoa hồng đến ví DHT (thu phí{' '}
-                            {profile?.config.transferWalletCommissionToWalletDHTFeePercent}%)
+                            Từ ví hoa hồng đến ví DHT
+                            {/* (thu phí{' '}
+                            {profile?.config.transferWalletCommissionToWalletDHTFeePercent}%) */}
                         </option>
                     </select>
                 </div>

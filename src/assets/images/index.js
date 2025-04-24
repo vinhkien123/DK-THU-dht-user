@@ -66,9 +66,13 @@ import line from './line.svg';
 import crown from './crown.svg';
 import flash from './flash.svg';
 import systemtree from './systemtree.svg';
+import cocoon1 from './cocoon1.png';
+import cocoon2 from './cocoon2.png';
 
 const images = {
     dht,
+    cocoon1,
+    cocoon2,
     flash,
     systemtree,
     crown,

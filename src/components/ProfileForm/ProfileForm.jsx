@@ -5,6 +5,10 @@ import { updateInfo } from '~/services/AuthServices';
 import { getDistricts, getProvinces, getWards } from '~/services/UserServices';
 import { dateFormat } from '~/utils/dateFormat';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import Form from 'antd/es/form/Form';
+import { DatePicker } from 'antd';
+// import DatePicker from 'react-datepicker';
+// import 'react-datepicker/dist/react-datepicker.css';
 dayjs.extend(customParseFormat);
 
 const ProfileForm = ({ profile }) => {
@@ -31,7 +35,7 @@ const ProfileForm = ({ profile }) => {
                 setInfo({
                     full_name: profile.full_name,
                     gender: profile.gender,
-                    birthday: dayjs(profile.birthday, 'DD/MM/YYYY').format('YYYY-MM-DD'),
+                    birthday: dayjs(profile.birthday, 'DD/MM/YYYY'),
                     address: profile.address,
                 });
                 setProvince(profile.province);
@@ -116,6 +120,8 @@ const ProfileForm = ({ profile }) => {
         });
     };
     // console.log({ ...info, birthday: dateFormat(info.birthday), province, district, ward });
+    console.log(info.birthday !== '' ? dayjs(info.birthday, 'DD/MM/YYYY') : null);
+    console.log(info.birthday);
 
     return (
         <div className="border-account-div">
@@ -163,11 +169,11 @@ const ProfileForm = ({ profile }) => {
                         </label>
                     </div>
                 </div>
-                <div className="input-item-column">
+                <div className="input-item-column input-date">
                     <label htmlFor="birth">
                         Ngày sinh <span style={{ color: 'red' }}>*</span>
                     </label>
-                    <input
+                    {/* <input
                         type="date"
                         id="birth"
                         placeholder="Nhập ngày sinh"
@@ -175,6 +181,28 @@ const ProfileForm = ({ profile }) => {
                         value={info.birthday}
                         name="birthday"
                         onChange={handleInfo}
+                    /> */}
+
+                    {/* <DatePicker
+                        id="birth"
+                        placeholderText="Nhập ngày sinh"
+                        selected={info.birthday !== '' ? info.birthday : null}
+                        dateFormat="dd/MM/yyyy"
+                        className="input-decor"
+                        onChange={(date) =>
+                            setInfo((pre) => ({
+                                ...pre,
+                                birthday: date,
+                            }))
+                        }
+                        todayButton="Hôm nay"
+                    /> */}
+                    <DatePicker
+                        value={info.birthday}
+                        className="no-style input-decor"
+                        placeholder="Nhập ngày sinh"
+                        format="DD/MM/YYYY"
+                        onChange={(date) => handleInfo({ target: { name: 'birthday', value: date } })}
                     />
                 </div>
                 <div className="input-item-column">

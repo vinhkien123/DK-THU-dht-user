@@ -19,7 +19,7 @@ const FilterItem = () => {
         setSelect((pre) => index !== pre && index);
         setPromPrice('');
         setToPrice('');
-        handlePriceRange(value.fromPrice, value.toPrice);
+        index !== select ? handlePriceRange(value.fromPrice, value.toPrice) : handlePriceRange('', '');
     };
 
     const handleApply = () => {
@@ -41,9 +41,6 @@ const FilterItem = () => {
                 <hr />
                 {priceRange.map((item, index) => (
                     <div key={index} onClick={() => handleSelect(index, item.value)}>
-                        {/* <input name='checkPrice' type="radio" id={item} value={item} />
-                        <label htmlFor={item}>{item}</label> */}
-                        {/* <IoCheckmarkDoneOutline className={`check ${index === select ? 'yes' : ''}`} /> */}
                         {index === select ? (
                             <FaRegCircleCheck size={16} className={`check ${index === select ? 'yes' : ''}`} />
                         ) : (

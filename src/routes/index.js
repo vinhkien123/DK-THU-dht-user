@@ -21,6 +21,7 @@ import TransactionHistory from '~/pages/TransactionHistory/TransactionHistory';
 import NewPage from '~/pages/NewPage/NewPage';
 import SubCategoryPage from '~/pages/SubCategoryPage/SubCategoryPage';
 import SystemPage from '~/pages/SystemPage/SystemPage';
+import InstallmentConsultation from '~/pages/InstallmentConsultation/InstallmentConsultation';
 
 const publicRoutes = [
     {
@@ -54,6 +55,10 @@ const publicRoutes = [
     {
         path: '/warranty-center',
         component: WarrantyCenter,
+    },
+    {
+        path: '/installment-consultation',
+        component: InstallmentConsultation,
     },
     {
         path: '/search',

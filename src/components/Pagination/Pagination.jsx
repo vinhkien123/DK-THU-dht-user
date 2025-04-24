@@ -1,8 +1,7 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
 const Pagination = ({ length, limit, onCurrentPage, currentPage }) => {
-
     const totalPage = useMemo(() => {
         return Math.ceil(length / limit);
     }, [limit, length]);
@@ -12,10 +11,14 @@ const Pagination = ({ length, limit, onCurrentPage, currentPage }) => {
         return [...Array(totalPage).keys()].map((i) => i + 1);
     }, [totalPage]);
 
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [currentPage]);
+
     return (
         <div className="pagination-div">
             <div className="pagi-item" onClick={() => onCurrentPage((pre) => (pre > 1 ? pre - 1 : pre))}>
-                <FiChevronLeft size={20} />
+                <FiChevronLeft size={18} />
             </div>
             {totalPage < 7 ? (
                 array.map((item) => (
@@ -108,7 +111,7 @@ const Pagination = ({ length, limit, onCurrentPage, currentPage }) => {
             )}
 
             <div className="pagi-item" onClick={() => onCurrentPage((pre) => (pre < totalPage ? pre + 1 : pre))}>
-                <FiChevronRight size={20} />
+                <FiChevronRight size={18} />
             </div>
         </div>
     );

@@ -7,7 +7,7 @@ import { removeViewed } from '~/store/slices/ViewedSlices';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-const Viewed = ({ viewedItems }) => {
+const Viewed = ({ viewedItems, amount }) => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const token = useSelector((state) => state.auth.token);
@@ -30,7 +30,7 @@ const Viewed = ({ viewedItems }) => {
                 </div>
                 {token && token !== null ? (
                     <div
-                        style={{ cursor: 'pointer',gap: '5px', display: 'flex', alignItems: 'center' }}
+                        style={{ cursor: 'pointer', gap: '5px', display: 'flex', alignItems: 'center' }}
                         onClick={handleAll}
                     >
                         <span style={{ fontSize: '1.1rem' }}>Xem tất cả</span>
@@ -43,8 +43,8 @@ const Viewed = ({ viewedItems }) => {
                 )}
             </div>
             {viewedItems.length > 0 ? (
-                <div className="list-viewed">
-                    {viewedItems.slice(0, 5).map((item) => (
+                <div className="list-viewed" style={{ gridTemplateColumns: `repeat(${amount}, 1fr)` }}>
+                    {viewedItems.slice(0, amount).map((item) => (
                         <ProductItem key={item.id} props={item} />
                     ))}
                 </div>

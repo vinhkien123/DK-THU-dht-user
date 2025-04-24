@@ -2,13 +2,14 @@ import { faCreditCard, faHeadset } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useQuery } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Comment from '~/components/Comment/Comment';
 import CounterButton from '~/components/CounterButton/CounterButton';
 import Loading from '~/components/Loading/Loading';
 import ProductHeader from '~/components/ProductHeader/ProductHeader';
 import ProductInformation from '~/components/ProductInformation/ProductInformation';
+import Viewed from '~/components/Viewed/Viewed';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { getProductDetail, getProductsByCategory } from '~/services/ProductService';
 import { addToViewed } from '~/store/slices/ViewedSlices';
@@ -23,6 +24,7 @@ const ProductPage = () => {
     const { id } = useParams();
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const viewedItems = useSelector((state) => state.viewed.viewedItems);
 
     const handleMinus = () => {
         count > 1 && setCount((pre) => pre - 1);
@@ -89,6 +91,7 @@ const ProductPage = () => {
                 <div>
                     <ProductInformation infomation={product.detail} />
                     <Comment />
+                    <Viewed viewedItems={viewedItems.slice(1)} amount={4} />
                 </div>
                 <div className={`common-div care-div`} id="sticky-element">
                     <h5>Có thể bạn quan tâm</h5>

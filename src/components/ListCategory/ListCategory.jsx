@@ -48,7 +48,14 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <h5>{categoryName.toUpperCase()}</h5>
                 <div
-                    style={{ cursor: 'pointer', margin: '5px 10px', gap: '5px', display: 'flex', alignItems: 'center' }}
+                    style={{
+                        cursor: 'pointer',
+                        margin: '5px 10px',
+                        gap: '5px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        whiteSpace: 'nowrap',
+                    }}
                     onClick={handleAll}
                 >
                     <span style={{ fontSize: '1.1rem' }}>Xem tất cả</span>

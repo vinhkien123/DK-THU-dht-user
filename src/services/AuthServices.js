@@ -27,6 +27,8 @@ export const login = async (user, dispatch, navigate) => {
 
 export const profile = async () => {
     try {
+        // await new Promise((resolve) => setTimeout(resolve, 7000));
+
         const response = await axiosInstance.get(`/user/profile`);
         return response.data.data;
     } catch (error) {

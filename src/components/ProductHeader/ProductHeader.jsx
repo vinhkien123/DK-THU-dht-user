@@ -340,7 +340,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
             </div>
             <div className="useful-info">
                 <h5 className="mb-4">Thông tin hữu ích</h5>
-                <Link className="link-no-underline d-flex gap-2">
+                <Link to={'/warranty-center'} className="link-no-underline d-flex gap-2">
                     <img src={images.tools} alt="" className="icon" />
                     <p>Trung tâm bảo hành</p>
                 </Link>

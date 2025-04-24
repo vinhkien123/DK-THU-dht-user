@@ -22,7 +22,7 @@ const ShopPage = () => {
 
     return (
         <ShopLayout>
-            <FeaturedCategories />
+            {/* <FeaturedCategories /> */}
             {products.length > 0 ? (
                 <div className="common-div">
                     <div className="list-product">

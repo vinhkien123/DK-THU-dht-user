@@ -39,7 +39,7 @@ const Footer = () => {
                     <Link to="" className="link-no-underline">
                         <p>Chính sách đổi trả hàng</p>
                     </Link>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/warranty-center" className="link-no-underline">
                         <p>Trung tâm Bảo hành</p>
                     </Link>
                     <Link to="" className="link-no-underline">
@@ -48,7 +48,7 @@ const Footer = () => {
                     <Link to="" className="link-no-underline">
                         <p>Thanh toán & giao hàng</p>
                     </Link>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/installment-consultation" className="link-no-underline">
                         <p>Tư vấn trả góp</p>
                     </Link>
                 </div>

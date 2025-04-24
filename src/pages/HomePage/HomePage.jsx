@@ -13,6 +13,7 @@ import { getBanners } from '~/services/BannersServices';
 import { API_CONFIG } from '~/configs/apiConfig';
 import ListNews from '~/components/ListNews/ListNews';
 import { useSelector } from 'react-redux';
+import ThuNghiem from '~/components/ThuNghiem/ThuNghiem';
 
 const HomePage = () => {
     const [isVisible, setIsVisible] = useState(true);
@@ -89,11 +90,13 @@ const HomePage = () => {
                 </div>
             </div>
             <div className="main-home-small">{banners && <Slide banners={banners.homepageArrayBanner} />}</div>
-
             <FeatureList />
-            <div className='common-div'><FeaturedCategories /></div>
+            {/* <ThuNghiem /> */}
+            <div className="common-div">
+                <FeaturedCategories />
+            </div>
             <FlashSale />
-            {viewedItems.length > 0 && <Viewed viewedItems={viewedItems} />}
+            {viewedItems.length > 0 && <Viewed viewedItems={viewedItems} amount={5} />}
             {isLoading ? (
                 <Loading />
             ) : (

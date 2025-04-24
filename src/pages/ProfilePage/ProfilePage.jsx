@@ -145,7 +145,8 @@ const ProfilePage = () => {
                                 { value: 'wallet_dht', label: 'Ví DHT' },
                                 {
                                     value: 'bank_account',
-                                    label: `Tài khoản ngân hàng (thu phí ${profile?.config.withdrawFeePercent}%)`,
+                                    label: `Tài khoản ngân hàng`,
+                                    // (thu phí ${profile?.config.withdrawFeePercent}%),
                                 },
                             ]}
                             fromWallet="wallet_commission"

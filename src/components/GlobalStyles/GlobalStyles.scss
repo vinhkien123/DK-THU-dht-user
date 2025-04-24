@@ -1,7 +1,7 @@
 @import 'normalize.css';
 @font-face {
-    font-family: 'JosefinSans';
-    src: url('../../assets/fonts/JosefinSans-SemiBold.bc571a1c.woff2') format('woff2');
+    font-family: 'Mont';
+    src: url('../../assets/fonts/fontawesome-webfont.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
 }
@@ -26,7 +26,7 @@ html {
 
 body {
     // background-color: rgb(82, 227, 46) !important;
-    // font-family: 'JosefinSans', sans-serif !important;
+    font-family: 'Mont', sans-serif !important;
     background-color: rgb(233, 233, 233) !important;
 }
 
@@ -512,20 +512,12 @@ input:focus {
     background-color: white;
     padding: 10px;
     border-radius: 5px;
-    // display: flex;
-    // flex-direction: column;
-    // justify-content: space-between;
 
     .fetucate-list {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-        // justify-content: space-between;
-        // overflow: hidden;
-        // transition: max-height 0.5s ease-in-out;
 
         .fetucate-item {
-            // min-height: 200px;
-            // border: 0.5px solid rgb(187, 187, 187);
             box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
             height: 120px;
             width: 120px;
@@ -1878,6 +1870,16 @@ input:focus {
     border: 0.5px solid rgb(200, 200, 200);
     width: 100%;
     border-radius: 5px;
+    // display: flex;
+    // flex-direction: column;
+
+    .input-item-column {
+        height: 70px;
+    }
+
+    // .input-date {
+    //     height: 100px;
+    // }
 }
 
 .edit-account-div {
@@ -2566,7 +2568,7 @@ input:focus {
 
 .list-viewed {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    // grid-template-columns: repeat(5, 1fr);
 }
 
 .list-viewed-page {
@@ -2898,19 +2900,20 @@ input:focus {
     margin-top: 20px;
 
     .pagi-item {
-        border: 1px solid black;
-        border-radius: 50%;
-        height: 35px;
-        width: 35px;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        border-radius: 5px;
+        height: 30px;
+        width: 30px;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
 
         &.select {
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            // background-color: var(--primary);
+            border: 1px solid var(--primary);
+            color: white;
+            background-color: var(--primary);
             font-weight: 600;
         }
 
@@ -3286,12 +3289,10 @@ input:focus {
 }
 
 .system-div {
-    
     .system-scroll {
-        display: flex;
         overflow-x: auto;
-        width: 300px;
         overflow-y: hidden;
+        display: flex;
     }
 
     :where(.css-dev-only-do-not-override-1v5z42l).ant-tree .ant-tree-switcher,
@@ -3308,4 +3309,39 @@ input:focus {
     // :where(.css-dev-only-do-not-override-1v5z42l).ant-tree .ant-tree-treenode {
     //     margin: 5px 0;
     // }
+}
+
+.thu-nghiem {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+}
+.cocoon {
+    transition: transform 0.1s linear;
+    will-change: transform;
+    position: absolute;
+
+    &.cocoon1 {
+        height: 60%;
+        left: 30%;
+    }
+
+    &.cocoon2 {
+        height: 50%;
+        left: 40%;
+    }
+}
+
+.no-style {
+    all: unset;
+    display: inline-block;
+    box-sizing: border-box;
+
+    &.input-decor {
+        border: 0.1px solid rgb(208, 208, 208);
+        padding: 8px 15px;
+        outline: none;
+        width: 100%;
+    }
 }

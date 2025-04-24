@@ -76,6 +76,7 @@ export const createOrder = async (data) => {
 
 export const getOrders = async (limit, page, status) => {
     try {
+        // await new Promise((resolve) => setTimeout(resolve, 5000));
         const response = await axiosInstance.get(`/user/orders?limit=${limit}&page=${page}&status=${status}`);
         return response.data.data;
     } catch (error) {
@@ -192,6 +193,7 @@ export const historyData = async (type, limit, page) => {
 
 export const downline = async () => {
     try {
+        // await new Promise((resolve) => setTimeout(resolve, 1000));
         const response = await axiosInstance.get(`/user/downline`);
         return response.data.data;
     } catch (error) {
