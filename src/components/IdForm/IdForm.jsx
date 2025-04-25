@@ -129,7 +129,7 @@ const IdForm = ({ profile }) => {
             mutation.mutate(formData);
         }
     };
-    console.log(frontImage, backImage, selfieImage);
+    // console.log(frontImage, backImage, selfieImage);
 
     return (
         <div className="border-account-div">

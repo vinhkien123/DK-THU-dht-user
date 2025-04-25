@@ -17,7 +17,7 @@ const Navbar = () => {
     const { data: profile } = useProfile();
     const navigate = useNavigate();
 
-    console.log(show);
+    // console.log(show);
 
     const handleShow = (select) => {
         setShow(select);
