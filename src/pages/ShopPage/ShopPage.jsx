@@ -26,7 +26,7 @@ const ShopPage = () => {
             {/* <FeaturedCategories /> */}
             <div style={{ height: '100%' }} className="d-flex flex-column">
                 {products.length > 0 ? (
-                    <div className="common-div" style={{ height: '100%' }}>
+                    <div className="common-div" style={{ height: '100%', marginTop: 0 }}>
                         <div className="list-product">
                             {products.map((item) => (
                                 <ProductItem key={item.id} props={item} />
@@ -35,18 +35,14 @@ const ShopPage = () => {
                         {/* <Pagination currentPage={page} length={products?.total} limit={12} onCurrentPage={setPage} /> */}
                     </div>
                 ) : (
-                    <div className="common-div" style={{ height: '100%' }}>
-                        <h5>
-                            Không tìm thấy sản phẩm với từ khóa "
-                            <span style={{ color: 'var(--button-color)' }}>{key}</span>
-                            ".
-                        </h5>
+                    <div className="common-div" style={{ height: '100%', marginTop: 0 }}>
                         <img
-                            src={images.noproducts1}
-                            className="mt-5"
-                            style={{ height: '150px', width: 'auto', display: 'block', margin: '0 auto' }}
+                            src={images.noproducts}
+                            className="mt-5 mx-auto d-block"
+                            style={{ height: '150px', width: 'auto' }}
                             alt=""
                         />
+                        <h5 className="text-center mt-3">Không có sản phẩm nào</h5>
                     </div>
                 )}
             </div>

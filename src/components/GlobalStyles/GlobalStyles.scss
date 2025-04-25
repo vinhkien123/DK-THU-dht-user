@@ -1232,11 +1232,17 @@ input:focus {
     gap: 10px;
     margin-top: 10px;
 
+    .catelogy-filter {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
     .catelogy-right {
         display: flex;
         flex-direction: column;
         height: 100%;
-        
+
         .list-product {
             // padding: 10px;
             display: grid;
@@ -1245,14 +1251,15 @@ input:focus {
             // background-color: white;
             margin-top: 10px;
         }
-        
+
         .bar-sort {
             border-radius: 5px;
             background-color: white;
-            padding: 5px 20px;
+            padding: 10px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            display: none;
 
             div {
                 align-items: center;
@@ -1260,18 +1267,13 @@ input:focus {
                 display: none;
                 cursor: pointer;
             }
+        }
 
-            select {
-                border: 0.1px solid rgb(219, 219, 219);
-                border-radius: 3px;
-                padding: 5px 10px;
-                box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-                width: fit-content;
-                outline: none;
-                margin-left: auto;
-            }
+        @media (max-width: 1023px) {
+            .bar-sort {
+                display: block;
+                margin-bottom: 10px !important;
 
-            @media (max-width: 1023px) {
                 div {
                     display: flex;
                 }
@@ -1295,13 +1297,23 @@ input:focus {
     }
 }
 
+.select-sort {
+    border: 0.1px solid rgb(219, 219, 219);
+    border-radius: 3px;
+    padding: 5px 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    width: fit-content;
+    outline: none;
+    margin-left: auto;
+}
+
 @media (max-width: 1023px) {
     .catelogy-page-contaner {
         grid-template-columns: 1fr;
-    }
 
-    .catelogy-filter {
-        display: none;
+        .catelogy-filter {
+            display: none;
+        }
     }
 
     .list-product {

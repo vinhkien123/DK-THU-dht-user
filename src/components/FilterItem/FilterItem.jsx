@@ -6,12 +6,14 @@ import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { FaRegCircle } from 'react-icons/fa';
+import { LuFilter } from 'react-icons/lu';
 
 const FilterItem = () => {
     const [fromPrice, setPromPrice] = useState('');
     const [toPrice, setToPrice] = useState('');
     const [select, setSelect] = useState();
     const [alert, setAlert] = useState();
+    // const [showSidebar, setShowSidebar] = useState(false);
 
     const { handlePriceRange } = useFilterItem();
 
@@ -35,6 +37,15 @@ const FilterItem = () => {
         <div className="filter-item-div">
             {/* <div className="shared">
                 <h5></h5>
+                <div className="bar-sort">
+                    <select name="cars" id="cars" onChange={(e) => onSort(e.target.value)}>
+                        {sortItem.map((item, index) => (
+                            <option key={index} value={item.value}>
+                                {item.label}
+                            </option>
+                        ))}
+                    </select>
+                </div>
             </div> */}
             <div className="shared">
                 <h5>KHOẢNG GIÁ</h5>

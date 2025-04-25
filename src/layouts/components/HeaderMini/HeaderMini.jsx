@@ -29,6 +29,7 @@ const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
                 alignItems: 'center',
                 height: '50px',
                 backgroundColor: 'white',
+                borderRadius: '0 0 5px 5px'
             }}
         >
             <div

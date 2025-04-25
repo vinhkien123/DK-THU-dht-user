@@ -40,7 +40,7 @@ const CategoryPage = () => {
     return (
         <ShopLayout onSort={setSort}>
             <div style={{ height: '100%' }} className="d-flex flex-column">
-                <div className="common-div">
+                <div className="common-div" style={{ marginTop: 0 }}>
                     <FeaturedCategories />
                 </div>
 
@@ -65,13 +65,13 @@ const CategoryPage = () => {
                     </>
                 ) : (
                     <div className="common-div" style={{ height: '100%' }}>
-                        <h5>Không có sản phẩm nào.</h5>
                         <img
-                            src={images.noproducts1}
-                            className="mt-5"
-                            style={{ height: '150px', width: 'auto', display: 'block', margin: '0 auto' }}
+                            src={images.noproducts}
+                            className="mt-5 mx-auto d-block"
+                            style={{ height: '150px', width: 'auto' }}
                             alt=""
                         />
+                        <h5 className="text-center mt-3">Không có sản phẩm nào</h5>
                     </div>
                 )}
             </div>
