@@ -18,6 +18,7 @@
     --pending: rgb(228, 161, 3);
     --fail: rgb(234, 4, 4);
     --cancel: rgb(234, 4, 4);
+    --banner-color: rgb(231, 165, 41)
 }
 
 html {
@@ -644,7 +645,7 @@ input:focus {
         position: absolute;
         padding: 0 12px;
         border-radius: 20px;
-        background-color: rgb(231, 165, 41);
+        background-color: var(--banner-color);
         color: white;
         right: 5px;
         top: 5px;

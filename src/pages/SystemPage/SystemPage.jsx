@@ -41,7 +41,18 @@ const SystemPage = () => {
                 return {
                     title: (
                         <div style={{ whiteSpace: 'nowrap' }}>
-                            <b>{data.full_name}</b>
+                            <span
+                                style={{
+                                    background: 'var(--banner-color)',
+                                    // width: '50px',
+                                    // height: '10px',
+                                    padding: '0 5px',
+                                    borderRadius: '3px',
+                                }}
+                            >
+                                F{data.generation - 1}
+                            </span>
+                            <b style={{ marginLeft: '15px' }}>{data.full_name}</b>
                             <span style={{ marginLeft: '10px' }}>{data.email}</span>
                         </div>
                     ),
