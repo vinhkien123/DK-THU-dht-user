@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import images from '~/assets/images';
 import { IoClose } from 'react-icons/io5';
+import { infoConfig } from '~/configs/infoConfig';
 
 const RobotChat = () => {
     const [showBot, setShowBot] = useState(true);
@@ -16,15 +17,17 @@ const RobotChat = () => {
     };
 
     return (
-        <div className={`robot-chat ${showBot ? '' : 'hidden'}`} onClick={handleZalo}>
+        <div className={`robot-chat ${showBot ? '' : 'hidden'}`}>
             <div className={`zalo-div ${showZalo ? '' : 'hidden-zalo'}`}>
-                <img src={images.zalo} alt="" />
+                <a href={infoConfig.zalo} target="_blank">
+                    <img src={images.zalo} alt="" />
+                </a>
             </div>
-            <div className="robot-chat-2">
+            <div className="robot-chat-2" onClick={handleZalo}>
                 <div className="chat">
                     <div className="chat-2">
                         <div className="chat-text">
-                            <p>Liên hệ ngay với Saki Mart để được tư vấn sản phẩm !</p>
+                            <p>Liên hệ ngay với {infoConfig.shortName} để được tư vấn sản phẩm !</p>
                         </div>
                         <div className="circle big"></div>
                         <div className="circle small"></div>

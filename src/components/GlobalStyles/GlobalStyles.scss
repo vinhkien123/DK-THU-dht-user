@@ -3387,3 +3387,10 @@ input:focus {
         }
     }
 }
+
+@media (max-width: 1023px) {
+    .info-bank {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

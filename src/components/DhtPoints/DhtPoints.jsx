@@ -71,7 +71,7 @@ const DhtPoints = () => {
                         )}
                     </div>
                     {info ? (
-                        <div className="d-flex gap-2">
+                        <div className="d-flex gap-2 info-bank">
                             <ul>
                                 <li>
                                     <b>Ngân hàng:</b> {info.name}

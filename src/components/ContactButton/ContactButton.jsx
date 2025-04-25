@@ -4,6 +4,7 @@ import { FaPhoneVolume } from 'react-icons/fa';
 import { MdOutlinePhoneAndroid } from 'react-icons/md';
 import { FaFacebookSquare } from 'react-icons/fa';
 import { IoMdClose } from 'react-icons/io';
+import { infoConfig } from '~/configs/infoConfig';
 
 const ContactButton = () => {
     const [show, setShow] = useState(0);
@@ -20,15 +21,17 @@ const ContactButton = () => {
     return (
         <div className="contact-button">
             <div className={`contact-button-1 ${showSelect ? 'show' : ''}`}>
-                <div className="select-item hr">
-                    <div className="icon-item first">
-                        <FaFacebookSquare size={22} color="white" />
+                <a href={infoConfig.facebook} target="_blank" className="text-decoration-none">
+                    <div className="select-item hr">
+                        <div className="icon-item first">
+                            <FaFacebookSquare size={22} color="white" />
+                        </div>
+                        <div>
+                            <h6 className="text-black">Facebook</h6>
+                            <p>Hỗ trợ 24/7</p>
+                        </div>
                     </div>
-                    <div>
-                        <h6>Facebook</h6>
-                        <p>Hỗ trợ 24/7</p>
-                    </div>
-                </div>
+                </a>
                 {/* <hr /> */}
                 <div className="select-item">
                     <div className="icon-item last">

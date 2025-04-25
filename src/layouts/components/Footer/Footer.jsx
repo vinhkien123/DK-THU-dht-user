@@ -2,6 +2,7 @@ import React from 'react';
 import { FaFacebookF, FaPhoneSquareAlt, FaYoutube } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import images from '~/assets/images';
+import { infoConfig } from '~/configs/infoConfig';
 
 const Footer = () => {
     return (
@@ -11,15 +12,15 @@ const Footer = () => {
                     <h5>Tổng đài hỗ trợ</h5>
                     <div className="d-flex align-items-center">
                         <FaPhoneSquareAlt color="var(--button-color)" size={18} />
-                        <b>Phía Bắc: 0815.866 966</b>
+                        <b>Phía Bắc: {infoConfig.hotline}</b>
                     </div>
                     <b>Mua hàng:</b>
                     <div>
-                        <b>Địa chỉ: </b> <span>TT3-19 KĐT mới Đại Kim, P. Đại Kim, Q.Hoàng Mai, Hà Nội</span>
+                        <b>Địa chỉ: </b> <span>{infoConfig.address}</span>
                     </div>
                     <div>
                         <b>Email: </b>
-                        <span>lienhesaki@gmail.com</span>
+                        <span>{infoConfig.email}</span>
                     </div>
                 </div>
                 <div className="d-flex flex-column gap-2">
@@ -73,7 +74,7 @@ const Footer = () => {
                 <div className="d-flex flex-column gap-2">
                     <h5>Về Sakimart</h5>
                     <Link to="" className="link-no-underline">
-                        <p>Giới thiệu về Sakimart</p>
+                        <p>Giới thiệu về {infoConfig.shortName}</p>
                     </Link>
                     <Link to="" className="link-no-underline">
                         <p>Liên hệ</p>
@@ -100,7 +101,7 @@ const Footer = () => {
             <hr />
             <div className="footer-center grid wide">
                 <div>
-                    <p>CÔNG TY CỔ PHẦN TẬP ĐOÀN SAKI</p>
+                    <p>{infoConfig.name.toUpperCase()}</p>
                     <p>Trên 16 năm Uy tín cung cấp Dịch vụ Bán hàng & Thu tiền tại nhà toàn quốc</p>
                 </div>
                 <div className="pay">
@@ -124,10 +125,10 @@ const Footer = () => {
             <div className="footer-3">
                 <div className="grid wide">
                     <p>
-                        © 2022 - Bản quyền thuộc về Công ty CP Tập đoàn SAKI | Mã số DN: 0317513025 do Sở KH và Đầu tư
-                        TP. HCM cấp
+                        © 2022 - Bản quyền thuộc về Công ty CP Tập đoàn SAKI | Mã số DN: {infoConfig.enterpriseCode} do
+                        {infoConfig.placeOfIssue} cấp
                     </p>
-                    <p>Trụ sở chính: 34 Đường 45, Phường 06, Quận 4, Thành phố Hồ Chí Minh, Việt Nam</p>
+                    <p>Trụ sở chính: {infoConfig.headquarters}</p>
                 </div>
             </div>
         </div>

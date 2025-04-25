@@ -1,0 +1,15 @@
+export const infoConfig = {
+    shortName: 'DHT Group',
+    name: 'Công Ty Cổ Phần Tập Đoàn Đầu Tư Quốc Tế DHT',
+    phone: '012345678',
+    openingTime: '9h - 18h',
+    email: 'abc@gmail.com',
+    hotline: '0815.866 966',
+    address: 'TT3-19 KĐT mới Đại Kim, P. Đại Kim, Q.Hoàng Mai, Hà Nội',
+    enterpriseCode: '0317513025',
+    placeOfIssue: 'Sở KH và Đầu tư TP. HCM',
+    headquarters: '34 Đường 45, Phường 06, Quận 4, Thành phố Hồ Chí Minh, Việt Nam',
+    zalo: 'https://dhtshop.net/',
+    facebook: 'https://dhtshop.net/',
+    youtube: 'https://dhtshop.net/',
+};
