@@ -23,22 +23,26 @@ const ShopPage = () => {
     return (
         <ShopLayout>
             {/* <FeaturedCategories /> */}
-            {products.length > 0 ? (
-                <div className="common-div">
-                    <div className="list-product">
-                        {products.map((item) => (
-                            <ProductItem key={item.id} props={item} />
-                        ))}
+            <div style={{ height: '100%' }} className="d-flex flex-column">
+                {products.length > 0 ? (
+                    <div className="common-div" style={{ height: '100%' }}>
+                        <div className="list-product">
+                            {products.map((item) => (
+                                <ProductItem key={item.id} props={item} />
+                            ))}
+                        </div>
+                        {/* <Pagination currentPage={page} length={products?.total} limit={12} onCurrentPage={setPage} /> */}
                     </div>
-                    {/* <Pagination currentPage={page} length={products?.total} limit={12} onCurrentPage={setPage} /> */}
-                </div>
-            ) : (
-                <div className="common-div py-5">
-                    <h5>
-                        Không tìm thấy sản phẩm từ "<span style={{ color: 'var(--button-color)' }}>{key}</span>".
-                    </h5>
-                </div>
-            )}
+                ) : (
+                    <div className="common-div" style={{ height: '100%' }}>
+                        <h5>
+                            Không tìm thấy sản phẩm với từ khóa "
+                            <span style={{ color: 'var(--button-color)' }}>{key}</span>
+                            ".
+                        </h5>
+                    </div>
+                )}
+            </div>
         </ShopLayout>
     );
 };

@@ -38,29 +38,36 @@ const CategoryPage = () => {
 
     return (
         <ShopLayout onSort={setSort}>
-            <div className="common-div">
-                <FeaturedCategories />
-            </div>
-
-            {isLoading ? (
-                <Loading />
-            ) : products.array.length > 0 ? (
-                <>
-                    <div className="common-div">
-                        <div className="list-product">
-                            {products.array.map((item) => (
-                                <ProductItem props={item} key={item.id} />
-                            ))}
-                        </div>
-                        <Pagination currentPage={page} length={products?.total} limit={12} onCurrentPage={setPage} />
-                    </div>
-                    {isFetching && <p>dang tai du lieu</p>}
-                </>
-            ) : (
-                <div className="common-div py-5">
-                    <h5>Không có sản phẩm nào.</h5>
+            <div style={{ height: '100%' }} className="d-flex flex-column">
+                <div className="common-div">
+                    <FeaturedCategories />
                 </div>
-            )}
+
+                {isLoading ? (
+                    <Loading />
+                ) : products.array.length > 0 ? (
+                    <>
+                        <div className="common-div" style={{ height: '100%' }}>
+                            <div className="list-product">
+                                {products.array.map((item) => (
+                                    <ProductItem props={item} key={item.id} />
+                                ))}
+                            </div>
+                            <Pagination
+                                currentPage={page}
+                                length={products?.total}
+                                limit={12}
+                                onCurrentPage={setPage}
+                            />
+                        </div>
+                        {isFetching && <p>dang tai du lieu</p>}
+                    </>
+                ) : (
+                    <div className="common-div" style={{ height: '100%' }}>
+                        <h5>Không có sản phẩm nào.</h5>
+                    </div>
+                )}
+            </div>
         </ShopLayout>
     );
 };

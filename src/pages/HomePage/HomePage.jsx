@@ -93,7 +93,7 @@ const HomePage = () => {
             <FeatureList />
             {/* <ThuNghiem /> */}
             <div className="common-div">
-                <FeaturedCategories />
+                <FeaturedCategories title={<h5 className='mb-4'>Danh mục nổi bật</h5>} />
             </div>
             <FlashSale />
             {viewedItems.length > 0 && <Viewed viewedItems={viewedItems} amount={5} />}

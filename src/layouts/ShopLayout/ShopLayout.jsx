@@ -26,7 +26,7 @@ const ShopLayout = ({ children, onSort }) => {
                         ))}
                     </select>
                 </div>
-                {children}
+                <div style={{ height: '100%' }}>{children}</div>
             </div>
             <SidebarFilter show={showSidebar} handleClose={() => setShowSidebar(false)} />
         </div>

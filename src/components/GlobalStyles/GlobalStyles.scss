@@ -1230,15 +1230,13 @@ input:focus {
     display: grid;
     grid-template-columns: 1fr 3fr;
     gap: 10px;
-
-    div {
-        padding: 10px 0;
-    }
+    margin-top: 10px;
 
     .catelogy-right {
         display: flex;
         flex-direction: column;
-
+        height: 100%;
+        
         .list-product {
             // padding: 10px;
             display: grid;
@@ -1247,8 +1245,9 @@ input:focus {
             // background-color: white;
             margin-top: 10px;
         }
-
+        
         .bar-sort {
+            border-radius: 5px;
             background-color: white;
             padding: 5px 20px;
             display: flex;
@@ -1312,6 +1311,7 @@ input:focus {
 
 .filter-item-div {
     .shared {
+        border-radius: 5px;
         background-color: white;
         padding: 10px 20px !important;
 
@@ -3338,29 +3338,40 @@ input:focus {
     display: inline-block;
     box-sizing: border-box;
 
-    &.input-decor {
+    &.input-antd-decor {
         border: 0.1px solid rgb(208, 208, 208);
-        height: 100%;
+        // height: 100%;
         padding: 10px 15px;
+        height: 40px;
         outline: none;
         width: 100%;
     }
 }
 
 .custom-select {
+    // all: unset;
+    // display: inline-block;
+    // box-sizing: border-box;
     border: 0.1px solid rgb(208, 208, 208);
-    padding: 10px 15px;
-    outline: none;
     width: 100%;
+    padding: 0 15px !important;
+    display: flex;
+    align-items: center;
+    height: 40px;
 
     .ant-select-selector {
         outline: none;
         border: none !important;
-        height: 100% !important;
+        // height: auto !important;
         display: flex;
         align-items: center;
         padding: 0 !important;
+        box-shadow: none !important;
+        border-color: inherit !important;
+
+        .ant-select-focused {
+            box-shadow: none !important;
+            border-color: inherit !important;
+        }
     }
 }
-
-

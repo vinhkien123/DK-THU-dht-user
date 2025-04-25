@@ -6,7 +6,7 @@ import { useGetAll } from '~/hooks/useGetAll';
 import { Link } from 'react-router-dom';
 import Loading from '../Loading/Loading';
 
-const FeaturedCategories = () => {
+const FeaturedCategories = ({ title }) => {
     const [clicked, setClicked] = useState(false);
 
     const handleMore = () => {
@@ -25,20 +25,21 @@ const FeaturedCategories = () => {
         <Loading />
     ) : (
         <div className="fetucate">
-            <h5>Danh mục nổi bật</h5>
-            <div className="fetucate-list mt-4">
+            {/* <h5>Danh mục nổi bật</h5> */}
+            {title}
+            <div className="fetucate-list">
                 {visibleList.map((item) => (
                     <Link key={item.id} to={`/shop/${item.slug}/${item.id}`} className="link-no-underline">
                         <div className="fetucate-item">
                             {/* <div className='item-in'> */}
-                                <img
-                                    src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
-                                    alt=""
-                                    style={{ width: '50px', height: 'auto' }}
-                                />
-                                <p className="text-center mt-2" style={{ fontWeight: 500 }}>
-                                    {item.name}
-                                </p>
+                            <img
+                                src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
+                                alt=""
+                                style={{ width: '50px', height: 'auto' }}
+                            />
+                            <p className="text-center mt-2" style={{ fontWeight: 500 }}>
+                                {item.name}
+                            </p>
                             {/* </div> */}
                             {/* <div className="circle-div"></div> */}
                         </div>

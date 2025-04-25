@@ -33,9 +33,9 @@ const FilterItem = () => {
 
     return (
         <div className="filter-item-div">
-            <div className="shared">
+            {/* <div className="shared">
                 <h5></h5>
-            </div>
+            </div> */}
             <div className="shared">
                 <h5>KHOẢNG GIÁ</h5>
                 <hr />
