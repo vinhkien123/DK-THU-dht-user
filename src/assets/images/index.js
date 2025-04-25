@@ -68,9 +68,13 @@ import flash from './flash.svg';
 import systemtree from './systemtree.svg';
 import cocoon1 from './cocoon1.png';
 import cocoon2 from './cocoon2.png';
+import noproducts from './noproducts.png';
+import noproducts1 from './noproducts1.png';
 
 const images = {
     dht,
+    noproducts,
+    noproducts1,
     cocoon1,
     cocoon2,
     flash,

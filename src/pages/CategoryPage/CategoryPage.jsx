@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import images from '~/assets/images';
 import FeaturedCategories from '~/components/FeaturedCategories/FeaturedCategories';
 import Loading from '~/components/Loading/Loading';
 import Pagination from '~/components/Pagination/Pagination';
@@ -65,6 +66,12 @@ const CategoryPage = () => {
                 ) : (
                     <div className="common-div" style={{ height: '100%' }}>
                         <h5>Không có sản phẩm nào.</h5>
+                        <img
+                            src={images.noproducts1}
+                            className="mt-5"
+                            style={{ height: '150px', width: 'auto', display: 'block', margin: '0 auto' }}
+                            alt=""
+                        />
                     </div>
                 )}
             </div>
