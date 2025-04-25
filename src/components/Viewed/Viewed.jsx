@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductItem from '../ProductItem/ProductItem';
 import images from '~/assets/images';
@@ -6,11 +6,19 @@ import { useNavigate } from 'react-router-dom';
 import { removeViewed } from '~/store/slices/ViewedSlices';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useResize } from '~/hooks/useResize';
 
 const Viewed = ({ viewedItems, amount }) => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const token = useSelector((state) => state.auth.token);
+    const { widthDiv } = useResize();
+    const [number, setNumber] = useState(5);
+
+    useEffect(() => {
+        let limit = widthDiv >= 1024 ? amount : widthDiv >= 740 ? amount - 2 : 2;
+        setNumber(limit);
+    }, [widthDiv, amount]);
 
     const handleAll = () => {
         navigate('/account/viewed');
@@ -43,7 +51,7 @@ const Viewed = ({ viewedItems, amount }) => {
                 )}
             </div>
             {viewedItems.length > 0 ? (
-                <div className="list-viewed" style={{ gridTemplateColumns: `repeat(${amount}, 1fr)` }}>
+                <div className="list-viewed" style={{ gridTemplateColumns: `repeat(${number}, 1fr)` }}>
                     {viewedItems.slice(0, amount).map((item) => (
                         <ProductItem key={item.id} props={item} />
                     ))}

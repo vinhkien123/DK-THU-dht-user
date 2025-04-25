@@ -440,6 +440,7 @@ input:focus {
     width: 250px;
     height: 545px;
     background: white;
+    border-radius: 5px 0 0 5px;
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
     border-top: 0.1px solid rgb(225, 225, 225);
     font-size: 1.1rem;
@@ -2340,6 +2341,7 @@ input:focus {
             border-left: 0.1px solid rgb(225, 225, 225);
             border-top: 0.1px solid rgb(225, 225, 225);
             transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            border-radius: 0 5px 5px 0;
 
             &.show {
                 opacity: 1;
@@ -3389,6 +3391,10 @@ input:focus {
 }
 
 @media (max-width: 1023px) {
+    // .common-div {
+    //     border-radius: 0;
+    // }
+
     .info-bank {
         flex-direction: column;
         gap: 5px;

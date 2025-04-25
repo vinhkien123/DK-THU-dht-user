@@ -5,12 +5,14 @@ import ProductItem from '../ProductItem/ProductItem';
 import { useNavigate } from 'react-router-dom';
 import { getProductsByCategory } from '~/services/ProductService';
 import { AxiosError } from 'axios';
+import { useResize } from '~/hooks/useResize';
 
 const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     const navigate = useNavigate();
     const [number, setNumber] = useState(5);
     const [products, setProducts] = useState([]);
-    // console.log(products);
+    const { widthDiv } = useResize();
+    console.log(widthDiv);
 
     useEffect(() => {
         const fetch = async () => {
@@ -27,17 +29,9 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     }, [number, categoryId]);
 
     useEffect(() => {
-        const handleResize = () => {
-            let widthDiv = document.documentElement.offsetWidth;
-            let limit = widthDiv >= 1024 ? 5 : widthDiv >= 740 ? 3 : 2;
-            setNumber(limit);
-        };
-
-        handleResize();
-        window.addEventListener('resize', handleResize);
-
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+        let limit = widthDiv >= 1024 ? 5 : widthDiv >= 740 ? 3 : 2;
+        setNumber(limit);
+    }, [widthDiv]);
 
     const handleAll = () => {
         navigate(`/shop/${categorySlug}/${categoryId}`);
