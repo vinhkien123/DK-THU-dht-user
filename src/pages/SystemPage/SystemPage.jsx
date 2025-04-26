@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Tree } from 'antd';
-import React, { Suspense, useEffect, useRef, useState } from 'react';
-import { FaCircleChevronDown } from 'react-icons/fa6';
+import React, { useCallback, useEffect, useState } from 'react';
 import Loading from '~/components/Loading/Loading';
 import { useProfile } from '~/hooks/useProfile';
 import { downline } from '~/services/UserServices';
@@ -11,7 +10,6 @@ const SystemPage = () => {
     const { data: profile } = useProfile();
     const [treeData, setTreeData] = useState([]);
     const [listKey, setListKey] = useState([]);
-    const divRef = useRef();
     const [width, setWidth] = useState(0);
 
     const { data, isLoading } = useQuery({
@@ -21,47 +19,12 @@ const SystemPage = () => {
         // keepPreviousData: false,
     });
 
-    // useEffect(() => {
-    //     if (!divRef.current) return;
-
-    //     const width = divRef.current.getBoundingClientRect().width;
-    //     setWidth(width);
-    // }, [divRef.current]);
-
-    useEffect(() => {
-        const handleResize = () => {
-            if (divRef.current) {
-                const elementWidth = divRef.current.getBoundingClientRect().width;
-                setWidth(elementWidth);
-                console.log(elementWidth);
-            }
-        };
-
-        handleResize();
-
-        const timeoutId = setTimeout(handleResize, 2000);
-        window.addEventListener('resize', handleResize);
-
-        return () => {
-            clearTimeout(timeoutId);
-            window.removeEventListener('resize', handleResize);
-        };
-        // window.addEventListener('resize', handleResize);
-        // return () => window.removeEventListener('resize', handleResize);
+    const divRef = useCallback((node) => {
+        if (node) {
+            const width = node.getBoundingClientRect().width;
+            setWidth(width);
+        }
     }, []);
-
-    // useEffect(() => {
-    //     if (!divRef.current) return;
-
-    //     const observer = new ResizeObserver((entries) => {
-    //         const width = entries[0].contentRect.width;
-    //         setWidth(width);
-    //     });
-
-    //     observer.observe(divRef.current);
-
-    //     return () => observer.disconnect();
-    // }, []);
 
     useEffect(() => {
         if (data) {
@@ -104,10 +67,6 @@ const SystemPage = () => {
             ]);
         }
     }, [data]);
-
-    // const onSelect = (selectedKeys, info) => {
-    //     console.log('selected', selectedKeys, info);
-    // };
 
     if (isLoading) {
         return <Loading />;
