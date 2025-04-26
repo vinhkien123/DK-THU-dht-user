@@ -80,6 +80,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                         <div className="item">
                             <Link
                                 to={`/shop/${item.slug}/${item.id}`}
+                                state={{ name: item.name }}
                                 style={{ color: 'gray' }}
                                 className="d-flex align-items-center gap-1 text-decoration-none item-link"
                             >
@@ -105,6 +106,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                                     {item.sub_categories.map((min) => (
                                         <Link
                                             to={`/shop/${min.slug}/${min.id}`}
+                                            state={{ name: item.name, from: 'sub' }}
                                             key={min.id}
                                             Link
                                             className="d-flex align-items-center gap-1 link"

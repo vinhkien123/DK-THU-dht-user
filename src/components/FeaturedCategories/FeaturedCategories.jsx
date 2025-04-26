@@ -29,19 +29,27 @@ const FeaturedCategories = ({ title }) => {
             {title}
             <div className="fetucate-list">
                 {visibleList.map((item) => (
-                    <Link key={item.id} to={`/shop/${item.slug}/${item.id}`} className="link-no-underline">
-                        <div className="fetucate-item">
-                            {/* <div className='item-in'> */}
-                            <img
-                                src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
-                                alt=""
-                                style={{ width: '50px', height: 'auto' }}
-                            />
-                            <p className="text-center mt-2" style={{ fontWeight: 500 }}>
-                                {item.name}
-                            </p>
-                            {/* </div> */}
-                            {/* <div className="circle-div"></div> */}
+                    <Link
+                        key={item.id}
+                        to={`/shop/${item.slug}/${item.id}`}
+                        state={{ name: item.name }}
+                        className="link-no-underline"
+                    >
+                        <div className="d-flex justify-content-center align-items-center">
+                            <div className="fetucate-item">
+                                {/* <div className='item-in'> */}
+                                <img
+                                    src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
+                                    alt=""
+                                    className="img"
+                                    // style={{ width: '50px', height: 'auto' }}
+                                />
+                                <p className="text-center mt-2" style={{ fontWeight: 500 }}>
+                                    {item.name}
+                                </p>
+                                {/* </div> */}
+                                {/* <div className="circle-div"></div> */}
+                            </div>
                         </div>
                     </Link>
                 ))}

@@ -24,7 +24,7 @@ const CategoryTree = ({ onMouseEnter, onMouseLeave }) => {
                             <div key={item.id}>
                                 <Link
                                     to={`/shop/${item.slug}/${item.id}`}
-                                    state={{ from: 'sub' }}
+                                    state={{ from: 'sub', name: item.name }}
                                     className="link-no-underline"
                                 >
                                     <p>{item.name}</p>

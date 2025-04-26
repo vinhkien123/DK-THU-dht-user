@@ -22,6 +22,10 @@ const MainLayout = ({ children }) => {
     }, []);
 
     useEffect(() => {
+        setShow(false);
+    }, [location.pathname]);
+
+    useEffect(() => {
         const toggleVisibility = () => {
             if (window.scrollY > 250) setIsVisible(true);
             if (window.scrollY > 270) setIsVisible2(true);
