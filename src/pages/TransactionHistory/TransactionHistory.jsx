@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import React, { useState } from 'react';
 import { Table } from 'react-bootstrap';
+import images from '~/assets/images';
 import Limit from '~/components/Limit/Limit';
 import Loading from '~/components/Loading/Loading';
 import Pagination from '~/components/Pagination/Pagination';
@@ -33,7 +34,7 @@ const TransactionHistory = () => {
     // console.log(TransactionHistory[0]?.bank);
 
     return (
-        <div className="wallet-history-div">
+        <div className="wallet-history-div motion">
             <div className="d-flex justify-content-between align-items-center">
                 <h5>Lịch sử giao dịch</h5>
                 <div>
@@ -66,7 +67,7 @@ const TransactionHistory = () => {
                     />
                     {wallet === 'deposit' ? (
                         <div>
-                            <Table bordered striped className="text-center table-tab">
+                            <Table bordered striped className="text-center table-tab motion">
                                 <thead>
                                     <tr>
                                         <th>Thời gian</th>
@@ -92,7 +93,7 @@ const TransactionHistory = () => {
                             </Table>
                             <div className="d-flex flex-column gap-3">
                                 {TransactionHistory?.array.map((item) => (
-                                    <Table key={item.id} className="table-mobile" bordered>
+                                    <Table key={item.id} className="table-mobile motion" bordered>
                                         <tbody>
                                             <tr>
                                                 <th className="th-color">Thời gian</th>
@@ -121,7 +122,7 @@ const TransactionHistory = () => {
                         </div>
                     ) : wallet === 'withdraw' ? (
                         <div>
-                            <Table bordered striped className="text-center align-middle table-tab">
+                            <Table bordered striped className="text-center align-middle table-tab motion">
                                 <thead>
                                     <tr>
                                         <th>Thời gian</th>
@@ -162,9 +163,9 @@ const TransactionHistory = () => {
                                     ))}
                                 </tbody>
                             </Table>
-                            <div className="d-flex flex-column gap-3">
+                            <div className="d-flex flex-column gap-3 motion">
                                 {TransactionHistory?.array.map((item) => (
-                                    <Table key={item.id} bordered className="align-middle table-mobile">
+                                    <Table key={item.id} bordered className="align-middle table-mobile motion">
                                         <tbody>
                                             <tr>
                                                 <th className="th-color">Thời gian</th>
@@ -212,7 +213,7 @@ const TransactionHistory = () => {
                         </div>
                     ) : (
                         <div>
-                            <Table bordered striped className="text-center table-tab">
+                            <Table bordered striped className="text-center table-tab motion">
                                 <thead>
                                     <tr>
                                         <th>Thời gian</th>
@@ -242,7 +243,7 @@ const TransactionHistory = () => {
                             </Table>
                             <div className="d-flex flex-column gap-3">
                                 {TransactionHistory?.array.map((item) => (
-                                    <Table key={item.id} bordered className="table-mobile">
+                                    <Table key={item.id} bordered className="table-mobile motion">
                                         <tbody>
                                             <tr>
                                                 <th className="th-color">Thời gian</th>
@@ -284,8 +285,9 @@ const TransactionHistory = () => {
                     />
                 </div>
             ) : (
-                <div>
-                    <p>Không có lịch sử nào.</p>
+                <div className="mt-3 d-flex flex-column align-items-center mt-5">
+                    <img src={images.noproducts} style={{ height: '100px', width: 'auto' }} alt="" />
+                    <h5 className="text-center mt-3">Không có giao dịch nào</h5>
                 </div>
             )}
         </div>

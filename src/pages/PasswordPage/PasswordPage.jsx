@@ -30,7 +30,7 @@ const PasswordPage = () => {
     // console.log(confirmPass, newPassword);
 
     return (
-        <div>
+        <div className="motion">
             <h5>Đổi mật khẩu</h5>
             <hr />
             <div className="d-flex flex-column gap-3">

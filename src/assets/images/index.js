@@ -66,6 +66,7 @@ import line from './line.svg';
 import crown from './crown.svg';
 import flash from './flash.svg';
 import systemtree from './systemtree.svg';
+import noorders from './noorders.svg';
 import cocoon1 from './cocoon1.png';
 import cocoon2 from './cocoon2.png';
 import noproducts from './noproducts.png';
@@ -77,6 +78,7 @@ const images = {
     noproducts,
     noproducts1,
     cocoon1,
+    noorders,
     cocoon2,
     flash,
     systemtree,

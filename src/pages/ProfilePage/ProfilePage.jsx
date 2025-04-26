@@ -100,7 +100,7 @@ const ProfilePage = () => {
     }
 
     return (
-        <div>
+        <div className='motion'>
             <Firework show={firework} handleClose={() => handleClose()} level={info.levelNew} />
             <div className="profile-container">
                 <div className="profile-div">

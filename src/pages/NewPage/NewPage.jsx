@@ -68,7 +68,7 @@ const NewPage = () => {
 
     return (
         <InformationLayout>
-            <div className="news-page">
+            <div className="news-page motion">
                 <h2>{news.title}</h2>
                 <i className="mt-3">
                     <b>Ngày đăng:</b> {dayjs(news.created_at).format('hh:mm')}{' '}

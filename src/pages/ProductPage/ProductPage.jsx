@@ -79,7 +79,7 @@ const ProductPage = () => {
     };
 
     return product !== null ? (
-        <div className="product-detail-div">
+        <div className="product-detail-div motion">
             <ProductHeader
                 product={product}
                 count={count}

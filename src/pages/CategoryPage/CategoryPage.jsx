@@ -30,7 +30,7 @@ const CategoryPage = () => {
 
     return (
         <ShopLayout>
-            <div style={{ height: '100%' }} className="d-flex flex-column">
+            <div style={{ height: '100%' }} className="d-flex flex-column motion">
                 <div className="common-div" style={{ marginTop: 0 }}>
                     <FeaturedCategories />
                 </div>
@@ -55,7 +55,7 @@ const CategoryPage = () => {
                                 {isFetching && <p>dang tai du lieu</p>}
                             </>
                         ) : (
-                            <>
+                            <div className="motion">
                                 <img
                                     src={images.noproducts}
                                     className="mt-5 mx-auto d-block"
@@ -63,7 +63,7 @@ const CategoryPage = () => {
                                     alt=""
                                 />
                                 <h5 className="text-center mt-3">Không có sản phẩm nào</h5>
-                            </>
+                            </div>
                         )}
                     </div>
                 </div>

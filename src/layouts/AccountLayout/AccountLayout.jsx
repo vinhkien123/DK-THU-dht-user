@@ -13,10 +13,11 @@ import { API_CONFIG } from '~/configs/apiConfig';
 import { useCopy } from '~/hooks/useCopy';
 import { IoCheckmarkDone, IoWarningOutline } from 'react-icons/io5';
 import { useProfile } from '~/hooks/useProfile';
+import Loading from '~/components/Loading/Loading';
 
 const AccountLayout = ({ children }) => {
     // const user = useSelector((state) => state.auth.user);
-    const { data: profile } = useProfile();
+    const { data: profile, isLoading } = useProfile();
     const navigate = useNavigate();
     const location = useLocation();
     const dispatch = useDispatch();
@@ -41,9 +42,13 @@ const AccountLayout = ({ children }) => {
         }
     };
 
+    if (isLoading) {
+        return <Loading />;
+    }
+
     return (
         <div className="account-div">
-            <div className="sidebar">
+            <div className="sidebar motion">
                 <div className="menu-item first">
                     {profile && profile.avatar !== null ? (
                         <img className="avatar" src={`${API_CONFIG.AVATAR_URL}/${profile?.avatar}`} alt="" />

@@ -24,7 +24,7 @@ const ShopPage = () => {
     return (
         <ShopLayout>
             {/* <FeaturedCategories /> */}
-            <div style={{ height: '100%' }} className="d-flex flex-column">
+            <div style={{ height: '100%' }} className="d-flex flex-column motion">
                 {products.length > 0 ? (
                     <div className="common-div" style={{ height: '100%', marginTop: 0 }}>
                         <div className="list-product">

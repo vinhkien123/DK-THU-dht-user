@@ -36,14 +36,14 @@ const HomePage = () => {
         return () => window.removeEventListener('scroll', toggleVisibility);
     }, []);
 
-    if (isLoadingBanners) {
-        return null;
+    if (isLoadingBanners || isLoading) {
+        return <Loading />;
     }
 
     // console.log(banners.homepageArrayBanner);
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <div className="motion" style={{ display: 'flex', flexDirection: 'column' }}>
             <div className="main-home">
                 <div>{isVisible && <CategoryTree />}</div>
 
@@ -93,22 +93,13 @@ const HomePage = () => {
             <FeatureList />
             {/* <ThuNghiem /> */}
             <div className="common-div">
-                <FeaturedCategories title={<h5 className='mb-4'>Danh mục nổi bật</h5>} />
+                <FeaturedCategories title={<h5 className="mb-4">Danh mục nổi bật</h5>} />
             </div>
             <FlashSale />
             {viewedItems.length > 0 && <Viewed viewedItems={viewedItems} amount={5} />}
-            {isLoading ? (
-                <Loading />
-            ) : (
-                categories?.map((item) => (
-                    <ListCategory
-                        categoryId={item.id}
-                        categoryName={item.name}
-                        categorySlug={item.slug}
-                        key={item.id}
-                    />
-                ))
-            )}
+            {categories?.map((item) => (
+                <ListCategory categoryId={item.id} categoryName={item.name} categorySlug={item.slug} key={item.id} />
+            ))}
             <ListNews />
             {/* <ListCategory /> */}
         </div>

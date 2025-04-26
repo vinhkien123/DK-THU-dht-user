@@ -90,7 +90,7 @@ const CartPage = () => {
     };
 
     return (
-        <div className="cart-container common-div">
+        <div className="cart-container common-div motion">
             <div className="cart-div">
                 <Title title="Giỏ hàng" />
                 <div className="crossbar"></div>

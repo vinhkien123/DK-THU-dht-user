@@ -111,177 +111,175 @@ const PayPage = () => {
     };
 
     return (
-        <div>
-            <div className="pay-div">
+        <div className="pay-div motion">
+            <div>
                 <div>
-                    <div>
-                        <Title title="THÔNG TIN THANH TOÁN" />
-                        <div className="row-input">
-                            <label htmlFor="orderName">
-                                Họ và tên <span style={{ color: 'red' }}>*</span>
-                            </label>
-                            <input
-                                type="text"
-                                className="input-decor"
-                                name="orderName"
-                                id="orderName"
-                                placeholder="Họ và tên"
-                                value={info.orderName}
-                                onChange={handleInfo}
-                            />
-                        </div>
-                        <div className="row-input">
-                            <label htmlFor="orderEmail">
-                                E-mail <span style={{ color: 'red' }}>*</span>
-                            </label>
-                            <input
-                                type="email"
-                                className="input-decor"
-                                name="orderEmail"
-                                id="orderEmail"
-                                placeholder="E-mail"
-                                value={info.orderEmail}
-                                onChange={handleInfo}
-                            />
-                        </div>
-                        <div className="row-input">
-                            <label htmlFor="orderPhone">
-                                Số điện thoại <span style={{ color: 'red' }}>*</span>
-                            </label>
-                            <input
-                                type="text"
-                                className="input-decor"
-                                name="orderPhone"
-                                id="orderPhone"
-                                placeholder="Số điện thoại"
-                                value={info.orderPhone}
-                                onChange={handleInfo}
-                            />
-                        </div>
-                        <div className="row-input">
-                            <label htmlFor="orderAddress">
-                                Địa chỉ <span style={{ color: 'red' }}>*</span>
-                            </label>
-                            <input
-                                type="text"
-                                className="input-decor"
-                                name="orderAddress"
-                                id="orderAddress"
-                                placeholder="Địa chỉ"
-                                value={info.orderAddress}
-                                onChange={handleInfo}
-                            />
-                        </div>
+                    <Title title="THÔNG TIN THANH TOÁN" />
+                    <div className="row-input">
+                        <label htmlFor="orderName">
+                            Họ và tên <span style={{ color: 'red' }}>*</span>
+                        </label>
+                        <input
+                            type="text"
+                            className="input-decor"
+                            name="orderName"
+                            id="orderName"
+                            placeholder="Họ và tên"
+                            value={info.orderName}
+                            onChange={handleInfo}
+                        />
                     </div>
-
-                    <div>
-                        <Title title="THÔNG TIN BỔ SUNG" />
-                        <div className="textarea">
-                            <label htmlFor="orderNote">Ghi chú đơn hàng (tuỳ chọn)</label>
-                            <textarea
-                                className="input-decor"
-                                id="orderNote"
-                                name="orderNote"
-                                rows="4"
-                                cols="50"
-                                value={info.orderNote}
-                                placeholder="Ghi chú về đơn hàng, ví dụ: thời gian hay chỉ dẫn địa điểm giao hàng chi tiết hơn."
-                                onChange={handleInfo}
-                            />
-                        </div>
+                    <div className="row-input">
+                        <label htmlFor="orderEmail">
+                            E-mail <span style={{ color: 'red' }}>*</span>
+                        </label>
+                        <input
+                            type="email"
+                            className="input-decor"
+                            name="orderEmail"
+                            id="orderEmail"
+                            placeholder="E-mail"
+                            value={info.orderEmail}
+                            onChange={handleInfo}
+                        />
+                    </div>
+                    <div className="row-input">
+                        <label htmlFor="orderPhone">
+                            Số điện thoại <span style={{ color: 'red' }}>*</span>
+                        </label>
+                        <input
+                            type="text"
+                            className="input-decor"
+                            name="orderPhone"
+                            id="orderPhone"
+                            placeholder="Số điện thoại"
+                            value={info.orderPhone}
+                            onChange={handleInfo}
+                        />
+                    </div>
+                    <div className="row-input">
+                        <label htmlFor="orderAddress">
+                            Địa chỉ <span style={{ color: 'red' }}>*</span>
+                        </label>
+                        <input
+                            type="text"
+                            className="input-decor"
+                            name="orderAddress"
+                            id="orderAddress"
+                            placeholder="Địa chỉ"
+                            value={info.orderAddress}
+                            onChange={handleInfo}
+                        />
                     </div>
                 </div>
-                <div className="pay-div-2">
-                    <Title title="ĐƠN HÀNG CỦA BẠN" />
-                    <Table>
-                        <thead>
-                            <tr>
-                                <th>SẢN PHẨM</th>
-                                <th className="text-end">TẠM TÍNH</th>
+
+                <div>
+                    <Title title="THÔNG TIN BỔ SUNG" />
+                    <div className="textarea">
+                        <label htmlFor="orderNote">Ghi chú đơn hàng (tuỳ chọn)</label>
+                        <textarea
+                            className="input-decor"
+                            id="orderNote"
+                            name="orderNote"
+                            rows="4"
+                            cols="50"
+                            value={info.orderNote}
+                            placeholder="Ghi chú về đơn hàng, ví dụ: thời gian hay chỉ dẫn địa điểm giao hàng chi tiết hơn."
+                            onChange={handleInfo}
+                        />
+                    </div>
+                </div>
+            </div>
+            <div className="pay-div-2">
+                <Title title="ĐƠN HÀNG CỦA BẠN" />
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>SẢN PHẨM</th>
+                            <th className="text-end">TẠM TÍNH</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {cartItems.map((item) => (
+                            <tr key={item.id}>
+                                <td style={{ display: 'flex', gap: '10px' }}>
+                                    {/* <div > */}
+                                    <img
+                                        src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
+                                        style={{
+                                            width: '70px',
+                                            height: '80px',
+                                            objectFit: 'cover',
+                                        }}
+                                        alt=""
+                                    />
+                                    <p>
+                                        {item.name} <b>x {item.quantity}</b>
+                                    </p>
+                                    {/* </div> */}
+                                </td>
+                                <td className="price text-end">{currencyFormat(item.price)}</td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            {cartItems.map((item) => (
-                                <tr key={item.id}>
-                                    <td style={{ display: 'flex', gap: '10px' }}>
-                                        {/* <div > */}
-                                        <img
-                                            src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
-                                            style={{
-                                                width: '70px',
-                                                height: '80px',
-                                                objectFit: 'cover',
-                                            }}
-                                            alt=""
-                                        />
-                                        <p>
-                                            {item.name} <b>x {item.quantity}</b>
-                                        </p>
-                                        {/* </div> */}
-                                    </td>
-                                    <td className="price text-end">{currencyFormat(item.price)}</td>
-                                </tr>
-                            ))}
-                            {/* <tr>
+                        ))}
+                        {/* <tr>
                                 <th>Tạm tính</th>
                             </tr> */}
-                            <tr>
-                                <th>Tổng</th>
-                                <td className="price text-end" style={{ fontSize: '1.2rem' }}>
-                                    {currencyFormat(totalPay)}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colSpan={2} className="td-pay">
-                                    <div className="radio-pay">
-                                        <input
-                                            type="radio"
-                                            id="wallet_dht"
-                                            name="walletName"
-                                            value={walletName}
-                                            checked={walletName === 'wallet_dht'}
-                                            onChange={() => setWalletName('wallet_dht')}
-                                        />
-                                        <label htmlFor="wallet_dht">Thanh toán bằng Ví DHT</label>
-                                    </div>
-                                    <p>Ví còn lại: {currencyFormat(walletDht)}</p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colSpan={2} className="td-pay">
-                                    <div className="radio-pay">
-                                        <input
-                                            type="radio"
-                                            id="wallet_shopping"
-                                            name="walletName"
-                                            value={walletName}
-                                            onChange={() => setWalletName('wallet_shopping')}
-                                        />
-                                        <label htmlFor="wallet_shopping">Thanh toán bằng Ví mua hàng</label>
-                                    </div>
-                                    <p>Ví còn lại: {currencyFormat(walletShopping)}</p>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </Table>
-                    <div style={{float: 'inline-end'}}>
-                        <div className='d-flex flex-column '>
-                            <div
-                                className={`button-pay ${profile?.block === 1 ? 'block' : ''}`}
-                                onClick={() => profile?.block !== 1 && handlePay()}
-                            >
-                                <b>Tiến hành thanh toán</b>
-                            </div>
-                            {profile?.block === 1 && (
-                                <div
-                                    className="d-flex gap-2 align-items-center mt-2"
-                                    style={{ color: 'var(--button-color)' }}
-                                >
-                                    <IoWarningOutline size={20} className="icon" />
-                                    <p>Tài khoản của bạn đã bị khóa</p>
+                        <tr>
+                            <th>Tổng</th>
+                            <td className="price text-end" style={{ fontSize: '1.2rem' }}>
+                                {currencyFormat(totalPay)}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colSpan={2} className="td-pay">
+                                <div className="radio-pay">
+                                    <input
+                                        type="radio"
+                                        id="wallet_dht"
+                                        name="walletName"
+                                        value={walletName}
+                                        checked={walletName === 'wallet_dht'}
+                                        onChange={() => setWalletName('wallet_dht')}
+                                    />
+                                    <label htmlFor="wallet_dht">Thanh toán bằng Ví DHT</label>
                                 </div>
-                            )}
+                                <p>Ví còn lại: {currencyFormat(walletDht)}</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colSpan={2} className="td-pay">
+                                <div className="radio-pay">
+                                    <input
+                                        type="radio"
+                                        id="wallet_shopping"
+                                        name="walletName"
+                                        value={walletName}
+                                        onChange={() => setWalletName('wallet_shopping')}
+                                    />
+                                    <label htmlFor="wallet_shopping">Thanh toán bằng Ví mua hàng</label>
+                                </div>
+                                <p>Ví còn lại: {currencyFormat(walletShopping)}</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </Table>
+                <div style={{ float: 'inline-end' }}>
+                    <div className="d-flex flex-column ">
+                        <div
+                            className={`button-pay ${profile?.block === 1 ? 'block' : ''}`}
+                            onClick={() => profile?.block !== 1 && handlePay()}
+                        >
+                            <b>Tiến hành thanh toán</b>
                         </div>
+                        {profile?.block === 1 && (
+                            <div
+                                className="d-flex gap-2 align-items-center mt-2"
+                                style={{ color: 'var(--button-color)' }}
+                            >
+                                <IoWarningOutline size={20} className="icon" />
+                                <p>Tài khoản của bạn đã bị khóa</p>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>

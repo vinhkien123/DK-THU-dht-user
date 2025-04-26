@@ -15,7 +15,7 @@ const ProductItem = ({ props }) => {
 
     return (
         <div
-            className="product-item"
+            className="product-item motion"
             onClick={handleClick}
             onMouseEnter={() => setImg2(true)}
             onMouseLeave={() => setImg2(false)}

@@ -9,7 +9,7 @@ const ShopLayout = ({ children }) => {
     const [showSidebar, setShowSidebar] = useState(false);
 
     return (
-        <div className="catelogy-page-contaner">
+        <div className="catelogy-page-contaner motion">
             <div className="catelogy-filter">
                 <SortItem />
                 <FilterItem />
@@ -21,7 +21,9 @@ const ShopLayout = ({ children }) => {
                         <p>Chọn bộ lọc</p>
                     </div>
                 </div>
-                <div style={{ height: '100%' }}>{children}</div>
+                <div style={{ height: '100%' }}>
+                    {children}
+                </div>
             </div>
             <SidebarFilter show={showSidebar} handleClose={() => setShowSidebar(false)} />
         </div>

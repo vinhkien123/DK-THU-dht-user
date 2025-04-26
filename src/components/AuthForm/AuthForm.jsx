@@ -65,7 +65,7 @@ const AuthForm = ({ mode }) => {
 
     return (
         <div>
-            <div className="login-div">
+            <div className="login-div motion">
                 <img src={images.dangnhap} alt="" />
                 <div className="login-frame">
                     <p className="text-center title">{isLogin ? 'Đăng nhập' : 'Đăng ký'}</p>

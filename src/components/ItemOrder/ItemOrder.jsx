@@ -11,7 +11,7 @@ const ItemOrder = ({ props }) => {
     const [show, setShow] = useState(false);
 
     return (
-        <div className="item-order-div">
+        <div className="item-order-div motion">
             <div>
                 <p>
                     <span>ID đơn hàng:</span> <b>{props.orderId} </b>

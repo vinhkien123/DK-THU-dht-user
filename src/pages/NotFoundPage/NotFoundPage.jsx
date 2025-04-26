@@ -2,7 +2,7 @@ import React from 'react';
 
 const NotFoundPage = () => {
     return (
-        <div className="found-div">
+        <div className="found-div motion">
             <p className="title">404</p>
             <div>
                 <h1>Không tìm thấy trang này</h1>

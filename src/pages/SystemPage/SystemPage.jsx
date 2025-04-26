@@ -73,7 +73,7 @@ const SystemPage = () => {
     }
 
     return (
-        <div ref={divRef} className="system-div">
+        <div ref={divRef} className="system-div motion">
             <h5>Hệ thống</h5>
             <hr />
             <div className="system-scroll" style={{ width: `${width !== 0 ? width : 0}px` }}>

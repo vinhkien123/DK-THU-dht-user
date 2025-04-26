@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import React, { Suspense, useState } from 'react';
+import images from '~/assets/images';
 import ItemOrder from '~/components/ItemOrder/ItemOrder';
 import Limit from '~/components/Limit/Limit';
 import Loading from '~/components/Loading/Loading';
@@ -38,7 +39,7 @@ const PurchaseHistoryPage = () => {
 
     return (
         <Suspense fallback={<div>Loading...</div>}>
-            <div className="purchase-div">
+            <div className="purchase-div motion">
                 <div className="purchase-header-div">
                     <div className="purchase-header">
                         <div
@@ -82,40 +83,34 @@ const PurchaseHistoryPage = () => {
                     <div className="cross-ordrer"></div>
                 </div>
                 <div>
-                    {
-                        //     loading ? (
-                        //     <div className="mt-5">
-                        //         <Loading />
-                        //     </div>
-                        // ) :
-                        orders.array.length > 0 ? (
-                            <div>
-                                <Limit
-                                    limit={limit}
-                                    onLimit={(value) => {
-                                        setLimit(value);
-                                        setPage(1);
-                                    }}
-                                    type="đơn hàng"
-                                />
-                                <div className="d-flex flex-column gap-4">
-                                    {orders.array.map((item) => (
-                                        <ItemOrder key={item.id} props={item} />
-                                    ))}
-                                </div>
-                                <Pagination
-                                    length={orders.total}
-                                    limit={limit}
-                                    onCurrentPage={(value) => setPage(value)}
-                                    currentPage={page}
-                                />
+                    {orders.array.length > 0 ? (
+                        <div>
+                            <Limit
+                                limit={limit}
+                                onLimit={(value) => {
+                                    setLimit(value);
+                                    setPage(1);
+                                }}
+                                type="đơn hàng"
+                            />
+                            <div className="d-flex flex-column gap-4">
+                                {orders.array.map((item) => (
+                                    <ItemOrder key={item.id} props={item} />
+                                ))}
                             </div>
-                        ) : (
-                            <div className="mt-3">
-                                <p>Không có đơn hàng nào.</p>
-                            </div>
-                        )
-                    }
+                            <Pagination
+                                length={orders.total}
+                                limit={limit}
+                                onCurrentPage={(value) => setPage(value)}
+                                currentPage={page}
+                            />
+                        </div>
+                    ) : (
+                        <div className="mt-3 d-flex flex-column align-items-center mt-5">
+                            <img src={images.noproducts} style={{ height: '100px', width: 'auto' }} alt="" />
+                            <h5 className="text-center mt-3">Không có đơn hàng nào</h5>
+                        </div>
+                    )}
                 </div>
             </div>
         </Suspense>

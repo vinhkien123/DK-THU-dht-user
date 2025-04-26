@@ -57,7 +57,7 @@ const MainLayout = ({ children }) => {
                         </div>
                         {(location.pathname !== '/' || isVisible) && (
                             <div className="grid wide">
-                                <div className={`cate-hover ${show1 ? 'show-cate-hover' : 'hidden-cate-hover'}`}>
+                                <div className={`cate-hover ${show1 ? '' : 'hidden-cate-hover'}`}>
                                     <CategoryTree
                                         onClose={() => setShow1(false)}
                                         onMouseEnter={() => setShow1(true)}

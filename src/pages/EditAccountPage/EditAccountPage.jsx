@@ -52,7 +52,7 @@ const EditAccountPage = () => {
     }
 
     return (
-        <div className="edit-account-div">
+        <div className="edit-account-div motion">
             <div className="edit-account-1">
                 <div className="border-account-div">
                     <h5 className="mb-3 text-decoration-underline">CẬP NHẬT ẢNH ĐẠI DIỆN</h5>

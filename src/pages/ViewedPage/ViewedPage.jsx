@@ -13,7 +13,7 @@ const ViewedPage = () => {
     };
 
     return (
-        <div>
+        <div className="motion">
             <div className="d-flex align-items-center justify-content-between gap-3">
                 <h5>Sản phẩm đã xem gần đây</h5>
                 <div className="trash-button" onClick={handleRemove}>
