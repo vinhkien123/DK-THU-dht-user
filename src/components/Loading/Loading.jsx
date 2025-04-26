@@ -7,9 +7,9 @@ const Loading = () => {
             <div className="loading-ani">
                 <div className="group">
                     <img src={images.roundLogo} alt="" />
-                    {/* <div className='div-loader'>
+                    <div className='div-loader'>
                         <div className="loader"></div>
-                    </div> */}
+                    </div>
                 </div>
             </div>
         </div>
