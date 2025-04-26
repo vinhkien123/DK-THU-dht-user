@@ -1,20 +1,20 @@
 import { AxiosError } from 'axios';
 import React, { memo, useState } from 'react';
 import { FaAngleRight, FaChevronRight } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { useGetAll } from '~/hooks/useGetAll';
 import Loading from '../Loading/Loading';
 
-const Category = ({ onHover, subCategories, mouseLeave }) => {
+const Category = ({ onHover, subCategories, mouseLeave, onEvent }) => {
     const { data: categories, isLoading } = useGetAll();
+    const navigate = useNavigate();
 
     const [hover, setHover] = useState(null);
-    // console.log(categories);
 
-    // if (isLoading) {
-    //     return <Loading />;
-    // }
+    const handleClick = (slug, id, name) => {
+        navigate(`/shop/${slug}/${id}`, { state: { name: name } });
+    };
 
     return (
         <div>
@@ -23,7 +23,16 @@ const Category = ({ onHover, subCategories, mouseLeave }) => {
                     <Loading />
                 ) : (
                     categories?.map((item, index) => (
-                        <Link key={index} to={`/shop/${item.slug}/${item.id}`} style={{ textDecoration: 'none' }}>
+                        <div
+                            onClick={() => {
+                                handleClick(item.slug, item.id, item.name);
+                                onEvent();
+                            }}
+                            key={index}
+                            // to={`/shop/${item.slug}/${item.id}`}
+                            // state={{ name: item.name }}
+                            // style={{ textDecoration: 'none' }}
+                        >
                             <li
                                 className={`cate-item ${hover === item.name && mouseLeave ? 'select' : ''}`}
                                 onMouseEnter={() => {
@@ -51,7 +60,7 @@ const Category = ({ onHover, subCategories, mouseLeave }) => {
                                     )}
                                 </div>
                             </li>
-                        </Link>
+                        </div>
                     ))
                 )}
                 <li className="cate-text">Xem tất cả chuyên mục</li>

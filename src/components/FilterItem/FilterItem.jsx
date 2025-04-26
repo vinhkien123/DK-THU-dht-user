@@ -6,22 +6,25 @@ import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
 import { FaRegCircleCheck } from 'react-icons/fa6';
 import { FaRegCircle } from 'react-icons/fa';
-import { LuFilter } from 'react-icons/lu';
 
-const FilterItem = () => {
-    const [fromPrice, setPromPrice] = useState('');
-    const [toPrice, setToPrice] = useState('');
-    const [select, setSelect] = useState();
+const FilterItem = ({ onclose }) => {
+    const { handlePriceRange, price, select: selectItem } = useFilterItem();
+    const [fromPrice, setPromPrice] = useState(price.fromPrice && !selectItem ? price.fromPrice : '');
+    const [toPrice, setToPrice] = useState(price.toPrice && !selectItem ? price.toPrice : '');
+    const [select, setSelect] = useState(selectItem);
     const [alert, setAlert] = useState();
-    // const [showSidebar, setShowSidebar] = useState(false);
+    console.log(price);
 
-    const { handlePriceRange } = useFilterItem();
+    // const [showSidebar, setShowSidebar] = useState(false);
 
     const handleSelect = (index, value) => {
         setSelect((pre) => index !== pre && index);
         setPromPrice('');
         setToPrice('');
-        index !== select ? handlePriceRange(value.fromPrice, value.toPrice) : handlePriceRange('', '');
+        index !== select
+            ? handlePriceRange(value.fromPrice, value.toPrice, index !== select && index)
+            : handlePriceRange('', '');
+        onclose();
     };
 
     const handleApply = () => {
@@ -30,26 +33,14 @@ const FilterItem = () => {
         } else {
             handlePriceRange(fromPrice, toPrice);
             setSelect();
+            onclose();
         }
     };
 
     return (
         <div className="filter-item-div">
-            {/* <div className="shared">
-                <h5></h5>
-                <div className="bar-sort">
-                    <select name="cars" id="cars" onChange={(e) => onSort(e.target.value)}>
-                        {sortItem.map((item, index) => (
-                            <option key={index} value={item.value}>
-                                {item.label}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-            </div> */}
             <div className="shared">
                 <h5 className="my-3">KHOẢNG GIÁ</h5>
-                {/* <div className="green-bar"></div> */}
                 {priceRange.map((item, index) => (
                     <div key={index} onClick={() => handleSelect(index, item.value)}>
                         {index === select ? (

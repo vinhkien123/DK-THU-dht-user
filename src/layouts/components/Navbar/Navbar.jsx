@@ -1,9 +1,9 @@
 import { faCartShopping, faCircleQuestion, faPhone, faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IoIosArrowDown } from 'react-icons/io';
 import { useSelector } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Hotline from '../Hotline/Hotline';
 import { API_CONFIG } from '~/configs/apiConfig';
 import AccountItem from '../AccountItem/AccountItem';
@@ -16,6 +16,7 @@ const Navbar = () => {
     // const user = useSelector((state) => state.auth.user);
     const { data: profile } = useProfile();
     const navigate = useNavigate();
+    const location = useLocation();
 
     // console.log(show);
 
@@ -26,6 +27,10 @@ const Navbar = () => {
     const handleClose = () => {
         setShow(null);
     };
+
+    useEffect(() => {
+        setShow(null);
+    }, [location.pathname]);
 
     const handleLogin = () => {
         // console.log('aa');

@@ -34,7 +34,7 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     }, [widthDiv]);
 
     const handleAll = () => {
-        navigate(`/shop/${categorySlug}/${categoryId}`);
+        navigate(`/shop/${categorySlug}/${categoryId}`, { state: { name: categoryName } });
     };
 
     return (

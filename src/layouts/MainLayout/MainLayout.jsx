@@ -8,18 +8,31 @@ import Signboard from '~/layouts/components/Signboard/Signboard';
 import { FilterItemProvider } from '~/contexts/FilterItemContext';
 
 const MainLayout = ({ children }) => {
-    const [show, setShow] = useState(false);
+    const [show1, setShow1] = useState(false);
+    const [show2, setShow2] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
     const [isVisible2, setIsVisible2] = useState(false);
     const location = useLocation();
 
-    const handleShow = useCallback(() => {
-        setShow(true);
+    const handleShow1 = useCallback(() => {
+        setShow1(true);
     }, []);
 
-    const handleClose = useCallback(() => {
-        setShow(false);
+    const handleClose1 = useCallback(() => {
+        setShow1(false);
     }, []);
+
+    const handleShow2 = useCallback(() => {
+        setShow2(true);
+    }, []);
+
+    const handleClose2 = useCallback(() => {
+        setShow2(false);
+    }, []);
+
+    // useEffect(() => {
+    //     setShow(false);
+    // }, [location.pathname]);
 
     useEffect(() => {
         const toggleVisibility = () => {
@@ -40,26 +53,17 @@ const MainLayout = ({ children }) => {
                     <Header />
                     <div className="grid wide" style={{ position: 'relative' }}>
                         <div className="grid wide header-mini-div">
-                            <HeaderMini onMouseEnter={handleShow} onMouseLeave={handleClose} />
+                            <HeaderMini onMouseEnter={handleShow1} onMouseLeave={handleClose1} />
                         </div>
                         {(location.pathname !== '/' || isVisible) && (
                             <div className="grid wide">
-                                {show && (
-                                    <div
-                                        style={{
-                                            position: 'absolute',
-                                            top: '100%',
-                                            left: 0,
-                                            width: '100%',
-                                            zIndex: 100,
-                                        }}
-                                    >
-                                        <CategoryTree
-                                            onMouseEnter={() => setShow(true)}
-                                            onMouseLeave={() => setShow(false)}
-                                        />
-                                    </div>
-                                )}
+                                <div className={`cate-hover ${show1 ? 'show-cate-hover' : 'hidden-cate-hover'}`}>
+                                    <CategoryTree
+                                        onClose={() => setShow1(false)}
+                                        onMouseEnter={() => setShow1(true)}
+                                        onMouseLeave={() => setShow1(false)}
+                                    />
+                                </div>
                             </div>
                         )}
                     </div>
@@ -68,26 +72,17 @@ const MainLayout = ({ children }) => {
                     <Header />
                     <div className="grid wide" style={{ position: 'relative' }}>
                         <div className="grid wide header-mini-div">
-                            <HeaderMini onMouseEnter={handleShow} onMouseLeave={handleClose} />
+                            <HeaderMini onMouseEnter={handleShow2} onMouseLeave={handleClose2} />
                         </div>
                         {(location.pathname !== '/' || isVisible) && (
                             <div className="grid wide">
-                                {show && (
-                                    <div
-                                        style={{
-                                            position: 'absolute',
-                                            top: '100%',
-                                            left: 0,
-                                            width: '100%',
-                                            zIndex: 100,
-                                        }}
-                                    >
-                                        <CategoryTree
-                                            onMouseEnter={() => setShow(true)}
-                                            onMouseLeave={() => setShow(false)}
-                                        />
-                                    </div>
-                                )}
+                                <div className={`cate-hover ${show2 ? '' : 'hidden-cate-hover'}`}>
+                                    <CategoryTree
+                                        onClose={() => setShow2(false)}
+                                        onMouseEnter={() => setShow2(true)}
+                                        onMouseLeave={() => setShow2(false)}
+                                    />
+                                </div>
                             </div>
                         )}
                     </div>
