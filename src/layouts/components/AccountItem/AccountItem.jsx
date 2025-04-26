@@ -2,15 +2,20 @@ import React from 'react';
 import { FaRegIdCard } from 'react-icons/fa';
 import { LuLogOut } from 'react-icons/lu';
 import { useDispatch } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { logoutAccount } from '~/store/slices/authSlices';
 import { removeAllCart } from '~/store/slices/CartSlices';
 import { removeViewed } from '~/store/slices/ViewedSlices';
 // import { successToast } from '~/utils/successToast';
 
-const AccountItem = () => {
+const AccountItem = ({ onClose }) => {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
+    const handleLink = (link) => {
+        navigate(`${link}`);
+        onClose();
+    };
     const handleLogout = () => {
         // localStorage.removeItem('access_token');
         dispatch(logoutAccount());
@@ -20,10 +25,10 @@ const AccountItem = () => {
     };
     return (
         <div className="py-3 d-flex flex-column gap-2">
-            <Link to={'/account'} className="d-flex align-items-center gap-1 link-down">
+            <div onClick={() => handleLink('/account')} className="d-flex align-items-center gap-1 link-down">
                 <FaRegIdCard />
                 <p>Hồ sơ cá nhân</p>
-            </Link>
+            </div>
             <div
                 onClick={handleLogout}
                 className="d-flex align-items-center gap-1 link-down"

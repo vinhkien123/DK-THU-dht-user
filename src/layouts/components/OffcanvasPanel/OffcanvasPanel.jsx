@@ -31,6 +31,11 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
         navigate('/sign-in');
     };
 
+    const handleLink = (slug, id, name, sub) => {
+        navigate(`/shop/${slug}/${id}`, { state: { name: name, from: sub || null } });
+        handleClose();
+    };
+
     return (
         <Offcanvas show={show} onHide={handleClose} style={{ width: '280px' }}>
             {/* <Offcanvas.Body> */}
@@ -44,7 +49,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                     <IoIosArrowDown size={20} className={`arrow ${select === 0 ? 'up' : ''}`} />
                 </div>
                 <div className={`item-child ${select === 0 ? 'show' : ''}`}>
-                    <Help />
+                    <Help onClose={handleClose} />
                 </div>
                 <div className="crossbar"></div>
 
@@ -70,7 +75,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                     {profile && <IoIosArrowDown size={20} className={`arrow ${select === 2 ? 'up' : ''}`} />}
                 </div>
                 <div className={`item-child ${select === 2 ? 'show' : ''}`}>
-                    <AccountItem />
+                    <AccountItem onClose={handleClose} />
                 </div>
                 <div className="crossbar"></div>
 
@@ -78,11 +83,12 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                 {categories.map((item, index) => (
                     <div key={index}>
                         <div className="item">
-                            <Link
-                                to={`/shop/${item.slug}/${item.id}`}
-                                state={{ name: item.name }}
+                            <div
+                                // to={`/shop/${item.slug}/${item.id}`}
+                                // state={{ name: item.name }}
+                                onClick={() => handleLink(item.slug, item.id, item.name)}
                                 style={{ color: 'gray' }}
-                                className="d-flex align-items-center gap-1 text-decoration-none item-link"
+                                className="d-flex align-items-center gap-1"
                             >
                                 <img
                                     src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
@@ -90,7 +96,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                                     alt=""
                                 />
                                 <p className="mb-0 ms-2">{item.name}</p>
-                            </Link>
+                            </div>
                             {item.sub_categories.length > 0 && (
                                 <IoIosArrowDown
                                     onClick={() => handleSelect(index + indexRef)}
@@ -104,15 +110,14 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                             <div className={`item-child ${select === index + indexRef ? 'show' : ''}`}>
                                 <div className="py-3 d-flex flex-column gap-2">
                                     {item.sub_categories.map((min) => (
-                                        <Link
-                                            to={`/shop/${min.slug}/${min.id}`}
-                                            state={{ name: item.name, from: 'sub' }}
+                                        <div
+                                            onClick={() => handleLink(min.slug, min.id, min.name, 'sub')}
+                                            style={{ cursor: 'pointer' }}
                                             key={min.id}
-                                            Link
-                                            className="d-flex align-items-center gap-1 link"
+                                            className="d-flex align-items-center gap-1"
                                         >
                                             <p>{min.name}</p>
-                                        </Link>
+                                        </div>
                                     ))}
                                 </div>
                             </div>
