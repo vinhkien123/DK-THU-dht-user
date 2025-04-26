@@ -48,8 +48,8 @@ const FilterItem = () => {
                 </div>
             </div> */}
             <div className="shared">
-                <h5 className="mt-3">KHOẢNG GIÁ</h5>
-                <hr />
+                <h5 className="my-3">KHOẢNG GIÁ</h5>
+                {/* <div className="green-bar"></div> */}
                 {priceRange.map((item, index) => (
                     <div key={index} onClick={() => handleSelect(index, item.value)}>
                         {index === select ? (

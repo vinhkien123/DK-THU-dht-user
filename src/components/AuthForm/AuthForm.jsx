@@ -68,11 +68,14 @@ const AuthForm = ({ mode }) => {
             <div className="login-div">
                 <img src={images.dangnhap} alt="" />
                 <div className="login-frame">
-                    <h5>{isLogin ? 'Đăng nhập' : 'Đăng ký'}</h5>
+                    <p className="text-center title">{isLogin ? 'Đăng nhập' : 'Đăng ký'}</p>
+                    <div className="bar-design">
+                        <div className="bar-mini"></div>
+                    </div>
                     {isLogin ? (
                         <form onSubmit={handleLogin} className="input-div">
                             <input
-                                className="input-decor"
+                                className="input-login-decor"
                                 name="account"
                                 type="text"
                                 value={userLogin.account}
@@ -80,7 +83,7 @@ const AuthForm = ({ mode }) => {
                                 onChange={handleChangeLogin}
                             />
                             <InputPassword
-                                // className="input-decor"
+                                className="input-login-decor"
                                 // type="password"
                                 value={userLogin.password}
                                 name="password"
@@ -91,13 +94,13 @@ const AuthForm = ({ mode }) => {
                                 <div className="pass-link">
                                     <Link className="link-no-underline">Quên mật khẩu?</Link>
                                 </div>
-                                <button type="submit" className="button-pay">
-                                    <p>Đăng nhập</p>
+                                <button type="submit" className="button-login">
+                                    <b>Đăng nhập</b>
                                 </button>
                             </div>
                             <p className="text-center mt-2">
                                 Bạn chưa có tài khoản?
-                                <Link to={'/sign-up'} className="ms-2">
+                                <Link to={'/sign-up'} className="ms-2 link-login">
                                     Đăng ký
                                 </Link>
                             </p>
@@ -105,7 +108,7 @@ const AuthForm = ({ mode }) => {
                     ) : (
                         <form className="input-div" onSubmit={handleRegister}>
                             <input
-                                className="input-decor"
+                                className="input-login-decor"
                                 value={userRegister.name}
                                 name="name"
                                 type="text"
@@ -113,7 +116,7 @@ const AuthForm = ({ mode }) => {
                                 onChange={handleChangeRegister}
                             />
                             <input
-                                className="input-decor"
+                                className="input-login-decor"
                                 value={userRegister.phone}
                                 name="phone"
                                 type="text"
@@ -121,7 +124,7 @@ const AuthForm = ({ mode }) => {
                                 onChange={handleChangeRegister}
                             />
                             <input
-                                className="input-decor"
+                                className="input-login-decor"
                                 name="email"
                                 value={userRegister.email}
                                 type="email"
@@ -129,7 +132,7 @@ const AuthForm = ({ mode }) => {
                                 onChange={handleChangeRegister}
                             />
                             <input
-                                className="input-decor"
+                                className="input-login-decor"
                                 name="ref"
                                 value={refCode ?? userRegister.ref}
                                 type="text"
@@ -138,7 +141,7 @@ const AuthForm = ({ mode }) => {
                                 disabled={refCode}
                             />
                             <InputPassword
-                                className="input-decor"
+                                className="input-login-decor"
                                 value={userRegister.password}
                                 name="password"
                                 type="password"
@@ -146,7 +149,7 @@ const AuthForm = ({ mode }) => {
                                 onChange={handleChangeRegister}
                             />
                             <InputPassword
-                                className="input-decor"
+                                className="input-login-decor"
                                 name="confirmPassword"
                                 value={userRegister.confirmPassword}
                                 type="password"
@@ -162,16 +165,17 @@ const AuthForm = ({ mode }) => {
                                         onChange={() => setCheck((pre) => !pre)}
                                     />
                                     <label htmlFor="check">
-                                        Tôi đã đọc và đồng ý với <Link>Chính sách & điều khoản sử dụng</Link>
+                                        Tôi đã đọc và đồng ý với{' '}
+                                        <Link className="link-login">Chính sách & điều khoản sử dụng</Link>
                                     </label>
                                 </div>
-                                <button type="submit" className="button-pay">
-                                    <p>Đăng ký tài khoản</p>
+                                <button type="submit" className="button-login">
+                                    <b>Đăng ký tài khoản</b>
                                 </button>
                             </div>
                             <p className="text-center mt-2">
                                 Bạn đã có tài khoản?
-                                <Link to={'/sign-in'} className="ms-2">
+                                <Link to={'/sign-in'} className="ms-2 link-login">
                                     Đăng nhập
                                 </Link>
                             </p>

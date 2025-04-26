@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import React from 'react';
 import { FaFacebookF, FaPhoneSquareAlt, FaYoutube } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
@@ -125,8 +126,8 @@ const Footer = () => {
             <div className="footer-3">
                 <div className="grid wide">
                     <p>
-                        © 2022 - Bản quyền thuộc về Công ty CP Tập đoàn SAKI | Mã số DN: {infoConfig.enterpriseCode} do
-                        {infoConfig.placeOfIssue} cấp
+                        © {dayjs().year()} - Bản quyền thuộc về Công ty CP Tập đoàn SAKI | Mã số DN:{' '}
+                        {infoConfig.enterpriseCode} do {infoConfig.placeOfIssue} cấp
                     </p>
                     <p>Trụ sở chính: {infoConfig.headquarters}</p>
                 </div>

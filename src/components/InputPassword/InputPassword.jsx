@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { LuEye, LuEyeClosed } from 'react-icons/lu';
 
-const InputPassword = ({ placeholder, value, name, onChange, id }) => {
+const InputPassword = ({ placeholder, value, name, onChange, id, className = 'input-decor' }) => {
     const [eye, setEye] = useState(false);
 
     return (
         <div className="input-password">
             <input
-                className="input-decor"
+                className={className}
                 type={!eye ? 'password' : 'text'}
                 value={value}
                 name={name}

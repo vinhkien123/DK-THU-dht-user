@@ -1,16 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { Tree } from 'antd';
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { FaCircleChevronDown } from 'react-icons/fa6';
 import Loading from '~/components/Loading/Loading';
 import { useProfile } from '~/hooks/useProfile';
 import { downline } from '~/services/UserServices';
+import { CiCircleChevDown } from 'react-icons/ci';
 
 const SystemPage = () => {
     const { data: profile } = useProfile();
     const [treeData, setTreeData] = useState([]);
     const [listKey, setListKey] = useState([]);
-    const divRef = useState();
+    const divRef = useRef();
     const [width, setWidth] = useState(0);
 
     const { data, isLoading } = useQuery({
@@ -20,19 +21,47 @@ const SystemPage = () => {
         // keepPreviousData: false,
     });
 
+    // useEffect(() => {
+    //     if (!divRef.current) return;
+
+    //     const width = divRef.current.getBoundingClientRect().width;
+    //     setWidth(width);
+    // }, [divRef.current]);
+
     useEffect(() => {
         const handleResize = () => {
             if (divRef.current) {
                 const elementWidth = divRef.current.getBoundingClientRect().width;
                 setWidth(elementWidth);
+                console.log(elementWidth);
             }
         };
 
         handleResize();
 
+        const timeoutId = setTimeout(handleResize, 2000);
         window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
+
+        return () => {
+            clearTimeout(timeoutId);
+            window.removeEventListener('resize', handleResize);
+        };
+        // window.addEventListener('resize', handleResize);
+        // return () => window.removeEventListener('resize', handleResize);
     }, []);
+
+    // useEffect(() => {
+    //     if (!divRef.current) return;
+
+    //     const observer = new ResizeObserver((entries) => {
+    //         const width = entries[0].contentRect.width;
+    //         setWidth(width);
+    //     });
+
+    //     observer.observe(divRef.current);
+
+    //     return () => observer.disconnect();
+    // }, []);
 
     useEffect(() => {
         if (data) {
@@ -43,10 +72,11 @@ const SystemPage = () => {
                         <div style={{ whiteSpace: 'nowrap' }}>
                             <span
                                 style={{
-                                    background: 'var(--banner-color)',
+                                    background: 'var(--primary)',
                                     // width: '50px',
                                     // height: '10px',
                                     padding: '0 5px',
+                                    color: 'white',
                                     borderRadius: '3px',
                                 }}
                             >
@@ -64,7 +94,7 @@ const SystemPage = () => {
                 {
                     title: (
                         <div className="d-flex gap-2 align-items-center">
-                            <b style={{ color: 'var(--primary)' }}>{data.full_name}</b>
+                            <b>{data.full_name}</b>
                             <p>{data.email}</p>
                         </div>
                     ),
@@ -74,7 +104,6 @@ const SystemPage = () => {
             ]);
         }
     }, [data]);
-    console.log(width);
 
     // const onSelect = (selectedKeys, info) => {
     //     console.log('selected', selectedKeys, info);
@@ -85,10 +114,10 @@ const SystemPage = () => {
     }
 
     return (
-        <div className="system-div" ref={divRef}>
+        <div ref={divRef} className="system-div">
             <h5>Hệ thống</h5>
             <hr />
-            <div className="system-scroll" style={{ width: `${width !== 0 ? `${width}px` : '100%'}` }}>
+            <div className="system-scroll" style={{ width: `${width !== 0 ? width : 0}px` }}>
                 {treeData.length > 0 && (
                     <Tree
                         showLine
@@ -96,13 +125,13 @@ const SystemPage = () => {
                         switcherIcon={
                             <div
                                 style={{
-                                    fontSize: '17px',
-                                    color: '#696',
+                                    fontSize: '20px',
+                                    // color: 'rgb(224, 224, 224)',
                                     display: 'flex',
                                     alignItems: 'center',
                                 }}
                             >
-                                <FaCircleChevronDown />
+                                <CiCircleChevDown color="gray" />
                             </div>
                         }
                         defaultExpandedKeys={[data.id, ...listKey]}
