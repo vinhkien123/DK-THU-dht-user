@@ -3349,6 +3349,11 @@ input:focus {
             margin: auto;
             height: auto;
         }
+
+        img {
+            width: 160px;
+            animation: loading-spin 0.75s ease-in-out infinite alternate;
+        }
     }
 }
 
@@ -3459,4 +3464,13 @@ input:focus {
     border-radius: 20px;
     width: 100px;
     background-color: var(--primary);
+}
+
+@keyframes loading-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }

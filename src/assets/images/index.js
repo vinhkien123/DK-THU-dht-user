@@ -70,6 +70,7 @@ import cocoon1 from './cocoon1.png';
 import cocoon2 from './cocoon2.png';
 import noproducts from './noproducts.png';
 import noproducts1 from './noproducts1.png';
+import roundLogo from './logo.png';
 
 const images = {
     dht,
@@ -144,6 +145,7 @@ const images = {
     robot,
     zalo,
     avatar,
+    roundLogo,
 };
 
 export default images;
