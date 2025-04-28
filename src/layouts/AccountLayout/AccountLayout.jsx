@@ -68,7 +68,7 @@ const AccountLayout = ({ children }) => {
                         ) : (
                             <div
                                 onClick={() =>
-                                    handleCopy(`https://sakimart.hhuuthien.cloud/sign-up?refCode=${profile?.refCode}`)
+                                    handleCopy(`${API_CONFIG.SOCKET_URL}/sign-up?refCode=${profile?.refCode}`)
                                 }
                                 className="d-flex align-items-center gap-1"
                                 style={{ cursor: 'pointer', fontSize: '0.9rem', color: 'var(--blue-primary)' }}

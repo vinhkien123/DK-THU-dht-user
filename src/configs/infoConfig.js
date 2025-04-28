@@ -1,5 +1,5 @@
 export const infoConfig = {
-    shortName: 'DHT Group',
+    shortName: 'DHT Shop',
     name: 'Công Ty Cổ Phần Tập Đoàn Đầu Tư Quốc Tế DHT',
     phone: '012345678',
     openingTime: '9h - 18h',

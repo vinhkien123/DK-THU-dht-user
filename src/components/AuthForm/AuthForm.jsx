@@ -136,7 +136,7 @@ const AuthForm = ({ mode }) => {
                                 name="ref"
                                 value={refCode ?? userRegister.ref}
                                 type="text"
-                                placeholder="Nhập mã giới thiệu (Nếu có)"
+                                placeholder="Nhập mã giới thiệu"
                                 onChange={handleChangeRegister}
                                 disabled={refCode}
                             />

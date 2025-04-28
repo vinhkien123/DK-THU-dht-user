@@ -156,14 +156,14 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         {product.brand}
                     </span>
                 </p>
-                <hr />
-                <p className="mt-3">
-                    Mô tả:
-                    <span className="ms-2" style={{ cursor: 'pointer' }}>
+                <div
+                    className="my-3"
+                    style={{ padding: '5px 20px', border: '0.5px solid rgb(168, 168, 168)', borderRadius: '2px' }}
+                >
+                    <stron style={{ cursor: 'pointer', fontSize: '1.1rem', fontWeight: 500 }}>
                         {product.description}
-                    </span>
-                </p>
-                <hr />
+                    </stron>
+                </div>
 
                 <div className="price-div">
                     {product.discount_price !== null && (

@@ -103,7 +103,7 @@ const ItemOrder = ({ props }) => {
                     </p>
                     {props.orderNote !== '' && (
                         <p>
-                            Ghi chú cho DHT Group: <b>{props.orderNote}</b>
+                            Ghi chú cho DHT Shop: <b>{props.orderNote}</b>
                         </p>
                     )}
                 </div>

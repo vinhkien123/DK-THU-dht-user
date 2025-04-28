@@ -9,7 +9,7 @@ const InformationLayout = ({ children }) => {
                 <div className="common-div">
                     <h4>Thông tin về công ty</h4>
                     <ul className="mt-3 d-flex flex-column gap-3">
-                        <li>Giới thiệu về DHT Group</li>
+                        <li>Giới thiệu về DHT Shop</li>
                         <li>Liên hệ</li>
                         <li>Tuyển dụng</li>
                     </ul>
