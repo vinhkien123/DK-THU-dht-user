@@ -10,7 +10,7 @@ import { getOrders } from '~/services/UserServices';
 const PurchaseHistoryPage = () => {
     const [status, setStatus] = useState('all');
     // const [orders, setOrders] = useState([]);
-    const [limit, setLimit] = useState(5);
+    const [limit, setLimit] = useState(20);
     // const [total, setTotal] = useState(0);
     const [page, setPage] = useState(1);
 

@@ -97,9 +97,15 @@ const HomePage = () => {
             </div>
             <FlashSale />
             {viewedItems.length > 0 && <Viewed viewedItems={viewedItems} amount={5} />}
-            {categories?.map((item) => (
-                <ListCategory categoryId={item.id} categoryName={item.name} categorySlug={item.slug} key={item.id} />
-            ))}
+            {categories &&
+                categories.map((item) => (
+                    <ListCategory
+                        categoryId={item.id}
+                        categoryName={item.name}
+                        categorySlug={item.slug}
+                        key={item.id}
+                    />
+                ))}
             <ListNews />
             {/* <ListCategory /> */}
         </div>

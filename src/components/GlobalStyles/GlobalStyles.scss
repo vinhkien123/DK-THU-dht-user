@@ -19,6 +19,7 @@
     --fail: rgb(234, 4, 4);
     --cancel: rgb(234, 4, 4);
     --banner-color: rgb(231, 165, 41);
+    --warning: rgb(192, 128, 9);
 }
 
 html {
@@ -2778,8 +2779,13 @@ input:focus {
             font-weight: 700;
         }
 
-        p {
+        .name {
             font-size: 1.2rem;
+        }
+
+        .time {
+            // font-size: 1rem;
+            color: var(--success);
         }
 
         .star {
@@ -2835,6 +2841,31 @@ input:focus {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 15px;
+    }
+
+    .expires-div {
+        color: var(--warning);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        opacity: 0;
+        max-height: 0;
+        transition: opacity 0.3s ease, max-height 0.3s ease;
+        border: 0.5px solid var(--warning);
+        border-radius: 3px;
+        // height: 0;
+        padding: 5px 20px;
+        
+        &.show {
+            opacity: 1;
+            // padding: 5px 20px;
+            // height: 100%;
+            max-height: 300px;
+        }
+
+        .icon {
+            cursor: pointer;
+        }
     }
 
     .profile-div-2 {

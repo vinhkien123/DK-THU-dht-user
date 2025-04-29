@@ -1,10 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { useParams } from 'react-router-dom';
 import { getProductsByCategory, getProductsBySubCategory } from '~/services/ProductService';
 
-export const useGetProducts = ({ page, sort, fromPrice, toPrice }) => {
-    const { id, idSub } = useParams();
-
+export const useGetProducts = ({ limit, page, sort, fromPrice, toPrice, id, idSub }) => {
     const {
         data: products,
         isLoading,
@@ -14,7 +11,7 @@ export const useGetProducts = ({ page, sort, fromPrice, toPrice }) => {
         queryFn: () =>
             idSub
                 ? getProductsBySubCategory(
-                      12,
+                      limit,
                       page,
                       idSub,
                       sort,
@@ -22,7 +19,7 @@ export const useGetProducts = ({ page, sort, fromPrice, toPrice }) => {
                       toPrice !== '' && Number(toPrice),
                   )
                 : getProductsByCategory(
-                      12,
+                      limit,
                       page,
                       id,
                       sort,

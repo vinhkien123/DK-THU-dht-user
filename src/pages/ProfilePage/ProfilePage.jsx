@@ -1,5 +1,7 @@
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
+import { IoIosCloseCircle } from 'react-icons/io';
 import { IoWarningOutline } from 'react-icons/io5';
 import images from '~/assets/images';
 import DhtPoints from '~/components/DhtPoints/DhtPoints';
@@ -11,6 +13,7 @@ import TransferPersonalPoints from '~/components/TransferPersonalPoints/Transfer
 import WalletItem from '~/components/WalletItem/WalletItem';
 import { useProfile } from '~/hooks/useProfile';
 import { clearConfetti } from '~/services/AuthServices';
+import { numberWithDots } from '~/utils/numberWithDots';
 
 const ProfilePage = () => {
     const [info, setInfo] = useState({
@@ -27,6 +30,7 @@ const ProfilePage = () => {
         levelNew: 0,
         maxOut: 0,
     });
+    const [show, setShow] = useState(true);
     const [firework, setFirework] = useState(false);
     const [ani, setAni] = useState(false);
 
@@ -100,16 +104,35 @@ const ProfilePage = () => {
     }
 
     return (
-        <div className='motion'>
+        <div className="motion">
             <Firework show={firework} handleClose={() => handleClose()} level={info.levelNew} />
             <div className="profile-container">
+                {profile?.pendingCommissionExpires !== null && (
+                    <div className={`expires-div ${show ? 'show' : ''}`}>
+                        <p className="time">
+                            {numberWithDots(
+                                profile?.pendingCommissionExpires.amount -
+                                    profile?.pendingCommissionExpires.used_amount,
+                            )}{' '}
+                            điểm Hoa hồng chưa nhận sẽ hết hạn vào{' '}
+                            {dayjs(profile?.pendingCommissionExpires.expired_at).format('hh:mm DD/MM/YYYY')}
+                        </p>
+                        <IoIosCloseCircle size={18} className="icon" onClick={() => setShow(false)} />
+                    </div>
+                )}
+
                 <div className="profile-div">
                     <WalletItem img={images.dht} name="Ví DHT" point={info.wallet_dht} />
                     <WalletItem img={images.tietkiem} name="Ví tiết kiệm" point={info.wallet_saving} />
                     <WalletItem img={images.tieudung} name="Ví tiêu dùng" point={info.wallet_consuming} />
                     <WalletItem img={images.hoahong} name="Ví hoa hồng" point={info.wallet_commission} />
                     <WalletItem img={images.vimuahang} name="Ví mua hàng" point={info.wallet_shopping} />
-                    <WalletItem img={images.hoahongchuanhan} name="Hoa hồng chưa nhận" point={info.pendingCommission} />
+                    <WalletItem
+                        img={images.hoahongchuanhan}
+                        name="Hoa hồng chưa nhận"
+                        point={info.pendingCommission}
+                        // expired={profile?.pendingCommissionExpires !== null && profile?.pendingCommissionExpires}
+                    />
                     <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={info.revenue} />
                     <WalletItem img={images.pers} name="Doanh số cá nhân" point={info.revenuePersonal} />
                     <WalletItem img={images.team} name="Doanh số đội nhóm" point={info.revenueTeam} />

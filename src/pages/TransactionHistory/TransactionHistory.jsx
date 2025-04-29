@@ -12,7 +12,7 @@ import { currencyFormat } from '~/utils/currencyFormat';
 
 const TransactionHistory = () => {
     const [wallet, setWallet] = useState('deposit');
-    const [limit, setLimit] = useState(5);
+    const [limit, setLimit] = useState(20);
     const [page, setPage] = useState(1);
     // const [data, setData] = useState([]);
 

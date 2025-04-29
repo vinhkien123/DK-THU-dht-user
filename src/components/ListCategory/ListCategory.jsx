@@ -3,30 +3,18 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import ProductItem from '../ProductItem/ProductItem';
 import { useNavigate } from 'react-router-dom';
-import { getProductsByCategory } from '~/services/ProductService';
-import { AxiosError } from 'axios';
 import { useResize } from '~/hooks/useResize';
+import { useGetProducts } from '~/hooks/useGetProducts';
 
 const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     const navigate = useNavigate();
     const [number, setNumber] = useState(5);
-    const [products, setProducts] = useState([]);
     const { widthDiv } = useResize();
-    console.log(widthDiv);
-
-    useEffect(() => {
-        const fetch = async () => {
-            try {
-                const data = await getProductsByCategory(5, 1, categoryId);
-                setProducts(data.array);
-            } catch (error) {
-                if (error instanceof AxiosError) {
-                    // message.error(error.response?.data.message);
-                }
-            }
-        };
-        fetch();
-    }, [number, categoryId]);
+    const { products } = useGetProducts({
+        limit: 5,
+        page: 1,
+        id: categoryId,
+    });
 
     useEffect(() => {
         let limit = widthDiv >= 1024 ? 5 : widthDiv >= 740 ? 3 : 2;
@@ -65,7 +53,7 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
                     className="list-product"
                     style={{ display: 'grid', gridTemplateColumns: `repeat(${number}, 1fr)` }}
                 >
-                    {products.slice(0, number).map((item) => (
+                    {products?.array.slice(0, number).map((item) => (
                         <div key={item.id}>
                             <ProductItem props={item} />
                         </div>

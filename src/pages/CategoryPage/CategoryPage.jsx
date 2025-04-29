@@ -32,10 +32,13 @@ const CategoryPage = () => {
     const { price, sort } = useFilterItem();
 
     const { products, isFetching } = useGetProducts({
+        limit: 12,
         page,
         sort,
         fromPrice: price.fromPrice,
         toPrice: price.toPrice,
+        id,
+        idSub,
     });
 
     useEffect(() => {

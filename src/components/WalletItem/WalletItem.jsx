@@ -1,6 +1,5 @@
 import React from 'react';
 import { FaStar } from 'react-icons/fa';
-import { Rating } from 'react-simple-star-rating';
 import { numberWithDots } from '~/utils/numberWithDots';
 
 const WalletItem = ({ img, point, name, levelOld, levelNew, animation, id }) => {
@@ -11,7 +10,7 @@ const WalletItem = ({ img, point, name, levelOld, levelNew, animation, id }) => 
     }
     // useEffect(() => {
     // }, [levelNew, array]);
-    console.log(animation);
+    // console.log(expired);
 
     return (
         <div className="wallet-div" id={id}>
@@ -21,14 +20,6 @@ const WalletItem = ({ img, point, name, levelOld, levelNew, animation, id }) => 
             <div className="info-text">
                 {levelOld ? (
                     <h5>
-                        {/* <Rating
-                            iconsCount={levelOld}
-                            fillColor="#4f7f12"
-                            initialValue={levelOld}
-                            size={20}
-                            readonly
-                            allowFraction
-                        /> */}
                         {array.map((item) => (
                             <FaStar
                                 key={item}
@@ -41,7 +32,13 @@ const WalletItem = ({ img, point, name, levelOld, levelNew, animation, id }) => 
                 ) : (
                     <h5>{numberWithDots(point)} điểm</h5>
                 )}
-                <p>{name}</p>
+                <p className="name">{name}</p>
+                {/* {expired && (
+                    <p className="time">
+                        {numberWithDots(expired.amount - expired.used_amount)} điểm sẽ hết hạn vào <br />
+                        {dayjs(expired.expired_at).format('hh:mm DD/MM/YYYY')}
+                    </p>
+                )} */}
             </div>
         </div>
     );
