@@ -32,7 +32,6 @@ const FeaturedCategories = ({ title }) => {
                     <Link
                         key={item.id}
                         to={`/shop/${item.slug}/${item.id}`}
-                        state={{ name: item.name }}
                         className="link-no-underline"
                     >
                         <div className="d-flex justify-content-center align-items-center">

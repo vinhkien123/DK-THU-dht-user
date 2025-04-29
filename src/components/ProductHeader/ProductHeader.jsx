@@ -160,9 +160,9 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                     className="my-3"
                     style={{ padding: '5px 20px', border: '0.5px solid rgb(168, 168, 168)', borderRadius: '2px' }}
                 >
-                    <stron style={{ cursor: 'pointer', fontSize: '1.1rem', fontWeight: 500 }}>
+                    <p style={{ cursor: 'pointer', fontSize: '1.1rem', fontWeight: 500, textAlign: 'justify' }}>
                         {product.description}
-                    </stron>
+                    </p>
                 </div>
 
                 <div className="price-div">

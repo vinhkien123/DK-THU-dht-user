@@ -12,8 +12,8 @@ const Category = ({ onHover, subCategories, mouseLeave, onEvent }) => {
 
     const [hover, setHover] = useState(null);
 
-    const handleClick = (slug, id, name) => {
-        navigate(`/shop/${slug}/${id}`, { state: { name: name } });
+    const handleClick = (slug, id) => {
+        navigate(`/shop/${slug}/${id}`);
     };
 
     return (
@@ -25,13 +25,10 @@ const Category = ({ onHover, subCategories, mouseLeave, onEvent }) => {
                     categories?.map((item, index) => (
                         <div
                             onClick={() => {
-                                handleClick(item.slug, item.id, item.name);
+                                handleClick(item.slug, item.id);
                                 onEvent();
                             }}
                             key={index}
-                            // to={`/shop/${item.slug}/${item.id}`}
-                            // state={{ name: item.name }}
-                            // style={{ textDecoration: 'none' }}
                         >
                             <li
                                 className={`cate-item ${hover === item.name && mouseLeave ? 'select' : ''}`}
@@ -50,7 +47,7 @@ const Category = ({ onHover, subCategories, mouseLeave, onEvent }) => {
                                     <div className="d-flex">
                                         <img
                                             src={`${API_CONFIG.IMAGE_URL}/${item.img}`}
-                                            style={{ width: '20px' }}
+                                            style={{ width: '20px', height: '20px', objectFit: 'cover' }}
                                             alt=""
                                         />
                                         <span className="ms-2">{item.name}</span>

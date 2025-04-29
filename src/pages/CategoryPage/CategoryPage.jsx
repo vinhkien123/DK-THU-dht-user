@@ -1,24 +1,38 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import images from '~/assets/images';
 import FeaturedCategories from '~/components/FeaturedCategories/FeaturedCategories';
 import Pagination from '~/components/Pagination/Pagination';
 import ProductItem from '~/components/ProductItem/ProductItem';
 import { useFilterItem } from '~/contexts/FilterItemContext';
+import { useGetAll } from '~/hooks/useGetAll';
 import { useGetProducts } from '~/hooks/useGetProducts';
 import ShopLayout from '~/layouts/ShopLayout/ShopLayout';
 
 const CategoryPage = () => {
-    const { id } = useParams();
-    const location = useLocation();
-    // console.log(location);
+    const { id, idSub } = useParams();
+    const { data: categories } = useGetAll();
+    const [name, setName] = useState('');
+    console.log(id, idSub);
+
+    useEffect(() => {
+        if (categories) {
+            if (idSub) {
+                const cate = categories.find((item) => String(item.id) === id);
+                const subCate = cate.sub_categories.find((item) => String(item.id) === idSub);
+                setName(subCate.name);
+            } else {
+                const nameCate = categories.find((item) => String(item.id) === id);
+                setName(nameCate.name);
+            }
+        }
+    }, [categories, id, idSub]);
 
     const [page, setPage] = useState(1);
     const { price, sort } = useFilterItem();
 
     const { products, isFetching } = useGetProducts({
         page,
-        id,
         sort,
         fromPrice: price.fromPrice,
         toPrice: price.toPrice,
@@ -27,6 +41,7 @@ const CategoryPage = () => {
     useEffect(() => {
         setPage(1);
     }, [id]);
+    // console.log(name, categories);
 
     return (
         <ShopLayout>
@@ -36,7 +51,7 @@ const CategoryPage = () => {
                 </div>
 
                 <div className="common-div" style={{ height: '100%' }}>
-                    <h4>{location.state.name.toUpperCase()}</h4>
+                    <h4>{name.toUpperCase()}</h4>
                     <div className="green-bar"></div>
                     <div className="mt-4">
                         {products.array.length > 0 ? (

@@ -10,10 +10,12 @@ const CategoryTree = ({ onMouseEnter, onMouseLeave, onClose }) => {
     const handleHover = useCallback((isHovering) => {
         setShowCate(isHovering);
     }, []);
-    console.log(showCate);
+    console.log(sub);
 
-    const handleClick = (slug, id, name) => {
-        navigate(`/shop/${slug}/${id}`, { state: { name: name } });
+    const handleClick = (slug, id, subId) => {
+        console.log(subId);
+        
+        navigate(`/shop/${slug}/${id}/${subId}`);
     };
 
     return (
@@ -38,12 +40,9 @@ const CategoryTree = ({ onMouseEnter, onMouseLeave, onClose }) => {
                                 <div
                                     style={{ cursor: 'pointer' }}
                                     onClick={() => {
-                                        handleClick(item.slug, item.id, item.name);
+                                        handleClick(item.slug, item.category_id, item.id);
                                         onClose(false);
                                     }}
-                                    // to={`/shop/${item.slug}/${item.id}`}
-                                    // state={{ from: 'sub', name: item.name }}
-                                    // className="link-no-underline"
                                 >
                                     <p>{item.name}</p>
                                 </div>

@@ -31,8 +31,10 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
         navigate('/sign-in');
     };
 
-    const handleLink = (slug, id, name, sub) => {
-        navigate(`/shop/${slug}/${id}`, { state: { name: name, from: sub || null } });
+    const handleLink = (slug, id, name, subId) => {
+        console.log(subId);
+
+        navigate(`/shop/${slug}/${id}/${subId}`);
         handleClose();
     };
 
@@ -84,9 +86,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                     <div key={index}>
                         <div className="item">
                             <div
-                                // to={`/shop/${item.slug}/${item.id}`}
-                                // state={{ name: item.name }}
-                                onClick={() => handleLink(item.slug, item.id, item.name)}
+                                onClick={() => handleLink(item.slug, item.id)}
                                 style={{ color: 'gray' }}
                                 className="d-flex align-items-center gap-1"
                             >
@@ -111,7 +111,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                                 <div className="py-3 d-flex flex-column gap-2">
                                     {item.sub_categories.map((min) => (
                                         <div
-                                            onClick={() => handleLink(min.slug, min.id, min.name, 'sub')}
+                                            onClick={() => handleLink(min.slug, min.category_id, min.name, min.id)}
                                             style={{ cursor: 'pointer' }}
                                             key={min.id}
                                             className="d-flex align-items-center gap-1"

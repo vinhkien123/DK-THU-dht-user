@@ -40,6 +40,10 @@ const publicRoutes = [
         path: '/shop/:slug/:id',
         component: CategoryPage,
     },
+    {
+        path: '/shop/:slug/:id/:idSub',
+        component: CategoryPage,
+    },
     // {
     //     path: '/shop/:slug/:id',
     //     component: SubCategoryPage,

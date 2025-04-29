@@ -25,36 +25,13 @@ const FlashSale = () => {
                     <div className="d-flex align-items-center gap-2 mb-3">
                         <img src={images.fs_vang} style={{ height: '30px', width: 'auto' }} alt="" />
                         <h3>FLASH SALE</h3>
-                        <CountdownClock />
-                        {/* <div className="time-test-div">
-                                <div
-                                    className={`time-test time-${
-                                        (countdown % 60) % (Math.floor((countdown % 60) / 10) * 10)
-                                    }`}
-                                >
-                                    <b>9</b>
-                                    <b>8</b>
-                                    <b>7</b>
-                                    <b>6</b>
-                                    <b>5</b>
-                                    <b>4</b>
-                                    <b>3</b>
-                                    <b>2</b>
-                                    <b>1</b>
-                                    <b>0</b>
-                                </div>
-                            </div> */}
+                        {(flashsale && flashsale.length > 0) && <CountdownClock />}
                     </div>
                     {flashsale && flashsale.length === 0 ? (
                         <div className="info-sale mt-4">
                             <p>Hiện tại chưa có sản phẩm flashsale nào!</p>
                         </div>
                     ) : (
-                        // <div className="list-flash-product">
-                        //     {flashsale.map((item) => (
-                        //         <ProductItem props={item} />
-                        //     ))}
-                        //     </div>
                         <div className="carousel" style={{ zIndex: '9' }}>
                             <Carousel
                                 responsive={responsive(5, 3, 2)}
