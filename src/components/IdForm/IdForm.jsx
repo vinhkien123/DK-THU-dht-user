@@ -1,23 +1,17 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import React, { useEffect, useRef, useState } from 'react';
+import { Button, Form, Input, Upload } from 'antd';
+import React, { useEffect, useState } from 'react';
 import Swal from 'sweetalert2';
 import images from '~/assets/images';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { updateKYCInfo } from '~/services/UserServices';
 import { justNumbers } from '~/utils/justNumbers';
-import { showToast } from '~/utils/showToast';
 
 const IdForm = ({ profile }) => {
-    const inputFront = useRef(null);
-    const inputBackside = useRef(null);
-    const inputKyc = useRef(null);
-    const [documentId, setDocumentId] = useState('');
+    const [form] = Form.useForm();
     const [frontBase, setFrontBase] = useState();
-    const [frontImage, setFrontImage] = useState();
     const [backside, setBackside] = useState();
-    const [backImage, setBackImage] = useState();
     const [kyc, setKyc] = useState();
-    const [selfieImage, setSelfieImage] = useState();
     const [again, setAgain] = useState(false);
 
     useEffect(() => {
@@ -31,48 +25,25 @@ const IdForm = ({ profile }) => {
             const kycProfile = JSON.parse(profile.kyc);
 
             if (again) {
-                setDocumentId(kycProfile.documentId);
-                setFrontImage(kycProfile.frontImage);
-                setBackImage(kycProfile.backImage);
-                setSelfieImage(kycProfile.selfieImage);
+                form.setFieldsValue({
+                    documentId: kycProfile.documentId,
+                    frontImage: kycProfile.frontImage,
+                    backImage: kycProfile.backImage,
+                    selfieImage: kycProfile.selfieImage,
+                });
             } else {
-                setDocumentId('');
-                setFrontImage();
-                setBackImage();
-                setSelfieImage();
+                form.setFieldsValue({
+                    documentId: '',
+                    frontImage: null,
+                    backImage: null,
+                    selfieImage: null,
+                });
                 setFrontBase();
                 setBackside();
                 setKyc();
             }
         }
-    }, [again, profile]);
-
-    const handleFileFront = () => {
-        inputFront.current.click();
-    };
-
-    const handleFileBackside = () => {
-        inputBackside.current.click();
-    };
-
-    const handleFileKyc = () => {
-        inputKyc.current.click();
-    };
-
-    const handleFront = (e) => {
-        setFrontBase(URL.createObjectURL(e.target.files[0]));
-        setFrontImage(e.target.files[0]);
-    };
-
-    const handleBackside = (e) => {
-        setBackside(URL.createObjectURL(e.target.files[0]));
-        setBackImage(e.target.files[0]);
-    };
-
-    const handleKyc = (e) => {
-        setKyc(URL.createObjectURL(e.target.files[0]));
-        setSelfieImage(e.target.files[0]);
-    };
+    }, [again, profile, form]);
 
     const queryClient = useQueryClient();
 
@@ -96,164 +67,150 @@ const IdForm = ({ profile }) => {
         });
     };
 
-    const handleSubmit = () => {
-        if (documentId === '' || !frontImage || !backImage || !selfieImage) {
-            showToast('Nhập đầy đủ thông tin', 'error');
+    const handleChange = (info, fieldName) => {
+        const fileUrl = info.file;
+        if (fieldName === 'frontImage') {
+            setFrontBase(URL.createObjectURL(fileUrl.originFileObj));
+        } else if (fieldName === 'backImage') {
+            setBackside(URL.createObjectURL(fileUrl.originFileObj));
         } else {
-            const formData = new FormData();
-
-            formData.append('documentId', documentId);
-            [frontImage, backImage, selfieImage].forEach((item) => {
-                formData.append('img', item);
-            });
-            // if (profile?.kyc) {
-            //     // const result = alert('Bạn có chắc muốn thay đổi thông tin KYC?');
-            //     // if (result.isConfirmed) {
-            //     //     mutation.mutate(formData);
-            //     // }
-            //     Swal.fire({
-            //         title: 'Bạn có chắc muốn thay đổi thông tin KYC?',
-            //         showDenyButton: true,
-            //         confirmButtonText: 'Đồng ý',
-            //         denyButtonText: `Đóng`,
-            //     }).then((result) => {
-            //         if (result.isConfirmed) {
-            //             mutation.mutate(formData);
-            //         } else if (result.isDenied) {
-            //             setAgain(true);
-            //         }
-            //     });
-            // } else {
-            //     mutation.mutate(formData);
-            // }
-            mutation.mutate(formData);
+            setKyc(URL.createObjectURL(fileUrl.originFileObj));
         }
     };
-    // console.log(frontImage, backImage, selfieImage);
+
+    const handleSubmit = () => {
+        const data = form.getFieldsValue();
+
+        const formData = new FormData();
+        formData.append('documentId', data.documentId);
+        [frontImage.file.originFileObj, backImage.file.originFileObj, selfieImage.file.originFileObj].forEach(
+            (item) => {
+                formData.append('img', item);
+            },
+        );
+        mutation.mutate(formData);
+    };
+    const frontImage = Form.useWatch('frontImage', form);
+    const backImage = Form.useWatch('backImage', form);
+    const selfieImage = Form.useWatch('selfieImage', form);
 
     return (
         <div className="border-account-div">
             <h5 className="mb-3 text-decoration-underline">CẬP NHẬT KYC</h5>
-            <div className="d-flex flex-column gap-3">
-                <div className="input-item-column">
-                    <label htmlFor="cccd">
-                        Số căn cước công dân <span style={{ color: 'red' }}>*</span>
-                    </label>
-                    <input
-                        type="text"
-                        id="cccd"
-                        placeholder="Nhập số căn cước công dân"
-                        className="input-decor"
-                        value={documentId}
-                        onChange={(e) => setDocumentId(justNumbers(e.target.value))}
-                        disabled={again}
-                    />
-                </div>
-
-                <div className="img-div">
-                    <b>
-                        Ảnh căn cước công dân mặt trước <span style={{ color: 'red' }}>*</span>
-                    </b>
-                    {again ? (
-                        <div className="img-div-2">
-                            <div className="img">
-                                <img src={`${API_CONFIG.KYC_URL}/${frontImage}`} alt="" className="img-size" />
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="img-div-2 pointer" onClick={handleFileFront}>
-                            <div className="img select">
-                                {frontBase ? (
-                                    <img src={frontBase} alt="" className="img-size" />
-                                ) : (
-                                    <img src={images.avatar} alt="" />
-                                )}
-                            </div>
-                            <p>Chọn ảnh</p>
-                            <input
-                                ref={inputFront}
-                                type="file"
-                                id="myFile"
-                                name="filename"
-                                style={{ display: 'none' }}
-                                onChange={handleFront}
-                            />
-                        </div>
-                    )}
-                </div>
-
-                <div className="img-div">
-                    <b>
-                        Ảnh căn cước công dân mặt sau <span style={{ color: 'red' }}>*</span>
-                    </b>
-                    {again ? (
-                        <div className="img-div-2">
-                            <div className="img">
-                                <img src={`${API_CONFIG.KYC_URL}/${backImage}`} alt="" className="img-size" />
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="img-div-2 pointer" onClick={handleFileBackside}>
-                            <div className="img select">
-                                {backside ? (
-                                    <img src={backside} alt="" className="img-size" />
-                                ) : (
-                                    <img src={images.avatar} alt="" />
-                                )}
-                            </div>
-                            <p>Chọn ảnh</p>
-                            <input
-                                ref={inputBackside}
-                                type="file"
-                                id="myFile"
-                                name="filename"
-                                style={{ display: 'none' }}
-                                onChange={handleBackside}
-                            />
-                        </div>
-                    )}
-                </div>
-
-                <div className="img-div">
-                    <b>
-                        Ảnh KYC <span style={{ color: 'red' }}>*</span>
-                    </b>
-                    {again ? (
-                        <div className="img-div-2">
-                            <div className="img">
-                                <img src={`${API_CONFIG.KYC_URL}/${selfieImage}`} alt="" className="img-size" />
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="img-div-2" onClick={handleFileKyc}>
-                            <div className="img select">
-                                {kyc ? (
-                                    <img src={kyc} alt="" className="img-size" />
-                                ) : (
-                                    <img src={images.avatar} alt="" />
-                                )}
-                            </div>
-                            <p>Chọn ảnh</p>
-                            <input
-                                ref={inputKyc}
-                                type="file"
-                                id="myFile"
-                                name="filename"
-                                style={{ display: 'none' }}
-                                onChange={handleKyc}
-                            />
-                        </div>
-                    )}
-                </div>
-
-                <div
-                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
-                    onClick={() => profile.block !== 1 && (again ? handleAgain() : handleSubmit())}
-                    style={{ width: 'fit-content' }}
+            <Form form={form} layout="vertical" className="d-flex flex-column gap-3">
+                <Form.Item
+                    label={<b>Số căn cước công dân</b>}
+                    name="documentId"
+                    rules={[{ required: true, message: 'Vui lòng nhập số căn cước công dân' }]}
                 >
-                    {again ? <b>Cập nhật lại</b> : <b>Cập nhật</b>}
+                    <Input
+                        placeholder="Nhập số căn cước công dân"
+                        name="documentId"
+                        disabled={again}
+                        onChange={(e) => form.setFieldsValue({ documentId: justNumbers(e.target.value) })}
+                    />
+                </Form.Item>
+
+                <div className="img-div">
+                    <Form.Item
+                        label={<b>Ảnh căn cước công dân mặt trước</b>}
+                        name="frontImage"
+                        rules={[{ required: true, message: 'Vui lòng chọn ảnh căn cước công dân mặt trước' }]}
+                    >
+                        {again ? (
+                            // <p>aa</p>
+                            <div className="img-div-2">
+                                <div className="img">
+                                    <img src={`${API_CONFIG.KYC_URL}/${frontImage}`} alt="" className="img-size" />
+                                </div>
+                            </div>
+                        ) : (
+                            <Upload onChange={(info) => handleChange(info, 'frontImage')} showUploadList={false}>
+                                <div className="img-div-2 pointer">
+                                    <div className="img select">
+                                        {frontBase ? (
+                                            <img src={frontBase} alt="" className="img-size" />
+                                        ) : (
+                                            <img src={images.avatar} alt="" />
+                                        )}
+                                    </div>
+                                    <p>Chọn ảnh</p>
+                                </div>
+                            </Upload>
+                        )}
+                    </Form.Item>
                 </div>
-            </div>
+
+                <div className="img-div">
+                    <Form.Item
+                        label={<b>Ảnh căn cước công dân mặt sau</b>}
+                        name="backImage"
+                        rules={[{ required: true, message: 'Vui lòng chọn ảnh căn cước công dân mặt sau' }]}
+                    >
+                        {again ? (
+                            // <p>aa</p>
+                            <div className="img-div-2">
+                                <div className="img">
+                                    <img src={`${API_CONFIG.KYC_URL}/${backImage}`} alt="" className="img-size" />
+                                </div>
+                            </div>
+                        ) : (
+                            <Upload onChange={(info) => handleChange(info, 'backImage')} showUploadList={false}>
+                                <div className="img-div-2 pointer">
+                                    <div className="img select">
+                                        {backside ? (
+                                            <img src={backside} alt="" className="img-size" />
+                                        ) : (
+                                            <img src={images.avatar} alt="" />
+                                        )}
+                                    </div>
+                                    <p>Chọn ảnh</p>
+                                </div>
+                            </Upload>
+                        )}
+                    </Form.Item>
+                </div>
+
+                <div className="img-div">
+                    <Form.Item
+                        label={<b>Ảnh KYC</b>}
+                        name="selfieImage"
+                        rules={[{ required: true, message: 'Vui lòng chọn ảnh KYC' }]}
+                    >
+                        {again ? (
+                            // <p>aa</p>
+                            <div className="img-div-2">
+                                <div className="img">
+                                    <img src={`${API_CONFIG.KYC_URL}/${selfieImage}`} alt="" className="img-size" />
+                                </div>
+                            </div>
+                        ) : (
+                            <Upload onChange={(info) => handleChange(info, 'selfieImage')} showUploadList={false}>
+                                <div className="img-div-2 pointer">
+                                    <div className="img select">
+                                        {kyc ? (
+                                            <img src={kyc} alt="" className="img-size" />
+                                        ) : (
+                                            <img src={images.avatar} alt="" />
+                                        )}
+                                    </div>
+                                    <p>Chọn ảnh</p>
+                                </div>
+                            </Upload>
+                        )}
+                    </Form.Item>
+                </div>
+                <Form.Item>
+                    <Button
+                        htmlType="submit"
+                        className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                        onClick={() => profile.block !== 1 && (again ? handleAgain() : handleSubmit())}
+                        style={{ width: 'fit-content' }}
+                    >
+                        {again ? <b>Cập nhật lại</b> : <b>Cập nhật</b>}
+                    </Button>
+                </Form.Item>
+            </Form>
         </div>
     );
 };

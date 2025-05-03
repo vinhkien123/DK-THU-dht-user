@@ -1,5 +1,4 @@
-import dayjs from 'dayjs';
-import React, { useEffect, useRef, useState } from 'react';
+import React, {  useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { currencyFormat } from '~/utils/currencyFormat';
@@ -53,10 +52,10 @@ const ProductItemFlashsale = ({ props }) => {
                     <b>-{updateDiscount(props.price, props.discount_price)}%</b>
                 </div>
             )}
-            <p className="mt-2" style={{ fontSize: '0.8rem' }}>
+            <p className="mt-2" style={{ fontSize: '0.8rem', color: 'var(--primary)' }}>
                 {props.category_name.toUpperCase()}
             </p>
-            <b style={{ flex: 1 }} className="text-center">
+            <b style={{ flex: 1 }} className="text-center name-product">
                 {props.name.toUpperCase()}
             </b>
             <p style={{ fontSize: '1.3rem', fontWeight: '800' }} className="price">

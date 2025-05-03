@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Select } from 'antd';
 import dayjs from 'dayjs';
 import React, { useState } from 'react';
 import { Table } from 'react-bootstrap';
@@ -38,20 +39,21 @@ const TransactionHistory = () => {
             <div className="d-flex justify-content-between align-items-center">
                 <h5>Lịch sử giao dịch</h5>
                 <div>
-                    <select
+                    <Select
                         name=""
                         id=""
-                        className="select-option"
+                        variant="underlined"
+                        style={{ width: 'fit-content', minWidth: 250 }}
                         value={wallet}
                         onChange={(e) => {
-                            setWallet(e.target.value);
+                            setWallet(e);
                             setPage(1);
                         }}
                     >
-                        <option value="deposit">Lịch sử nạp tiền</option>
-                        <option value="withdraw">Lịch sử rút tiền</option>
-                        <option value="cashback">Lịch sử kích hoạt hoàn tiền tiết kiệm</option>
-                    </select>
+                        <Select.Option value="withdraw">Lịch sử rút tiền</Select.Option>
+                        <Select.Option value="deposit">Lịch sử nạp tiền</Select.Option>
+                        <Select.Option value="cashback">Lịch sử kích hoạt hoàn tiền tiết kiệm</Select.Option>
+                    </Select>
                 </div>
             </div>
             <hr />

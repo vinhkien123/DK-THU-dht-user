@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Select } from 'antd';
 import dayjs from 'dayjs';
 import React, { useState } from 'react';
 import { Table } from 'react-bootstrap';
@@ -37,24 +38,26 @@ const WalletHistory = () => {
             <div className="d-flex justify-content-between align-items-center">
                 <h5>Lịch sử số dư</h5>
                 <div>
-                    <select
+                    <Select
+                        variant="underlined"
                         name=""
                         id=""
-                        className="select-option"
+                        style={{ width: 'fit-content', minWidth: 200 }}
+                        // className="select-option"
                         value={wallet}
                         onChange={(e) => {
-                            setWallet(e.target.value);
+                            setWallet(e);
                             setPage(1);
                         }}
                     >
-                        <option value="wallet_dht">Ví DHT</option>
-                        <option value="wallet_saving">Ví tiết kiệm</option>
-                        <option value="wallet_consuming">Ví tiêu dùng</option>
-                        <option value="wallet_commission">Ví hoa hồng</option>
-                        <option value="wallet_shopping">Ví mua hàng</option>
-                        <option value="pendingCommission">Hoa hồng chưa nhận</option>
-                        <option value="revenue">Doanh số hệ thống</option>
-                    </select>
+                        <Select.Option value="wallet_dht">Ví DHT</Select.Option>
+                        <Select.Option value="wallet_saving">Ví tiết kiệm</Select.Option>
+                        <Select.Option value="wallet_consuming">Ví tiêu dùng</Select.Option>
+                        <Select.Option value="wallet_commission">Ví hoa hồng</Select.Option>
+                        <Select.Option value="wallet_shopping">Ví mua hàng</Select.Option>
+                        <Select.Option value="pendingCommission">Hoa hồng chưa nhận</Select.Option>
+                        <Select.Option value="revenue">Doanh số hệ thống</Select.Option>
+                    </Select>
                 </div>
             </div>
             <hr />

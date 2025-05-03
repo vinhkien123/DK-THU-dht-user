@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import React, { useEffect, useRef, useState } from 'react';
+import { Button, Form, Upload } from 'antd';
+import React, { useEffect, useState } from 'react';
 import images from '~/assets/images';
 import BankAccountForm from '~/components/BankAccountForm/BankAccountForm';
 import IdForm from '~/components/IdForm/IdForm';
@@ -10,24 +11,23 @@ import { useProfile } from '~/hooks/useProfile';
 import { uploadAvatar } from '~/services/UserServices';
 
 const EditAccountPage = () => {
-    const inputFile = useRef(null);
-    const [avatar, setAvatar] = useState();
+    // const [avatar, setAvatar] = useState();
     const [avatarBase, setAvatarBase] = useState();
     const { data: profile, isLoading } = useProfile();
-
-    const handleFile = () => {
-        inputFile.current.click();
-    };
+    const [form] = Form.useForm();
 
     useEffect(() => {
         return () => {
-            avatar && URL.revokeObjectURL(avatar);
+            form.getFieldValue('avatar') && URL.revokeObjectURL(form.getFieldValue('avatar'));
         };
-    }, [avatar]);
+    }, [form]);
 
     const handleAvatar = (e) => {
-        setAvatar(e.target.files[0]);
-        setAvatarBase(URL.createObjectURL(e.target.files[0]));
+        // console.log(e);
+
+        const fileUrl = e.file;
+        // setAvatar(fileUrl.originFileObj);
+        setAvatarBase(URL.createObjectURL(fileUrl.originFileObj));
     };
 
     const queryClient = useQueryClient();
@@ -40,10 +40,17 @@ const EditAccountPage = () => {
     });
 
     const handleUpdate = async () => {
-        if (avatar) {
+        // if (avatar) {
+        // }
+        try {
             const formData = new FormData();
-            formData.append('avatar', avatar);
+            const valid = await form.validateFields();
+            console.log(valid);
+
+            formData.append('avatar', valid.avatar.file.originFileObj);
             mutation.mutate(formData);
+        } catch (error) {
+            console.error('Lỗi validate:', error);
         }
     };
 
@@ -56,34 +63,37 @@ const EditAccountPage = () => {
             <div className="edit-account-1">
                 <div className="border-account-div">
                     <h5 className="mb-3 text-decoration-underline">CẬP NHẬT ẢNH ĐẠI DIỆN</h5>
-                    <div className="img-div">
-                        <div className="img-div-2 pointer" onClick={handleFile}>
-                            <div className="img select">
-                                {avatarBase ? (
-                                    <img src={avatarBase} alt="" />
-                                ) : profile?.avatar !== null ? (
-                                    <img src={`${API_CONFIG.AVATAR_URL}/${profile?.avatar}`} alt="" />
-                                ) : (
-                                    <img src={images.avatar} alt="" />
-                                )}
-                            </div>
-                            <p>Thay ảnh</p>
-                            <input
-                                ref={inputFile}
-                                type="file"
-                                id="myFile"
-                                name="filename"
-                                style={{ display: 'none' }}
-                                onChange={handleAvatar}
-                            />
-                        </div>
-                        <div
-                            className={`button-update ${profile.block === 1 ? 'block' : ''}`}
-                            onClick={() => profile.block !== 1 && handleUpdate()}
-                        >
-                            <b>Cập nhật Avatar</b>
-                        </div>
-                    </div>
+                    <Form form={form} className="img-div">
+                        <Form.Item name="avatar" rules={[{ required: true, message: 'Vui lòng chọn ảnh đại diện' }]}>
+                            <Upload
+                                // beforeUpload={() => false}
+                                onChange={(e) => handleAvatar(e)}
+                                showUploadList={false}
+                            >
+                                <div className="img-div-2 pointer">
+                                    <div className="img select">
+                                        {avatarBase ? (
+                                            <img src={avatarBase} alt="" />
+                                        ) : profile?.avatar !== null ? (
+                                            <img src={`${API_CONFIG.AVATAR_URL}/${profile?.avatar}`} alt="" />
+                                        ) : (
+                                            <img src={images.avatar} alt="" />
+                                        )}
+                                    </div>
+                                    <p>Thay ảnh</p>
+                                </div>
+                            </Upload>
+                        </Form.Item>
+                        <Form.Item>
+                            <Button
+                                htmlType={profile.block === 1 ? 'button' : 'submit'}
+                                className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                                onClick={() => profile.block !== 1 && handleUpdate()}
+                            >
+                                <b>Cập nhật Avatar</b>
+                            </Button>
+                        </Form.Item>
+                    </Form>
                 </div>
                 <ProfileForm profile={profile} />
             </div>

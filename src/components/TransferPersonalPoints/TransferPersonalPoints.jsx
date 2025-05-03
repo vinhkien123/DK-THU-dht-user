@@ -1,59 +1,25 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Button, Checkbox, Form, Input, Select } from 'antd';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { selfTransfer } from '~/services/UserServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
-import { showToast } from '~/utils/showToast';
 
 const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) => {
-    const [amount, setAmount] = useState(0);
-    const [toWallet, setToWallet] = useState(selectOptions[0].value);
-    const [divShow, setDivShow] = useState();
-    const [check, setCheck] = useState(false);
+    const [divShow, setDivShow] = useState(false);
+    const [form] = Form.useForm();
+    const [status, setStatus] = useState({});
 
     const queryClient = useQueryClient();
 
-    const handleToWallet = (e) => {
-        const value = e.target.value;
-        setToWallet(value);
-        console.log(value);
+    const handleToWallet = (value) => {
+        form.setFieldsValue({ toWallet: value });
 
         if (value !== 'bank_account') {
-            setDivShow();
+            setDivShow(false);
         } else {
-            if (profile.bank === null) {
-                setDivShow(() => {
-                    return (
-                        <div className="d-flex gap-2">
-                            <p style={{ color: 'var(--button-color)' }}>Bạn vẫn chưa cập nhật tài khoản ngân hàng!</p>
-                            <Link to={'/account/edit-account#bank-info'}>Cập nhật ngay</Link>
-                        </div>
-                    );
-                });
-            } else {
-                setDivShow(() => {
-                    return (
-                        <ul>
-                            <li>
-                                Ngân hàng: <b>{profile.bank.bankRawData.shortName}</b>
-                            </li>
-                            <li>
-                                Số tài khoản: <b>{profile.bank.bankAccount}</b>
-                            </li>
-                            <li>
-                                Chủ tài khoản: <b>{profile.bank.bankHolder}</b>
-                            </li>
-                            {profile.bank.bankBranch && (
-                                <li>
-                                    Chi nhánh: <b>{profile.bank.bankBranch}</b>
-                                </li>
-                            )}
-                            <Link to={'/account/edit-account#bank-info'}>Cập nhật</Link>
-                        </ul>
-                    );
-                });
-            }
+            setDivShow(true);
         }
     };
 
@@ -65,95 +31,123 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
     });
 
     // console.log(fromWallet);
-    const handleSubmit = () => {
-        if (!check) {
-            showToast('Vui lòng đồng ý để tiếp tục', 'error');
-            return;
-        }
-        if (amount === 0) {
-            showToast('Nhập đủ thông tin', 'error');
-            return;
-        }
-
-        if (profile[fromWallet] >= amount) {
-            mutation.mutate(
-                { fromWallet, toWallet, amount },
-                {
-                    onSuccess: () => {
-                        setAmount(0);
-                        setToWallet(selectOptions[0].value);
-                        setDivShow();
-                        setCheck(false);
-                    },
-                },
-            );
+    const handleSubmit = async () => {
+        const value = await form.validateFields();
+        if (Number(form.getFieldValue('amount')) === 0) {
+            setStatus({ validateStatus: 'error', errorMsg: 'Vui lòng nhập số điểm' });
         } else {
-            showToast('Bạn không đủ số dư trong ví để thực hiện giao dịch này', 'error');
+            if (profile[fromWallet] >= form.getFieldValue('amount')) {
+                mutation.mutate(
+                    { fromWallet, ...value },
+                    {
+                        onSuccess: () => {
+                            form.resetFields();
+                        },
+                    },
+                );
+            } else {
+                setStatus({
+                    validateStatus: 'error',
+                    errorMsg: 'Bạn không đủ số dư trong ví để thực hiện giao dịch này',
+                });
+            }
         }
     };
 
     return (
         <div className="border-account-div">
             <h5 className="mb-3 text-decoration-underline">{title}</h5>
-            <form
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    profile?.block !== 1 && handleSubmit();
-                }}
-                className="d-flex flex-column gap-3"
-            >
-                <div className="input-item-column">
-                    <label htmlFor={`${fromWallet}-amout`}>
-                        Nhập số điểm <span style={{ color: 'red' }}>*</span>
-                    </label>
-                    <input
-                        type="text"
-                        id={`${fromWallet}-amout`}
-                        placeholder="Nhập số điểm"
-                        className="input-decor"
-                        value={amount > 0 ? numberWithDots(amount) : ''}
-                        onChange={(e) => setAmount(justNumbers(e.target.value))}
-                    />
-                </div>
-                <div className="input-item-column">
-                    <label htmlFor={`${fromWallet}-select`}>
-                        Chuyển điểm về <span style={{ color: 'red' }}>*</span>
-                    </label>
-                    <select
-                        id={`${fromWallet}-select`}
-                        className="input-decor select-option"
-                        value={toWallet}
-                        onChange={handleToWallet}
-                    >
-                        {selectOptions.map(({ value, label }, index) => (
-                            <option key={index} value={value}>
-                                {label}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-                {divShow}
-                <div className="d-flex align-items-center gap-1">
-                    <input
-                        type="checkbox"
-                        name=""
-                        id={`${fromWallet}-check`}
-                        value={check}
-                        checked={check}
-                        onChange={() => setCheck((pre) => !pre)}
-                    />
-                    <label htmlFor={`${fromWallet}-check`}>
-                        <b>Tôi đồng ý</b>
-                    </label>
-                </div>
-                <button
-                    type="submit"
-                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
-                    style={{ width: 'fit-content' }}
+            <Form layout="vertical" form={form} className="d-flex flex-column gap-3">
+                <Form.Item
+                    label={<b>Nhập số điểm</b>}
+                    name="amount"
+                    rules={[{ required: true, message: 'Vui lòng nhập số điểm' }]}
+                    validateStatus={status.validateStatus}
+                    help={status.errorMsg}
+                    getValueProps={(value) => ({
+                        value: value > 0 ? numberWithDots(value) : '',
+                    })}
                 >
-                    <b>Chuyển điểm</b>
-                </button>
-            </form>
+                    <Input
+                        placeholder="Nhập số điểm"
+                        name="amount"
+                        onChange={(e) => {
+                            form.setFieldsValue({ amount: justNumbers(e.target.value) });
+                            setStatus({});
+                        }}
+                    />
+                </Form.Item>
+                <div>
+                    <Form.Item
+                        label={<b htmlFor="point">Chuyển điểm về</b>}
+                        name="toWallet"
+                        rules={[{ required: true, message: 'Vui lòng chọn ví' }]}
+                    >
+                        <Select placeholder="Chọn ví" onChange={handleToWallet}>
+                            {selectOptions.map((item) => (
+                                <Select.Option key={item.value} value={item.value}>
+                                    {item.label}
+                                </Select.Option>
+                            ))}
+                        </Select>
+                    </Form.Item>
+                    <div className={`div-show-transfer ${divShow ? 'show' : ''}`}>
+                        {profile.bank === null ? (
+                            <div className="d-flex gap-2">
+                                <p style={{ color: 'var(--button-color)' }}>
+                                    Bạn vẫn chưa cập nhật tài khoản ngân hàng!
+                                </p>
+                                <Link to={'/account/edit-account#bank-info'}>Cập nhật ngay</Link>
+                            </div>
+                        ) : (
+                            <ul>
+                                <li>
+                                    Ngân hàng: <b>{profile.bank.bankRawData.shortName}</b>
+                                </li>
+                                <li>
+                                    Số tài khoản: <b>{profile.bank.bankAccount}</b>
+                                </li>
+                                <li>
+                                    Chủ tài khoản: <b>{profile.bank.bankHolder}</b>
+                                </li>
+                                {profile.bank.bankBranch && (
+                                    <li>
+                                        Chi nhánh: <b>{profile.bank.bankBranch}</b>
+                                    </li>
+                                )}
+                                <Link to={'/account/edit-account#bank-info'}>Cập nhật</Link>
+                            </ul>
+                        )}
+                    </div>
+                </div>
+                <Form.Item
+                    name="check"
+                    valuePropName="checked"
+                    rules={[
+                        {
+                            validator: (_, value) =>
+                                value ? Promise.resolve() : Promise.reject(new Error('Vui lòng đồng ý để tiếp tục')),
+                        },
+                    ]}
+                >
+                    <Checkbox>
+                        <b>Tôi đồng ý</b>
+                    </Checkbox>
+                </Form.Item>
+                <Form.Item>
+                    <Button
+                        htmlType={profile.block === 1 ? 'button' : 'submit'}
+                        className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                        style={{ width: 'fit-content' }}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            profile?.block !== 1 && handleSubmit();
+                        }}
+                    >
+                        <b>Chuyển điểm</b>
+                    </Button>
+                </Form.Item>
+            </Form>
         </div>
     );
 };

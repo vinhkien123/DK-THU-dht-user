@@ -1,3 +1,4 @@
+import { Button, Form, Input } from 'antd';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Table } from 'react-bootstrap';
 import { IoWarningOutline } from 'react-icons/io5';
@@ -19,32 +20,33 @@ import { successToast } from '~/utils/successToast';
 const PayPage = () => {
     // const user = useSelector((state) => state.auth.user);
     const { data: profile } = useProfile();
+    const [form] = Form.useForm();
     const location = useLocation();
     const cartFromRedux = useSelector((state) => state.cart.cartItems);
     const cartLocation = location.state !== null && [location.state];
     const cartItems = location.state !== null ? cartLocation : cartFromRedux;
     const navigate = useNavigate();
     const [walletName, setWalletName] = useState('wallet_dht');
-    const [info, setInfo] = useState({
-        orderName: '',
-        orderPhone: '',
-        orderEmail: '',
-        orderAddress: '',
-        orderNote: '',
-    });
+    // const [info, setInfo] = useState({
+    //     orderName: '',
+    //     orderPhone: '',
+    //     orderEmail: '',
+    //     orderAddress: '',
+    //     orderNote: '',
+    // });
     const [walletDht, setWalletDht] = useState(0);
     const [walletShopping, setWalletShopping] = useState(0);
     const dispatch = useDispatch();
 
     useEffect(() => {
         if (profile) {
-            setInfo({
+            form.setFieldsValue({
                 orderName: profile.full_name,
                 orderPhone: profile.phone,
                 orderEmail: profile.email,
             });
         }
-    }, [profile]);
+    }, [profile, form]);
 
     const totalPay = useMemo(() => {
         return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
@@ -58,136 +60,102 @@ const PayPage = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            // const data = await profile();
             if (profile?.province !== '00') {
                 const pro = dataAddress.filter((item) => item.level1_id === profile.province);
                 const dis = pro[0].level2s.filter((item) => item.level2_id === profile.district);
                 const ward = dis[0].level3s.filter((item) => item.level3_id === profile.ward);
-                setInfo((pre) => ({
-                    ...pre,
+                form.setFieldsValue({
                     orderAddress: `${profile.address}, ${ward[0].name}, ${dis[0].name}, ${pro[0].name}`,
-                }));
+                });
             }
             setWalletDht(profile.wallet_dht);
             setWalletShopping(profile.wallet_shopping);
         };
         fetch();
-    }, [profile]);
-
-    const handleInfo = (e) => {
-        const { name, value } = e.target;
-        setInfo((pre) => ({
-            ...pre,
-            [name]: name === 'orderPhone' ? justNumbers(value) : value,
-        }));
-    };
-    // console.log(info);
+    }, [profile, form]);
 
     const handlePay = async () => {
-        if (info.orderAddress === '' || info.orderEmail === '' || info.orderName === '' || info.orderPhone === '') {
-            showToast('Vui lòng nhập thông tin giao hàng', 'error');
+        processing('Đang xử lý thanh toán...');
+        const valid = await form.validateFields();
+        const data = {
+            cart: cartItems.map((item) => {
+                return {
+                    productId: item.id,
+                    quantity: item.quantity,
+                    price: item.price,
+                };
+            }),
+            info: valid,
+            walletName,
+        };
+        const result = await createOrder(data);
+        if (result) {
+            successToast('Đặt hàng thành công!');
+            dispatch(removeAllCart());
+            navigate('/account/orders');
         } else {
-            processing('Đang xử lý thanh toán...');
-            const data = {
-                cart: cartItems.map((item) => {
-                    return {
-                        productId: item.id,
-                        quantity: item.quantity,
-                        price: item.price,
-                    };
-                }),
-                info,
-                walletName,
-            };
-            const result = await createOrder(data);
-            if (result) {
-                successToast('Đặt hàng thành công!');
-                dispatch(removeAllCart());
-                navigate('/account/orders');
-            } else {
-                Swal.close();
-            }
+            Swal.close();
         }
     };
 
     return (
         <div className="pay-div motion">
-            <div>
+            <div className="div-white">
                 <div>
                     <Title title="THÔNG TIN THANH TOÁN" />
-                    <div className="row-input">
-                        <label htmlFor="orderName">
-                            Họ và tên <span style={{ color: 'red' }}>*</span>
-                        </label>
-                        <input
-                            type="text"
-                            className="input-decor"
+                    <Form
+                        form={form}
+                        layout="horizontal"
+                        className="form-div"
+                        labelCol={{ sm: { span: 6 }, lg: { span: 6 }, md: { span: 24 } }}
+                        labelWrap={{ sm: { span: 14 }, lg: { span: 14 }, md: { span: 24 } }}
+                        labelAlign="left"
+                    >
+                        <Form.Item
+                            label="Họ và tên"
                             name="orderName"
-                            id="orderName"
-                            placeholder="Họ và tên"
-                            value={info.orderName}
-                            onChange={handleInfo}
-                        />
-                    </div>
-                    <div className="row-input">
-                        <label htmlFor="orderEmail">
-                            E-mail <span style={{ color: 'red' }}>*</span>
-                        </label>
-                        <input
-                            type="email"
-                            className="input-decor"
+                            rules={[{ required: true, message: 'Vui lòng nhập họ và tên' }]}
+                        >
+                            <Input placeholder="Nhập họ và tên" />
+                        </Form.Item>
+                        <Form.Item
+                            label="Email"
                             name="orderEmail"
-                            id="orderEmail"
-                            placeholder="E-mail"
-                            value={info.orderEmail}
-                            onChange={handleInfo}
-                        />
-                    </div>
-                    <div className="row-input">
-                        <label htmlFor="orderPhone">
-                            Số điện thoại <span style={{ color: 'red' }}>*</span>
-                        </label>
-                        <input
-                            type="text"
-                            className="input-decor"
+                            rules={[{ required: true, message: 'Vui lòng nhập email' }]}
+                        >
+                            <Input placeholder="Nhập email" />
+                        </Form.Item>
+                        <Form.Item
+                            label="Số điện thoại"
                             name="orderPhone"
-                            id="orderPhone"
-                            placeholder="Số điện thoại"
-                            value={info.orderPhone}
-                            onChange={handleInfo}
-                        />
-                    </div>
-                    <div className="row-input">
-                        <label htmlFor="orderAddress">
-                            Địa chỉ <span style={{ color: 'red' }}>*</span>
-                        </label>
-                        <input
-                            type="text"
-                            className="input-decor"
+                            rules={[{ required: true, message: 'Vui lòng nhập số điện thoại' }]}
+                        >
+                            <Input
+                                placeholder="Nhập số điện thoại"
+                                onChange={(e) => form.setFieldsValue({ orderPhone: justNumbers(e.target.value) })}
+                            />
+                        </Form.Item>
+                        <Form.Item
+                            label="Địa chỉ"
                             name="orderAddress"
-                            id="orderAddress"
-                            placeholder="Địa chỉ"
-                            value={info.orderAddress}
-                            onChange={handleInfo}
-                        />
-                    </div>
+                            rules={[{ required: true, message: 'Vui lòng nhập địa chỉ' }]}
+                        >
+                            <Input placeholder="Nhập địa chỉ" />
+                        </Form.Item>
+                    </Form>
                 </div>
 
-                <div>
+                <div className="div-item">
                     <Title title="THÔNG TIN BỔ SUNG" />
-                    <div className="textarea">
-                        <label htmlFor="orderNote">Ghi chú đơn hàng (tuỳ chọn)</label>
-                        <textarea
-                            className="input-decor"
-                            id="orderNote"
-                            name="orderNote"
-                            rows="4"
-                            cols="50"
-                            value={info.orderNote}
-                            placeholder="Ghi chú về đơn hàng, ví dụ: thời gian hay chỉ dẫn địa điểm giao hàng chi tiết hơn."
-                            onChange={handleInfo}
-                        />
-                    </div>
+                    <Form form={form} layout="vertical" className="textarea">
+                        <Form.Item name="orderNote" label="Ghi chú đơn hàng (tuỳ chọn)">
+                            <Input.TextArea
+                                rows="4"
+                                cols="50"
+                                placeholder="Ghi chú về đơn hàng, ví dụ: thời gian hay chỉ dẫn địa điểm giao hàng chi tiết hơn."
+                            />
+                        </Form.Item>
+                    </Form>
                 </div>
             </div>
             <div className="pay-div-2">
@@ -265,12 +233,14 @@ const PayPage = () => {
                 </Table>
                 <div style={{ float: 'inline-end' }}>
                     <div className="d-flex flex-column ">
-                        <div
-                            className={`button-pay ${profile?.block === 1 ? 'block' : ''}`}
-                            onClick={() => profile?.block !== 1 && handlePay()}
-                        >
-                            <b>Tiến hành thanh toán</b>
-                        </div>
+                        <Form.Item>
+                            <Button
+                                className={`button-pay ${profile?.block === 1 ? 'block' : ''}`}
+                                onClick={() => profile?.block !== 1 && handlePay()}
+                            >
+                                <b>Tiến hành thanh toán</b>
+                            </Button>
+                        </Form.Item>
                         {profile?.block === 1 && (
                             <div
                                 className="d-flex gap-2 align-items-center mt-2"

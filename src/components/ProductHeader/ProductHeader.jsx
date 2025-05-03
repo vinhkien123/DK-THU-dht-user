@@ -22,8 +22,6 @@ import { responsive } from '~/utils/responsive';
 import 'react-alice-carousel/lib/alice-carousel.css';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Navigation } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
 import { FaRegClock } from 'react-icons/fa';
 import CountdownClock from '../CountdownClock/CountdownClock';
 import { FcFlashOn } from 'react-icons/fc';

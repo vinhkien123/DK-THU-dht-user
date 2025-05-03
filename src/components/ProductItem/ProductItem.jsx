@@ -39,10 +39,10 @@ const ProductItem = ({ props }) => {
                     <b>-{updateDiscount(props.price, props.discount_price)}%</b>
                 </div>
             )}
-            <p className="mt-2" style={{ fontSize: '0.8rem' }}>
+            <b className="mt-2" style={{ fontSize: '0.8rem', color: 'var(--primary)' }}>
                 {props.category_name.toUpperCase()}
-            </p>
-            <div style={{ flex: 1 }}>
+            </b>
+            <div style={{ flex: 1 }} className="name-product">
                 <p>{props.name}</p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', marginTop: '20px', justifyContent: 'space-between' }}>

@@ -9,6 +9,10 @@ import { persistor, store } from './store/index.js';
 import { PersistGate } from 'redux-persist/integration/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import 'animate.css';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/grid';
+import 'swiper/css/pagination';
 
 const queryClient = new QueryClient();
 

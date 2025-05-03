@@ -7,18 +7,16 @@ import { useProfile } from '~/hooks/useProfile';
 import { depositBank } from '~/services/BankServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
-import { showToast } from '~/utils/showToast';
 import Loading from '../Loading/Loading';
-import ImgLoad from '../ImgLoad/ImgLoad';
+import { Button, Checkbox, Form, Input } from 'antd';
 
 const DhtPoints = () => {
-    // const user = useSelector((state) => state.auth.user);
     const { data: profile } = useProfile();
-    const [point, setPoint] = useState(0);
+    const [form] = Form.useForm();
     const [change, setChange] = useState(false);
     const [info, setInfo] = useState();
     const { copy, handleCopy } = useCopy();
-    const [check, setCheck] = useState(false);
+    const [status, setStatus] = useState({});
 
     useEffect(() => {
         const fetch = async () => {
@@ -27,22 +25,22 @@ const DhtPoints = () => {
                 setInfo({
                     ...data,
                     img: data.img
-                        .replace('AMOUNT', point)
+                        .replace('AMOUNT', form.getFieldValue('point'))
                         .replace('CONTENT', `DHT${profile.phone}`)
                         .replace('CONTENT', data.accountName),
                 });
             }
         };
         fetch();
-    }, [point, profile]);
+    }, [form, profile]);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!check) {
-            showToast('Vui lòng đồng ý để tiếp tục', 'error');
-        } else if (point === 0) {
-            showToast('Nhập đủ thông tin', 'error');
+        await form.validateFields();
+        if (Number(form.getFieldValue('point')) === 0) {
+            setStatus({ validateStatus: 'error', errorMsg: 'Vui lòng nhập số điểm' });
         } else setChange(true);
+        // console.log('bb', form.getFieldValue('point'));
     };
 
     return (
@@ -51,7 +49,7 @@ const DhtPoints = () => {
             {change && info ? (
                 <div>
                     <h4>Xác nhận nạp</h4>
-                    <p>Số tiền cần nạp: {numberWithDots(point)}đ</p>
+                    <p>Số tiền cần nạp: {numberWithDots(form.getFieldValue('point'))}đ</p>
                     <div className="d-flex justify-content-between align-items-center">
                         <h5 className="my-3">Thông tin chuyển khoản</h5>
                         {copy ? (
@@ -71,7 +69,7 @@ const DhtPoints = () => {
                         )}
                     </div>
                     {info ? (
-                        <div className="d-flex gap-2 info-bank">
+                        <div className="d-flex gap-2">
                             <ul>
                                 <li>
                                     <b>Ngân hàng:</b> {info.name}
@@ -100,45 +98,61 @@ const DhtPoints = () => {
                         style={{ width: 'fit-content' }}
                         onClick={() => {
                             setChange(false);
-                            setPoint(0);
-                            setCheck(false);
+                            form.resetFields();
                         }}
                     >
                         <b>Hoàn thành</b>
                     </div>
                 </div>
             ) : (
-                <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
-                    <div className="input-item-column">
-                        <label htmlFor="dht">
-                            Nhập số điểm <span style={{ color: 'red' }}>*</span>
-                        </label>
-                        <input
-                            type="text"
-                            placeholder="Nhập số điểm (1 DHT = 1đ)"
-                            className="input-decor"
-                            value={point > 0 ? numberWithDots(point) : ''}
-                            // required
-                            onChange={(e) => setPoint(justNumbers(e.target.value))}
-                            id="dht"
-                        />
-                    </div>
-                    <div className="d-flex align-items-center gap-1">
-                        <input
-                            type="checkbox"
-                            name="checksys"
-                            id="checkdht"
-                            value={check}
-                            onChange={() => setCheck((pre) => !pre)}
-                        />
-                        <label htmlFor="checkdht">
-                            <b>Tôi đồng ý</b>
-                        </label>
-                    </div>
-                    <button type="submit" className="button-update" style={{ width: 'fit-content' }}>
-                        <b>Chuyển khoản</b>
-                    </button>
-                </form>
+                <div>
+                    <Form layout="vertical" form={form} className="d-flex flex-column gap-3">
+                        <Form.Item
+                            label={<b>Nhập số điểm</b>}
+                            name="point"
+                            rules={[{ required: true, message: 'Vui lòng nhập số điểm' }]}
+                            validateStatus={status.validateStatus}
+                            help={status.errorMsg}
+                            getValueProps={(value) => ({
+                                value: value > 0 ? numberWithDots(value) : '',
+                            })}
+                        >
+                            <Input
+                                placeholder="Nhập số điểm (1 DHT = 1đ)"
+                                name="point"
+                                onChange={(e) => {
+                                    form.setFieldsValue({ point: justNumbers(e.target.value) });
+                                }}
+                            />
+                        </Form.Item>
+                        <Form.Item
+                            name="check"
+                            valuePropName="checked"
+                            rules={[
+                                {
+                                    validator: (_, value) =>
+                                        value
+                                            ? Promise.resolve()
+                                            : Promise.reject(new Error('Vui lòng đồng ý để tiếp tục')),
+                                },
+                            ]}
+                        >
+                            <Checkbox>
+                                <b>Tôi đồng ý</b>
+                            </Checkbox>
+                        </Form.Item>
+                        <Form.Item>
+                            <Button
+                                htmlType="submit"
+                                className="button-update"
+                                style={{ width: 'fit-content' }}
+                                onClick={handleSubmit}
+                            >
+                                <b>Chuyển khoản</b>
+                            </Button>
+                        </Form.Item>
+                    </Form>
+                </div>
             )}
         </div>
     );

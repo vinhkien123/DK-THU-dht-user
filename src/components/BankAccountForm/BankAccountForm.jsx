@@ -1,26 +1,20 @@
-import React, { useEffect, useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Button, Checkbox, Form, Input, Select } from 'antd';
+import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { banks } from '~/data';
 import { updateBankInfo } from '~/services/UserServices';
-import { justLetters } from '~/utils/justLetters';
 import { justNumbers } from '~/utils/justNumbers';
-import { showToast } from '~/utils/showToast';
+import { nameBank } from '~/utils/nameBank';
 
 const BankAccountForm = ({ profile }) => {
-    const [data, setData] = useState({
-        bankCode: '',
-        bankAccount: '',
-        bankHolder: '',
-        bankBranch: '',
-    });
-    const [check, setCheck] = useState(false);
     const { hash } = useLocation();
+    const [form] = Form.useForm();
 
     useEffect(() => {
         if (!hash) return;
         const el = document.querySelector(hash);
         if (el) {
-            // console.log(el.getBoundingClientRect().top);
             const y = el.getBoundingClientRect().top + window.scrollY - 220;
             window.scrollTo({ top: y, behavior: 'smooth' });
         }
@@ -28,116 +22,115 @@ const BankAccountForm = ({ profile }) => {
 
     useEffect(() => {
         if (profile && profile.bank !== null) {
-            setData({
+            form.setFieldsValue({
                 bankCode: profile.bank.bankCode,
                 bankAccount: profile.bank.bankAccount,
                 bankHolder: profile.bank.bankHolder,
                 bankBranch: profile.bank.bankBranch,
             });
         }
-    }, [profile]);
+    }, [form, profile]);
 
-    const handleData = (e) => {
-        const { name, value } = e.target;
-        setData((pre) => ({
-            ...pre,
-            [name]: name === 'bankHolder' ? justLetters(value) : name === 'bankAccount' ? justNumbers(value) : value,
-        }));
-    };
+    const queryClient = useQueryClient();
+
+    const mutation = useMutation({
+        mutationFn: updateBankInfo,
+        onSuccess: () => {
+            queryClient.refetchQueries(['profile']);
+        },
+    });
 
     const handleUpdate = async () => {
-        if (!check) {
-            showToast('Vui lòng xác nhận thông tin tài khoản ngân hàng', 'error');
-        } else if (data.bankAccount === '' || data.bankAccount === '' || data.bankHolder === '') {
-            showToast('Nhập đầy đủ thông tin', 'error');
-        } else {
-            await updateBankInfo(data);
+        try {
+            const valid = await form.validateFields();
+            const { check, ...data } = valid;
+            // console.log(check);
+            // const value =
+            const value = await mutation.mutateAsync(data);
+            if (value) {
+                form.setFieldsValue({ check: false });
+            }
+        } catch (error) {
+            console.error('Lỗi validate:', error);
         }
     };
 
     return (
         <div className="border-account-div" id="bank-info">
             <h5 className="mb-3 text-decoration-underline">CẬP NHẬT TÀI KHOẢN NGÂN HÀNG</h5>
-            <div className="d-flex flex-column gap-3">
-                <div className="input-item-column">
-                    <label htmlFor="item3">
-                        Ngân hàng <span style={{ color: 'red' }}>*</span>
-                    </label>
-                    <select
-                        name="bankCode"
-                        id="item3"
-                        className="input-decor select-option"
-                        value={data.bankCode}
-                        onChange={handleData}
-                    >
-                        <option value="">---Chọn ngân hàng---</option>
-                        {banks.map((item) => (
-                            <option value={item.code}>{item.shortName}</option>
-                        ))}
-                    </select>
-                    {/* <input type="text" id="item3" placeholder="Nhập tên ngân hàng" className="input-decor" /> */}
-                </div>
-                <div className="input-item-column">
-                    <label htmlFor="item1">
-                        Số tài khoản <span style={{ color: 'red' }}>*</span>
-                    </label>
-                    <input
-                        type="text"
-                        id="item1"
-                        placeholder="Nhập số tài khoản"
-                        className="input-decor"
-                        value={data.bankAccount}
-                        name="bankAccount"
-                        onChange={handleData}
-                    />
-                </div>
-                <div className="input-item-column">
-                    <label htmlFor="item2">
-                        Chủ tài khoản <span style={{ color: 'red' }}>*</span>
-                    </label>
-                    <input
-                        type="text"
-                        id="item2"
-                        placeholder="Nhập chủ tài khoản"
-                        className="input-decor"
-                        name="bankHolder"
-                        value={data.bankHolder.toUpperCase()}
-                        onChange={handleData}
-                    />
-                </div>
-                <div className="input-item-column">
-                    <label htmlFor="item4">Chi nhánh ngân hàng</label>
-                    <input
-                        type="text"
-                        id="item4"
-                        placeholder="Nhập chi nhánh ngân hàng"
-                        className="input-decor"
-                        name="bankBranch"
-                        value={data.bankBranch}
-                        onChange={handleData}
-                    />
-                </div>
-                <div className="d-flex align-items-center gap-1">
-                    <input
-                        type="checkbox"
-                        name="checkbank"
-                        id="checkbank"
-                        value={check}
-                        onChange={() => setCheck((pre) => !pre)}
-                    />
-                    <label htmlFor="checkbank">
-                        <b>Tôi xác nhận thông tin tài khoản ngân hàng trên là đúng</b>
-                    </label>
-                </div>
-
-                <div
-                    className={`button-update ${profile.block === 1 ? 'block' : ''}`}
-                    onClick={() => profile.block !== 1 && handleUpdate()}
-                    style={{ width: 'fit-content' }}
+            <Form form={form} layout="vertical" className="d-flex flex-column gap-3">
+                <Form.Item
+                    label={<b>Ngân hàng</b>}
+                    name="bankCode"
+                    rules={[{ required: true, message: 'Vui lòng chọn ngân hàng' }]}
                 >
-                    <b>Cập nhật</b>
-                </div>
-            </div>
+                    <Select showSearch placeholder="Chọn Ngân hàng">
+                        {banks.map((item) => (
+                            <Select.Option key={item.code} value={item.code}>
+                                {item.shortName}
+                            </Select.Option>
+                        ))}
+                    </Select>
+                </Form.Item>
+                <Form.Item
+                    label={<b>Số tài khoản</b>}
+                    name="bankAccount"
+                    rules={[{ required: true, message: 'Vui lòng nhập số tài khoản' }]}
+                >
+                    <Input
+                        placeholder="Nhập số tài khoản"
+                        name="bankAccount"
+                        onChange={(e) => {
+                            form.setFieldsValue({ bankAccount: justNumbers(e.target.value) });
+                        }}
+                    />
+                </Form.Item>
+                <Form.Item
+                    label={<b>Chủ tài khoản</b>}
+                    name="bankHolder"
+                    rules={[{ required: true, message: 'Vui lòng nhập chủ tài khoản' }]}
+                >
+                    <Input
+                        placeholder="Nhập chủ tài khoản"
+                        name="bankHolder"
+                        onChange={(e) => {
+                            form.setFieldsValue({ bankHolder: nameBank(e.target.value) });
+                        }}
+                    />
+                </Form.Item>
+                <Form.Item label={<b>Chi nhánh ngân hàng</b>} name="bankBranch">
+                    <Input
+                        placeholder="Nhập chi nhánh ngân hàng"
+                        name="bankBranch"
+                        onChange={(e) => {
+                            form.setFieldsValue({ bankBranch: e.target.value });
+                        }}
+                    />
+                </Form.Item>
+                <Form.Item
+                    name="check"
+                    valuePropName="checked"
+                    rules={[
+                        {
+                            validator: (_, value) =>
+                                value
+                                    ? Promise.resolve()
+                                    : Promise.reject(new Error('Vui lòng xác nhận thông tin tài khoản ngân hàng')),
+                        },
+                    ]}
+                >
+                    <Checkbox>Tôi xác nhận thông tin tài khoản ngân hàng trên là đúng</Checkbox>
+                </Form.Item>
+                <Form.Item>
+                    <Button
+                        className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                        onClick={() => profile.block !== 1 && handleUpdate()}
+                        style={{ width: 'fit-content' }}
+                    >
+                        <b>Cập nhật</b>
+                    </Button>
+                </Form.Item>
+            </Form>
         </div>
     );
 };

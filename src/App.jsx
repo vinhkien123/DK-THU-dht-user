@@ -16,6 +16,7 @@ import { showToast } from './utils/showToast';
 import { useProfile } from './hooks/useProfile';
 import 'dayjs/locale/vi';
 import dayjs from 'dayjs';
+import { ConfigProvider } from 'antd';
 
 dayjs.locale('vi');
 
@@ -42,63 +43,97 @@ function App() {
 
     return (
         <>
-            <Router>
-                <ScrollToTop />
-                <div>
-                    <ToastContainer style={{ zIndex: 1000 }} />
-                    <Routes>
-                        {publicRoutes.map((route, index) => (
-                            <Route
-                                key={index}
-                                path={route.path}
-                                element={
-                                    (route.path === '/sign-in' || route.path === '/sign-up') && token !== null ? (
-                                        <Navigate to="/" replace />
-                                    ) : route.layout === null ? (
-                                        <Fragment>
-                                            <route.component />
-                                        </Fragment>
-                                    ) : (
-                                        <MainLayout>
-                                            <route.component />
-                                        </MainLayout>
-                                    )
-                                }
-                            />
-                        ))}
-                        {privateRoutes.map((route, index) => (
-                            <Route
-                                key={index}
-                                path={route.path}
-                                element={
-                                    token && token !== null ? (
-                                        route.layout === null ? (
+            <ConfigProvider
+                theme={{
+                    token: {
+                        colorPrimary: '#78ac2d',
+                        padding: '5px 10px',
+                    },
+                    components: {
+                        Input: {
+                            borderRadius: 0,
+                            // controlHeight: 40,
+                            controlHeight: 35,
+                            paddingInline: 10, // Padding trái phải
+                            borderColor: '#d9d9d9', // bình thường màu xám
+                            hoverBorderColor: '#d9d9d9',
+                        },
+                        DatePicker: {
+                            borderRadius: 0,
+                            controlHeight: 35,
+                            paddingInline: 10,
+                            borderColor: '#d9d9d9', // bình thường màu xám
+                            hoverBorderColor: '#d9d9d9', // Bỏ border khi hover
+                            // width: 1000,
+                        },
+                        Select: {
+                            borderRadius: 0,
+                            controlHeight: 35,
+                            paddingInline: 10,
+                            borderColor: '#d9d9d9', // bình thường màu xám
+                            hoverBorderColor: '#d9d9d9', // Bỏ border khi hover
+                        },
+                    },
+                }}
+            >
+                <Router>
+                    <ScrollToTop />
+                    <div>
+                        <ToastContainer style={{ zIndex: 1000 }} />
+                        <Routes>
+                            {publicRoutes.map((route, index) => (
+                                <Route
+                                    key={index}
+                                    path={route.path}
+                                    element={
+                                        (route.path === '/sign-in' || route.path === '/sign-up') && token !== null ? (
+                                            <Navigate to="/" replace />
+                                        ) : route.layout === null ? (
                                             <Fragment>
                                                 <route.component />
                                             </Fragment>
                                         ) : (
                                             <MainLayout>
-                                                {route.account ? (
-                                                    <AccountLayout>
-                                                        <route.component />
-                                                    </AccountLayout>
-                                                ) : (
-                                                    <route.component />
-                                                )}
+                                                <route.component />
                                             </MainLayout>
                                         )
-                                    ) : (
-                                        <Navigate to="/sign-in" replace />
-                                    )
-                                }
-                            />
-                        ))}
-                    </Routes>
-                    <ScrollTop />
-                    <RobotChat />
-                    <ContactButton />
-                </div>
-            </Router>
+                                    }
+                                />
+                            ))}
+                            {privateRoutes.map((route, index) => (
+                                <Route
+                                    key={index}
+                                    path={route.path}
+                                    element={
+                                        token && token !== null ? (
+                                            route.layout === null ? (
+                                                <Fragment>
+                                                    <route.component />
+                                                </Fragment>
+                                            ) : (
+                                                <MainLayout>
+                                                    {route.account ? (
+                                                        <AccountLayout>
+                                                            <route.component />
+                                                        </AccountLayout>
+                                                    ) : (
+                                                        <route.component />
+                                                    )}
+                                                </MainLayout>
+                                            )
+                                        ) : (
+                                            <Navigate to="/sign-in" replace />
+                                        )
+                                    }
+                                />
+                            ))}
+                        </Routes>
+                        <ScrollTop />
+                        <RobotChat />
+                        <ContactButton />
+                    </div>
+                </Router>
+            </ConfigProvider>
         </>
     );
 }
