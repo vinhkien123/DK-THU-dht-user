@@ -17,22 +17,24 @@ const DhtPoints = () => {
     const [info, setInfo] = useState();
     const { copy, handleCopy } = useCopy();
     const [status, setStatus] = useState({});
+    const point = Form.useWatch('point', form);
 
     useEffect(() => {
         const fetch = async () => {
-            if (profile) {
+            if (profile && form.getFieldValue('point')) {
                 const data = await depositBank();
+                // console.log(point, form.getFieldValue('point'), data.img);
                 setInfo({
                     ...data,
                     img: data.img
-                        .replace('AMOUNT', form.getFieldValue('point'))
+                        .replace('AMOUNT', Number(form.getFieldValue('point')))
                         .replace('CONTENT', `DHT${profile.phone}`)
                         .replace('CONTENT', data.accountName),
                 });
             }
         };
         fetch();
-    }, [form, profile]);
+    }, [point, profile, form]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
