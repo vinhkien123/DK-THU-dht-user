@@ -41,7 +41,7 @@ const EnergySavings = ({ profile }) => {
     return (
         <div>
             <div className="border-account-div">
-                <h5 className="mb-3 text-decoration-underline">KÍCH HOẠT NĂNG LƯỢNG HOÀN ĐIỂM TIẾT KIỆM</h5>
+                <h5 className="mb-3">KÍCH HOẠT NĂNG LƯỢNG HOÀN ĐIỂM TIẾT KIỆM</h5>
                 <Form
                     layout="vertical"
                     form={form}

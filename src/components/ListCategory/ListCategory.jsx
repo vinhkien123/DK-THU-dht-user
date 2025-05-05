@@ -26,41 +26,43 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     };
 
     return (
-        <div className="list-cate-div pb-5">
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <h5>{categoryName.toUpperCase()}</h5>
-                <div
-                    style={{
-                        cursor: 'pointer',
-                        margin: '5px 10px',
-                        gap: '5px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        whiteSpace: 'nowrap',
-                    }}
-                    onClick={handleAll}
-                >
-                    <span style={{ fontSize: '1.1rem' }}>Xem tất cả</span>
-                    <FontAwesomeIcon icon={faChevronRight} />
+        products?.total > 0 && (
+            <div className="list-cate-div pb-5">
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <h5>{categoryName.toUpperCase()}</h5>
+                    <div
+                        style={{
+                            cursor: 'pointer',
+                            margin: '5px 10px',
+                            gap: '5px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            whiteSpace: 'nowrap',
+                        }}
+                        onClick={handleAll}
+                    >
+                        <span style={{ fontSize: '1.1rem' }}>Xem tất cả</span>
+                        <FontAwesomeIcon icon={faChevronRight} />
+                    </div>
                 </div>
-            </div>
 
-            <div className="list-cate-row">
-                {/* <div style={{ flex: 1 }}>
+                <div className="list-cate-row">
+                    {/* <div style={{ flex: 1 }}>
                     <img src={images.skincare} alt="" style={{ height: 'auto', width: '100%' }} />
                 </div> */}
-                <div
-                    className="list-product"
-                    style={{ display: 'grid', gridTemplateColumns: `repeat(${number}, 1fr)` }}
-                >
-                    {products?.array.slice(0, number).map((item) => (
-                        <div key={item.id}>
-                            <ProductItem props={item} />
-                        </div>
-                    ))}
+                    <div
+                        className="list-product"
+                        style={{ display: 'grid', gridTemplateColumns: `repeat(${number}, 1fr)` }}
+                    >
+                        {products?.array.slice(0, number).map((item) => (
+                            <div key={item.id}>
+                                <ProductItem props={item} />
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
-        </div>
+        )
     );
 };
 

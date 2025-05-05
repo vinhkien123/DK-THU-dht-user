@@ -42,6 +42,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                     {
                         onSuccess: () => {
                             form.resetFields();
+                            setDivShow();
                         },
                     },
                 );
@@ -56,7 +57,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
 
     return (
         <div className="border-account-div">
-            <h5 className="mb-3 text-decoration-underline">{title}</h5>
+            <h5 className="mb-3">{title}</h5>
             <Form layout="vertical" form={form} className="d-flex flex-column gap-3">
                 <Form.Item
                     label={<b>Nhập số điểm</b>}
@@ -77,7 +78,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                         }}
                     />
                 </Form.Item>
-                <div>
+                <div className="d-flex flex-column gap-2">
                     <Form.Item
                         label={<b htmlFor="point">Chuyển điểm về</b>}
                         name="toWallet"

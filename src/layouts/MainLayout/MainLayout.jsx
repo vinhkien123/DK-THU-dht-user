@@ -6,6 +6,7 @@ import CategoryTree from '~/components/CategoryTree/CategoryTree';
 import { useLocation } from 'react-router-dom';
 import Signboard from '~/layouts/components/Signboard/Signboard';
 import { FilterItemProvider } from '~/contexts/FilterItemContext';
+import BottomNavbar from '../components/BottomNavbar/BottomNavbar';
 
 const MainLayout = ({ children }) => {
     const [show1, setShow1] = useState(false);
@@ -92,6 +93,9 @@ const MainLayout = ({ children }) => {
                 </div>
                 <Signboard />
                 <Footer />
+                <div className="display-navbar">
+                    <BottomNavbar />
+                </div>
             </div>
         </FilterItemProvider>
     );

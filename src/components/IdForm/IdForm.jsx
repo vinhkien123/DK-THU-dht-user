@@ -96,7 +96,7 @@ const IdForm = ({ profile }) => {
 
     return (
         <div className="border-account-div">
-            <h5 className="mb-3 text-decoration-underline">CẬP NHẬT KYC</h5>
+            <h5 className="mb-3">CẬP NHẬT KYC</h5>
             <Form form={form} layout="vertical" className="d-flex flex-column gap-3">
                 <Form.Item
                     label={<b>Số căn cước công dân</b>}

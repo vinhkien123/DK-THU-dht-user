@@ -1,5 +1,6 @@
 import Swal from 'sweetalert2';
 import axiosInstance from '~/apis/axiosConfig';
+import { removeAllCart } from '~/store/slices/CartSlices';
 import { processing } from '~/utils/processing';
 import { showToast } from '~/utils/showToast';
 import { successToast } from '~/utils/successToast';
@@ -63,12 +64,17 @@ export const checkCart = async (data) => {
     }
 };
 
-export const createOrder = async (data) => {
+export const createOrder = async (data, dispatch, navigate) => {
     try {
+        processing('Đang xử lý thanh toán...');
         const response = await axiosInstance.post(`/user/createOrder`, data);
+        Swal.close();
+        successToast('Đặt hàng thành công!');
+        dispatch(removeAllCart());
+        navigate('/account/orders');
         return response.data.data;
     } catch (error) {
-        // Swal.close();
+        Swal.close();
         showToast(error.response.data.message, 'error');
         console.log(error);
     }

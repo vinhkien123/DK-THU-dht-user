@@ -73,16 +73,16 @@ const Footer = () => {
                     </Link>
                 </div>
                 <div className="d-flex flex-column gap-2">
-                    <h5>Về Sakimart</h5>
+                    <h5>Về {infoConfig.shortName}</h5>
                     <Link to="" className="link-no-underline">
                         <p>Giới thiệu về {infoConfig.shortName}</p>
                     </Link>
                     <Link to="" className="link-no-underline">
                         <p>Liên hệ</p>
                     </Link>
-                    <div>
+                    {/* <div>
                         <img src={images.noti} style={{ height: '50px', width: 'auto' }} alt="" />
-                    </div>
+                    </div> */}
                 </div>
                 <div className="d-flex flex-column gap-2">
                     <h5>Kết nối với chúng tôi</h5>
@@ -103,7 +103,7 @@ const Footer = () => {
             <div className="footer-center grid wide">
                 <div>
                     <p>{infoConfig.name.toUpperCase()}</p>
-                    <p>Trên 16 năm Uy tín cung cấp Dịch vụ Bán hàng & Thu tiền tại nhà toàn quốc</p>
+                    {/* <p>Trên 16 năm Uy tín cung cấp Dịch vụ Bán hàng & Thu tiền tại nhà toàn quốc</p> */}
                 </div>
                 <div className="pay">
                     <p>Chấp nhận thanh toán</p>
@@ -126,8 +126,9 @@ const Footer = () => {
             <div className="footer-3">
                 <div className="grid wide">
                     <p>
-                        © {dayjs().year()} - Bản quyền thuộc về Công ty CP Tập đoàn SAKI | Mã số DN:{' '}
-                        {infoConfig.enterpriseCode} do {infoConfig.placeOfIssue} cấp
+                        © {dayjs().year()} - Bản quyền thuộc về {infoConfig.name}
+                        {/* | Mã số DN: {infoConfig.enterpriseCode}{' '}
+                        do {infoConfig.placeOfIssue} cấp */}
                     </p>
                     <p>Trụ sở chính: {infoConfig.headquarters}</p>
                 </div>

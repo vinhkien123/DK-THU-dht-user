@@ -1,45 +1,55 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { useGetAll } from '~/hooks/useGetAll';
 import { Link } from 'react-router-dom';
 import Loading from '../Loading/Loading';
+import 'swiper/css';
 
 const FeaturedCategories = ({ title }) => {
     const [clicked, setClicked] = useState(false);
-
     const handleMore = () => {
         setClicked(true);
     };
+    const [width, setWidth] = useState(0);
 
     const { data: categories, isLoading } = useGetAll();
 
-    // if (isLoading) {
-    //    return <Loading />;
-    // }
+    const divRef = useCallback((node) => {
+        if (node) {
+            const width = node.getBoundingClientRect().width;
+            setWidth(width);
+        }
+    }, []);
 
     const visibleList = clicked ? categories : categories?.slice(0, 10);
 
     return isLoading ? (
         <Loading />
     ) : (
-        <div className="fetucate">
-            {/* <h5>Danh mục nổi bật</h5> */}
+        <div className="fetucate" ref={divRef}>
             {title}
-            <div className="fetucate-list">
-                {visibleList.map((item) => (
-                    <Link key={item.id} to={`/shop/${item.slug}/${item.id}`} className="link-no-underline">
-                        <div className="d-flex justify-content-center align-items-center">
-                            <div className="fetucate-item">
-                                <img src={`${API_CONFIG.IMAGE_URL}/${item.img}`} alt="" className="img" />
-                                <p className="text-center mt-2" style={{ fontWeight: 500 }}>
-                                    {item.name}
-                                </p>
+            <div className="fetucate-div">
+                <div className="fetucate-list" style={{ width: `${width !== 0 ? width - 20 : 0}px` }}>
+                    {visibleList.map((item) => (
+                        <Link to={`/shop/${item.slug}/${item.id}`} className="link-no-underline">
+                            {/* <div className="d-flex justify-content-center align-items-center"> */}
+                            <div className="fetucate-item" title={item.name}>
+                                <div className="img-div">
+                                    <img src={`${API_CONFIG.IMAGE_URL}/${item.img}`} alt="" className="img" />
+                                </div>
+                                <div className="title-p">
+                                    <p className="text-center mt-1" style={{ fontWeight: 500 }}>
+                                        {item.name}
+                                    </p>
+                                </div>
                             </div>
-                        </div>
-                    </Link>
-                ))}
+                            {/* </div> */}
+                        </Link>
+                    ))}
+                    {/* <div className="light"></div> */}
+                </div>
             </div>
             {categories.length > 10 && (
                 <div className="see-more" onClick={handleMore}>

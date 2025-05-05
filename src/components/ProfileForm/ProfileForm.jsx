@@ -103,7 +103,7 @@ const ProfileForm = ({ profile }) => {
 
     return (
         <div className="border-account-div">
-            <h5 className="mb-3 text-decoration-underline">CẬP NHẬT THÔNG TIN CÁ NHÂN</h5>
+            <h5 className="mb-3">CẬP NHẬT THÔNG TIN CÁ NHÂN</h5>
             <Form form={form} layout="vertical" className="d-flex flex-column gap-3" rules={[{ required: true }]}>
                 <Form.Item
                     label={<b>Họ và tên</b>}

@@ -10,12 +10,8 @@ import { API_CONFIG } from '~/configs/apiConfig';
 import { dataAddress } from '~/data';
 import { useProfile } from '~/hooks/useProfile';
 import { createOrder } from '~/services/UserServices';
-import { removeAllCart } from '~/store/slices/CartSlices';
 import { currencyFormat } from '~/utils/currencyFormat';
 import { justNumbers } from '~/utils/justNumbers';
-import { processing } from '~/utils/processing';
-import { showToast } from '~/utils/showToast';
-import { successToast } from '~/utils/successToast';
 
 const PayPage = () => {
     // const user = useSelector((state) => state.auth.user);
@@ -75,7 +71,7 @@ const PayPage = () => {
     }, [profile, form]);
 
     const handlePay = async () => {
-        processing('Đang xử lý thanh toán...');
+        // processing('Đang xử lý thanh toán...');
         const valid = await form.validateFields();
         const data = {
             cart: cartItems.map((item) => {
@@ -88,14 +84,7 @@ const PayPage = () => {
             info: valid,
             walletName,
         };
-        const result = await createOrder(data);
-        if (result) {
-            successToast('Đặt hàng thành công!');
-            dispatch(removeAllCart());
-            navigate('/account/orders');
-        } else {
-            Swal.close();
-        }
+        await createOrder(data, dispatch, navigate);
     };
 
     return (

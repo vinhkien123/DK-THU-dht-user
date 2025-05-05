@@ -32,7 +32,12 @@ const TransactionHistory = () => {
     if (isLoading) {
         return <Loading />;
     }
-    // console.log(TransactionHistory[0]?.bank);
+
+    const totalAmount = TransactionHistory?.array.reduce(
+        (total, item) => total + item.amount,
+        // (total, item) => total + (item.status === 'success' ? item.amount : 0),
+        0,
+    );
 
     return (
         <div className="wallet-history-div motion">
@@ -50,8 +55,8 @@ const TransactionHistory = () => {
                             setPage(1);
                         }}
                     >
-                        <Select.Option value="withdraw">Lịch sử rút tiền</Select.Option>
                         <Select.Option value="deposit">Lịch sử nạp tiền</Select.Option>
+                        <Select.Option value="withdraw">Lịch sử rút tiền</Select.Option>
                         <Select.Option value="cashback">Lịch sử kích hoạt hoàn tiền tiết kiệm</Select.Option>
                     </Select>
                 </div>
@@ -135,6 +140,12 @@ const TransactionHistory = () => {
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    <tr>
+                                        <td colSpan={5} className="text-start">
+                                            Tổng tiền đã rút:{' '}
+                                            <b style={{ fontSize: '1.2rem' }}>{currencyFormat(totalAmount)}</b>
+                                        </td>
+                                    </tr>
                                     {TransactionHistory?.array.map((item) => (
                                         <tr key={item.id}>
                                             <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>

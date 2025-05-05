@@ -16,38 +16,51 @@ const Header = () => {
         <div style={{ zIndex: 11 }}>
             <div style={{ backgroundColor: 'var(--primary)', width: '100%' }}>
                 <div className="header grid wide">
-                    <Link to={'/'}>
-                        <img src={logo} alt="" />
-                    </Link>
-                    <Search />
-                    <Navbar />
+                    <div className="header-logo">
+                        <Link to={'/'}>
+                            <img src={logo} alt="" />
+                        </Link>
+                    </div>
+                    <div className="d-flex align-items-center gap-5" style={{ width: '100%' }}>
+                        <div className="header-search">
+                            <Search />
+                        </div>
+                        <div className="header-nav">
+                            <Navbar />
+                        </div>
+                    </div>
                 </div>
             </div>
             <div className="header-small">
                 <div style={{ backgroundColor: 'var(--primary)' }}>
                     <div className="grid wide">
                         <div className="header-small-above">
-                            <BsList
-                                size={30}
-                                color="white"
-                                className="icon-list"
-                                onClick={() => setShow((pre) => !pre)}
-                                style={{ cursor: 'pointer' }}
-                            />
                             <div className="img-div">
                                 <Link to={'/'}>
                                     <img src={logo} alt="" />
                                 </Link>
                             </div>
-                            <div className="nav">
-                                <Navbar />
+                            <div style={{flex: 1}}>
+                                <Search />
+                            </div>
+                            <div className="d-flex align-items-center gap-3">
+                                <div className="nav">
+                                    <Navbar />
+                                </div>
+                                <BsList
+                                    size={30}
+                                    color="white"
+                                    className="icon-list"
+                                    onClick={() => setShow((pre) => !pre)}
+                                    style={{ cursor: 'pointer' }}
+                                />
                             </div>
                         </div>
                     </div>
                 </div>
-                <div className="search-div grid wide">
+                {/* <div className="search-div grid wide">
                     <Search />
-                </div>
+                </div> */}
                 {isLoading ? (
                     <Loading />
                 ) : (

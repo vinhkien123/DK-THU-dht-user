@@ -45,7 +45,7 @@ const DhtPoints = () => {
 
     return (
         <div className="border-account-div">
-            <h5 className="mb-3 text-decoration-underline">NẠP ĐIỂM DHT</h5>
+            <h5 className="mb-3">NẠP ĐIỂM DHT</h5>
             {change && info ? (
                 <div>
                     <h4>Xác nhận nạp</h4>

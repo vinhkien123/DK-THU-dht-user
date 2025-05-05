@@ -57,6 +57,8 @@ const WalletHistory = () => {
                         <Select.Option value="wallet_shopping">Ví mua hàng</Select.Option>
                         <Select.Option value="pendingCommission">Hoa hồng chưa nhận</Select.Option>
                         <Select.Option value="revenue">Doanh số hệ thống</Select.Option>
+                        <Select.Option value="revenueTeam">Doanh số đội nhóm</Select.Option>
+                        <Select.Option value="revenuePersonal">Doanh số cá nhân</Select.Option>
                     </Select>
                 </div>
             </div>

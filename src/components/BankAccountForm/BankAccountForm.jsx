@@ -57,7 +57,7 @@ const BankAccountForm = ({ profile }) => {
 
     return (
         <div className="border-account-div" id="bank-info">
-            <h5 className="mb-3 text-decoration-underline">CẬP NHẬT TÀI KHOẢN NGÂN HÀNG</h5>
+            <h5 className="mb-3">CẬP NHẬT TÀI KHOẢN NGÂN HÀNG</h5>
             <Form form={form} layout="vertical" className="d-flex flex-column gap-3">
                 <Form.Item
                     label={<b>Ngân hàng</b>}

@@ -46,6 +46,7 @@ const Navbar = () => {
                     onMouseEnter={() => handleShow('help')}
                     onMouseLeave={() => handleClose()}
                     style={{ position: 'relative' }}
+                    className="nav-hidden"
                 >
                     <FontAwesomeIcon icon={faCircleQuestion} size="xl" className="icon-nav" />
                     <b className="mb-0 mx-2 text-white">Hỗ trợ</b>
@@ -63,6 +64,7 @@ const Navbar = () => {
                     onMouseEnter={() => handleShow('hotline')}
                     onMouseLeave={() => handleClose()}
                     style={{ position: 'relative' }}
+                    className="nav-hidden"
                 >
                     <FontAwesomeIcon icon={faPhone} size="xl" className="icon-nav" />
                     <b className="mb-0 mx-2 text-white">Hotline</b>
@@ -80,6 +82,7 @@ const Navbar = () => {
                     onMouseEnter={() => profile && handleShow('account')}
                     onMouseLeave={() => profile && handleClose()}
                     style={profile ? { position: 'relative' } : undefined}
+                    className="nav-hidden"
                 >
                     <div onClick={() => !profile && handleLogin()} className="link-no-underline">
                         <div className="d-flex align-items-center">

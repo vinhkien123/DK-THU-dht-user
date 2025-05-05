@@ -3,7 +3,7 @@ import React from 'react';
 const UnCommissionPoints = () => {
     return (
         <div className="border-account-div">
-            <h5 className="mb-3 text-decoration-underline">CHUYỂN ĐIỂM VÍ HOA HỒNG CHƯA NHẬN</h5>
+            <h5 className="mb-3">CHUYỂN ĐIỂM VÍ HOA HỒNG CHƯA NHẬN</h5>
             <form className="d-flex flex-column gap-3">
                 <div className="input-item-column">
                     <label htmlFor="uncom1">

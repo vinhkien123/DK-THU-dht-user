@@ -6,7 +6,7 @@ export const useResize = () => {
     useEffect(() => {
         const handleResize = () => {
             let width = document.documentElement.offsetWidth;
-            console.log(width);
+            // console.log(width);
             setWidthDiv(width);
         };
 

@@ -62,7 +62,7 @@ const EditAccountPage = () => {
         <div className="edit-account-div motion">
             <div className="edit-account-1">
                 <div className="border-account-div">
-                    <h5 className="mb-3 text-decoration-underline">CẬP NHẬT ẢNH ĐẠI DIỆN</h5>
+                    <h5 className="mb-3">CẬP NHẬT ẢNH ĐẠI DIỆN</h5>
                     <Form form={form} className="img-div">
                         <Form.Item name="avatar" rules={[{ required: true, message: 'Vui lòng chọn ảnh đại diện' }]}>
                             <Upload

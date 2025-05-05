@@ -63,7 +63,7 @@ const SystemPoints = ({ profile }) => {
 
     return (
         <div className="border-account-div">
-            <h5 className="mb-3 text-decoration-underline">CHUYỂN ĐIỂM HỆ THỐNG</h5>
+            <h5 className="mb-3">CHUYỂN ĐIỂM HỆ THỐNG</h5>
             <Form layout="vertical" form={form} className="d-flex flex-column gap-3">
                 <Form.Item
                     label={<b>Tài khoản nhận</b>}

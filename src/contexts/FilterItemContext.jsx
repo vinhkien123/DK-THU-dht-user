@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { sortItem } from '~/constants';
 
 // 1. Tạo Context
 const FilterItemContext = createContext();
@@ -7,12 +8,13 @@ const FilterItemContext = createContext();
 // 2. Tạo Provider
 export const FilterItemProvider = ({ children }) => {
     const location = useLocation();
-    const [sort, setSort] = useState();
+    const [sort, setSort] = useState(sortItem[0].value);
     const [select, setSelect] = useState();
     const [price, setPrice] = useState({
         fromPrice: '',
         toPrice: '',
     });
+    // console.log(location);
 
     const handleSort = (value) => {
         setSort(value);
@@ -28,8 +30,11 @@ export const FilterItemProvider = ({ children }) => {
 
     useEffect(() => {
         return () => {
-            setPrice({ fromPrice: '', toPrice: '' });
-            setSelect(false);
+            if (!location.pathname.startsWith('/shop')) {
+                setPrice({ fromPrice: '', toPrice: '' });
+                setSelect();
+                setSort(sortItem[0].value);
+            }
         };
     }, [location.pathname]);
 

@@ -20,7 +20,7 @@ const SortItem = ({ onclose }) => {
                 <Form form={form}>
                     <Form.Item name="sort">
                         <Select
-                            defaultValue={sortItem[0].value}
+                            // defaultValue={sortItem[0].value}
                             style={{ width: '260px' }}
                             onChange={(e) => {
                                 form.setFieldsValue({ sort: e });

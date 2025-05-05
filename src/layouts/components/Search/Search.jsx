@@ -24,6 +24,7 @@ const Search = () => {
             />
             <button type="submit" className="button-search">
                 <p>Tìm kiếm</p>
+                <FontAwesomeIcon icon={faMagnifyingGlass} color="gray" className="icon-search-end" />
             </button>
         </form>
     );
