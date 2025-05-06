@@ -612,6 +612,7 @@ div {
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
         gap: 10px;
         justify-content: center;
+        padding-block: 5px;
 
         // .swiper {
         //     padding: 10px 5px;
@@ -727,13 +728,15 @@ div {
                 position: absolute;
                 height: 150px;
                 width: 30px;
-                background: #ffffff;
+                // background: #000000;
                 background: linear-gradient(
-                    127deg,
-                    rgba(255, 255, 255, 0) 0%,
-                    rgba(255, 255, 255, 0.54) 50%,
-                    rgba(255, 255, 255, 1) 100%
+                    90deg,
+                    rgba(255, 255, 255, 0.2) 0%,
+                    rgba(255, 255, 255, 0.5) 35%,
+                    rgba(255, 255, 255, 0.9) 100%
                 );
+                box-shadow: -4px 0px 10px rgba(255, 255, 255, 0.1);
+
                 right: 0;
             }
         }
@@ -1181,9 +1184,13 @@ div {
         // max-width: 20px;
         border: 1px solid rgb(201, 201, 201);
         height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
         input {
             border: none;
+            background-color: transparent;
 
             &:focus {
                 outline: none !important;
@@ -1197,7 +1204,7 @@ div {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    margin-top: 20px;
+    // margin-top: 20px;
     // width: 100%;
 
     .button {
@@ -1211,20 +1218,18 @@ div {
         font-size: 1.3rem;
         // gap: 20px;
         width: 100%;
-        min-width: 150px;
+        min-width: 200px;
         min-height: 50px;
         cursor: pointer;
 
         &:hover {
             opacity: 0.9;
         }
-
-        @media (min-width: 740px) and (max-width: 1023px) {
-            .icon-button {
-                display: none;
-            }
-        }
     }
+
+    // .cart-button {
+    //     background-color: ;
+    // }
 
     .buy-button {
         background: linear-gradient(20deg, #ff7e5f, #d33838);
@@ -1232,7 +1237,32 @@ div {
 
     .chat-button {
         background: linear-gradient(20deg, rgb(104, 174, 12), rgb(66, 117, 0));
-        background-color: rgb(66, 117, 0);
+        // background-color: rgb(66, 117, 0);
+    }
+}
+
+@media (min-width: 740px) and (max-width: 1023px) {
+    .sticky-div {
+        flex-direction: column;
+
+        .row-button-div {
+            .button {
+                .icon-button {
+                    display: none;
+                }
+            }
+        }
+
+        .sticky-flex {
+            display: none;
+        }
+        // .div-counter-button {
+        //     display: none !important;
+        // }
+
+        // .name-sticky {
+        //     display: none;
+        // }
     }
 }
 
@@ -1777,7 +1807,7 @@ div {
         //     rgba(217, 255, 165, 0.31) 78%,
         //     rgba(240, 255, 219, 0.1) 100%
         // );
-        height: fit-content;
+        height: fit-content !important;
         max-width: 450px;
         border-radius: 5px;
         width: 100%;
@@ -1812,7 +1842,7 @@ div {
         // }
 
         .input-login-decor {
-            border: 0.1px solid var(--primary);
+            // border: 0.1px solid var(--primary);
             padding: 9px 15px;
             // outline: none;
             width: 100%;
@@ -1825,6 +1855,36 @@ div {
             flex-direction: column;
             gap: 20px;
             width: 100%;
+
+            .forget-color-default {
+                cursor: pointer;
+
+                &.forget-color {
+                    color: var(--primary);
+                }
+
+                &:hover {
+                    color: var(--primary);
+                }
+            }
+        }
+
+        .forget {
+            padding-top: 10px;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            // position: absolute;
+
+            // clip-path: inset(0 0 100% 0);
+            transition: max-height 0.5s ease, opacity 0.5s ease;
+
+            &.show-forget {
+                opacity: 1;
+                overflow: visible;
+                // clip-path: inset(0 0 0 0);
+                max-height: 300px;
+            }
         }
 
         .pass-link {
@@ -2864,7 +2924,7 @@ div {
     left: 0;
     right: 0;
     background-color: white;
-    padding: 20px 10px;
+    padding: 5px 10px;
     box-shadow: 0px -1px 4px rgba(0, 0, 0, 0.5);
     overflow: hidden;
     opacity: 0;
@@ -2882,6 +2942,13 @@ div {
         .sticky-flex {
             display: flex;
             gap: 10px;
+
+            .div-counter-button {
+                font-size: 1.2rem;
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
         }
     }
 
@@ -2906,7 +2973,7 @@ div {
         visibility: visible;
     }
 
-    @media (max-width: 739px) {
+    @media (max-width: 1023px) {
         bottom: 60px;
     }
 }
@@ -3902,6 +3969,8 @@ div {
     box-shadow: 0px -1px 3px rgba(0, 0, 0, 0.3);
 
     .bottom-navbar-in {
+        left: 50%;
+        transform: translateX(-50%);
         display: flex;
         height: 100%;
         justify-content: space-between;

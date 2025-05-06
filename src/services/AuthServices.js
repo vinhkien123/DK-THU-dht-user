@@ -1,5 +1,7 @@
+import Swal from 'sweetalert2';
 import axiosInstance from '~/apis/axiosConfig';
 import { loginToken } from '~/store/slices/authSlices';
+import { processing } from '~/utils/processing';
 import { showToast } from '~/utils/showToast';
 import { successToast } from '~/utils/successToast';
 
@@ -25,10 +27,45 @@ export const login = async (user, dispatch, navigate) => {
     }
 };
 
+export const requestResetPassword = async (data) => {
+    try {
+        processing('Đang xử lý...');
+        await axiosInstance.post(`/user/requestResetPassword`, data);
+        Swal.close();
+        Swal.fire({
+            title: 'Gửi yêu cầu thành công! Hãy kiểm tra lại trong email của bạn!',
+            icon: 'success',
+            draggable: true,
+            // confirmButtonText:'Đồng ý'
+        });
+        // successToast('Gửi yêu cầu thành công! Hãy kiểm tra lại trong email của bạn!');
+        // return response.data.data;
+    } catch (error) {
+        Swal.close();
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const updatePassword = async (data, navigate) => {
+    try {
+        processing('Đang xử lý...');
+        await axiosInstance.post(`/user/updatePassword`, data);
+        Swal.close();
+        successToast('Đặt mật khẩu thành công!');
+        navigate('/sign-in');
+        // return response.data.data;
+        // form.resetFields();
+    } catch (error) {
+        Swal.close();
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
 export const profile = async () => {
     try {
         // await new Promise((resolve) => setTimeout(resolve, 7000));
-
         const response = await axiosInstance.get(`/user/profile`);
         return response.data.data;
     } catch (error) {

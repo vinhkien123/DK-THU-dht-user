@@ -13,6 +13,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/grid';
 import 'swiper/css/pagination';
+import 'antd/dist/reset.css';
 
 const queryClient = new QueryClient();
 

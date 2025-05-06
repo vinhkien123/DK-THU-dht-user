@@ -10,6 +10,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
     const [divShow, setDivShow] = useState(false);
     const [form] = Form.useForm();
     const [status, setStatus] = useState({});
+    const [block, setBlock] = useState(false);
 
     const queryClient = useQueryClient();
 
@@ -20,6 +21,14 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
             setDivShow(false);
         } else {
             setDivShow(true);
+        }
+    };
+
+    const handlePoint = (value) => {
+        if (Number(value.replace(/\./g, '')) < 100000 || Number(value.replace(/\./g, '')) > 9990000) {
+            setBlock(true);
+        } else {
+            setBlock(false);
         }
     };
 
@@ -54,6 +63,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
             }
         }
     };
+    console.log(form.getFieldValue('amount'));
 
     return (
         <div className="border-account-div">
@@ -73,18 +83,35 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                         placeholder="Nhập số điểm"
                         name="amount"
                         onChange={(e) => {
+                            form.getFieldValue('toWallet') === 'bank_account' && handlePoint(e.target.value);
                             form.setFieldsValue({ amount: justNumbers(e.target.value) });
                             setStatus({});
                         }}
                     />
                 </Form.Item>
+
+                <p className={`div-show-transfer ${divShow ? 'show' : ''}`}>
+                    Giới hạn chuyển điểm về tài khoản ngân hàng: từ 100.000 điểm đến 9.990.000 điểm / giao dịch
+                </p>
                 <div className="d-flex flex-column gap-2">
                     <Form.Item
                         label={<b htmlFor="point">Chuyển điểm về</b>}
                         name="toWallet"
                         rules={[{ required: true, message: 'Vui lòng chọn ví' }]}
                     >
-                        <Select placeholder="Chọn ví" onChange={handleToWallet}>
+                        <Select
+                            placeholder="Chọn ví"
+                            onChange={(e) => {
+                                handleToWallet(e);
+                                e === 'bank_account'
+                                    ? form.getFieldValue('amount') < 100000 ||
+                                      form.getFieldValue('amount') > 9990000 ||
+                                      !form.getFieldValue('amount')
+                                        ? setBlock(true)
+                                        : setBlock(false)
+                                    : setBlock(false);
+                            }}
+                        >
                             {selectOptions.map((item) => (
                                 <Select.Option key={item.value} value={item.value}>
                                     {item.label}
@@ -137,12 +164,12 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                 </Form.Item>
                 <Form.Item>
                     <Button
-                        htmlType={profile.block === 1 ? 'button' : 'submit'}
-                        className={`button-update ${profile.block === 1 ? 'block' : ''}`}
+                        htmlType={profile.block === 1 || block ? 'button' : 'submit'}
+                        className={`button-update ${profile.block === 1 || block ? 'block' : ''}`}
                         style={{ width: 'fit-content' }}
                         onClick={(e) => {
                             e.preventDefault();
-                            profile?.block !== 1 && handleSubmit();
+                            (profile?.block !== 1 && !block) && handleSubmit();
                         }}
                     >
                         <b>Chuyển điểm</b>

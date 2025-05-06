@@ -17,7 +17,7 @@ const BottomNavbar = () => {
 
     return (
         <div className="bottom-navbar grid">
-            <div className="bottom-navbar-in">
+            <div className="bottom-navbar-in wide">
                 <div className={`select-div select-${select}`}></div>
                 <div className={`icon-div ${select === 1 ? 'select' : ''}`} onClick={() => setSelect(1)}>
                     <FaArrowsRotate className="icon" />

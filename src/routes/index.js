@@ -22,6 +22,7 @@ import NewPage from '~/pages/NewPage/NewPage';
 import SubCategoryPage from '~/pages/SubCategoryPage/SubCategoryPage';
 import SystemPage from '~/pages/SystemPage/SystemPage';
 import InstallmentConsultation from '~/pages/InstallmentConsultation/InstallmentConsultation';
+import ResetPasswordPage from '~/pages/ResetPasswordPage/ResetPasswordPage';
 
 const publicRoutes = [
     {
@@ -55,6 +56,10 @@ const publicRoutes = [
     {
         path: '/sign-up',
         component: RegisterPage,
+    },
+    {
+        path: '/reset-password',
+        component: ResetPasswordPage,
     },
     {
         path: '/warranty-center',

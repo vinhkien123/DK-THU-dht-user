@@ -10,11 +10,8 @@ const CategoryTree = ({ onMouseEnter, onMouseLeave, onClose }) => {
     const handleHover = useCallback((isHovering) => {
         setShowCate(isHovering);
     }, []);
-    console.log(sub);
 
-    const handleClick = (slug, id, subId) => {
-        console.log(subId);
-        
+    const handleClick = (slug, id, subId) => {        
         navigate(`/shop/${slug}/${id}/${subId}`);
     };
 

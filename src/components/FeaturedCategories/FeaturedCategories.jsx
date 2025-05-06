@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { API_CONFIG } from '~/configs/apiConfig';
@@ -9,6 +9,9 @@ import 'swiper/css';
 
 const FeaturedCategories = ({ title }) => {
     const [clicked, setClicked] = useState(false);
+    const listRef = useRef();
+    const [on, setOn] = useState(true);
+
     const handleMore = () => {
         setClicked(true);
     };
@@ -23,6 +26,25 @@ const FeaturedCategories = ({ title }) => {
         }
     }, []);
 
+    useEffect(() => {
+        const el = listRef.current;
+        if (!el) return;
+
+        const handleScroll = () => {
+            if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 1) {
+                setOn(false);
+            } else {
+                setOn(true);
+            }
+        };
+        // document.removeEventListener;
+        el.addEventListener('scroll', handleScroll);
+
+        return () => {
+            el.removeEventListener('scroll', handleScroll);
+        };
+    }, [width]);
+
     const visibleList = clicked ? categories : categories?.slice(0, 10);
 
     return isLoading ? (
@@ -31,7 +53,7 @@ const FeaturedCategories = ({ title }) => {
         <div className="fetucate" ref={divRef}>
             {title}
             <div className="fetucate-div">
-                <div className="fetucate-list" style={{ width: `${width !== 0 ? width - 20 : 0}px` }}>
+                <div ref={listRef} className="fetucate-list" style={{ width: `${width !== 0 ? width - 20 : 0}px` }}>
                     {visibleList.map((item) => (
                         <Link to={`/shop/${item.slug}/${item.id}`} className="link-no-underline">
                             {/* <div className="d-flex justify-content-center align-items-center"> */}
@@ -48,7 +70,7 @@ const FeaturedCategories = ({ title }) => {
                             {/* </div> */}
                         </Link>
                     ))}
-                    {/* <div className="light"></div> */}
+                    {on && <div className="light"></div>}
                 </div>
             </div>
             {categories.length > 10 && (

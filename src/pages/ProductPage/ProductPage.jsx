@@ -1,9 +1,11 @@
-import { faCreditCard, faHeadset } from '@fortawesome/free-solid-svg-icons';
+import { faCartShopping, faCreditCard, faHeadset } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useQuery } from '@tanstack/react-query';
+import { Modal } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import Swal from 'sweetalert2';
 import Comment from '~/components/Comment/Comment';
 import CounterButton from '~/components/CounterButton/CounterButton';
 import Loading from '~/components/Loading/Loading';
@@ -25,7 +27,28 @@ const ProductPage = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const viewedItems = useSelector((state) => state.viewed.viewedItems);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
+    const showModal = () => {
+        setIsModalOpen(true);
+    };
+
+    const handleOk = () => {
+        setIsModalOpen(false);
+        navigate('/checkout', {
+            state: {
+                id: product.id,
+                quantity: count,
+                price: product.discount_price ?? product.price,
+                img: parseImages(product.imgs)[0],
+                name: product.name,
+            },
+        });
+    };
+
+    const handleCancel = () => {
+        setIsModalOpen(false);
+    };
     const handleMinus = () => {
         count > 1 && setCount((pre) => pre - 1);
     };
@@ -67,15 +90,15 @@ const ProductPage = () => {
     });
 
     const handleBuy = () => {
-        navigate('/checkout', {
-            state: {
-                id: product.id,
-                quantity: count,
-                price: product.discount_price ?? product.price,
-                img: parseImages(product.imgs)[0],
-                name: product.name,
-            },
-        });
+        // navigate('/checkout', {
+        //     state: {
+        //         id: product.id,
+        //         quantity: count,
+        //         price: product.discount_price ?? product.price,
+        //         img: parseImages(product.imgs)[0],
+        //         name: product.name,
+        //     },
+        // });
     };
 
     return product !== null ? (
@@ -121,7 +144,7 @@ const ProductPage = () => {
             <div className={`sticky-product ${isVisible ? 'show' : ''}`}>
                 <div className="wide grid sticky-div">
                     <div className="sticky-flex">
-                        <div style={{ maxWidth: '300px' }}>
+                        <div style={{ maxWidth: '300px' }} className="name-sticky">
                             <h5 className="title-name">{product.name}</h5>
                             <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                                 <h5 style={{ color: 'rgb(247, 47, 47)' }}>
@@ -136,7 +159,7 @@ const ProductPage = () => {
                                 )}
                             </div>
                         </div>
-                        <div style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+                        <div className="div-counter-button">
                             <span>Chọn số lượng:</span>
                             <div>
                                 <CounterButton
@@ -149,6 +172,22 @@ const ProductPage = () => {
                         </div>
                     </div>
                     <div className="row-button-div" style={{ marginTop: 0 }}>
+                        <div className="chat-button button">
+                            <div className="icon-button">
+                                <FontAwesomeIcon icon={faCartShopping} size="lg" />
+                                <div
+                                    style={{
+                                        content: 'none',
+                                        height: '100%',
+                                        width: '1px',
+                                        backgroundColor: 'white',
+                                    }}
+                                ></div>
+                            </div>
+                            <div>
+                                <p className="text-center">Thêm giỏ hàng</p>
+                            </div>
+                        </div>
                         <div className="chat-button button">
                             <div className="icon-button">
                                 <FontAwesomeIcon icon={faHeadset} size="lg" />
@@ -165,7 +204,7 @@ const ProductPage = () => {
                                 <p className="text-center">Tư vấn</p>
                             </div>
                         </div>
-                        <div className="buy-button button" onClick={handleBuy}>
+                        <div className="buy-button button" onClick={showModal}>
                             <div className="icon-button">
                                 <FontAwesomeIcon icon={faCreditCard} />
                                 <div
@@ -184,6 +223,49 @@ const ProductPage = () => {
                     </div>
                 </div>
             </div>
+            <Modal
+                title={product.name}
+                okText='Mua ngay'
+                centered
+                open={isModalOpen}
+                width={400}
+                onOk={handleOk}
+                onCancel={handleCancel}
+                cancelText='Đóng'
+            >
+                <div>
+                    <div className="d-flex gap-3">
+                        <img
+                            src={`${API_CONFIG.IMAGE_URL}/${parseImages(product.imgs)[0]}`}
+                            style={{ height: '100px', width: '90px', objectFit: 'cover', borderRadius: '5px' }}
+                            alt=""
+                        />
+                        <div>
+                            <h5 style={{ color: 'rgb(247, 47, 47)' }}>
+                                {currencyFormat(
+                                    product.discount_price === null ? product.price : product.discount_price,
+                                )}
+                            </h5>
+                            {product.discount_price !== null && (
+                                <p style={{ textDecoration: 'line-through', fontSize: '1.1rem' }}>
+                                    {currencyFormat(product.price)}
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                    <div className="d-flex justify-content-between mt-4">
+                        <span>Chọn số lượng:</span>
+                        <div>
+                            <CounterButton
+                                count={count}
+                                onMinus={handleMinus}
+                                onPlus={handlePlus}
+                                onCount={(value) => handleCount(value)}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </Modal>
         </div>
     ) : (
         <Loading />

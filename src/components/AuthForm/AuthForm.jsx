@@ -1,19 +1,21 @@
 import { Button, Checkbox, Form, Input } from 'antd';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import images from '~/assets/images';
-import { login, register } from '~/services/AuthServices';
+import { login, register, requestResetPassword, updatePassword } from '~/services/AuthServices';
 // import { showToast } from '~/utils/showToast';
 
 const AuthForm = ({ mode }) => {
-    // const [isLogin, setIsLogin] = useState(mode === 'login');
-    const isLogin = mode === 'login';
+    // const isLogin = mode === 'login';
     const [form] = Form.useForm();
+    const [form2] = Form.useForm();
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const refCode = searchParams.get('refCode');
+    const [forget, setForget] = useState(false);
+    const token = searchParams.get('token');
 
     useEffect(() => {
         if (refCode) {
@@ -42,41 +44,87 @@ const AuthForm = ({ mode }) => {
         }
     };
 
+    const handleForget = async (e) => {
+        try {
+            const valid = await form2.validateFields();
+            e.preventDefault();
+            await requestResetPassword(valid);
+        } catch (error) {
+            console.error('Lỗi validate:', error);
+        }
+    };
+
+    const handleReset = async (e) => {
+        try {
+            const valid = await form.validateFields();
+            e.preventDefault();
+            await updatePassword({ ...valid, token }, navigate);
+        } catch (error) {
+            console.error('Lỗi validate:', error);
+        }
+    };
+
     return (
         <div>
             <div className="login-div motion">
                 <img src={images.dangnhap} alt="" />
                 <div className="login-frame">
-                    <p className="text-center title">{isLogin ? 'Đăng nhập' : 'Đăng ký'}</p>
+                    <p className="text-center title">
+                        {mode === 'login' ? 'Đăng nhập' : mode === 'register' ? 'Đăng ký' : 'Đặt lại mật khẩu'}
+                    </p>
                     <div className="bar-design">
                         <div className="bar-mini"></div>
                     </div>
-                    {isLogin ? (
-                        <Form form={form} className="input-div">
-                            <Form.Item name="account" rules={[{ required: true, message: 'Vui lòng nhập tài khoản' }]}>
-                                <Input className="input-login-decor" placeholder="Tài khoản" />
-                            </Form.Item>
-                            <Form.Item name="password" rules={[{ required: true, message: 'Vui lòng nhập mật khẩu' }]}>
-                                <Input.Password className="input-login-decor" placeholder="Mật khẩu" />
-                            </Form.Item>
-                            <div>
-                                <div className="pass-link">
-                                    <Link className="link-no-underline">Quên mật khẩu?</Link>
-                                </div>
-                                <Form.Item>
+                    {mode === 'login' ? (
+                        <>
+                            <Form form={form} className="input-div">
+                                <Form.Item
+                                    name="account"
+                                    rules={[{ required: true, message: 'Vui lòng nhập tài khoản' }]}
+                                >
+                                    <Input className="input-login-decor" placeholder="Tài khoản" />
+                                </Form.Item>
+                                <Form.Item
+                                    name="password"
+                                    rules={[{ required: true, message: 'Vui lòng nhập mật khẩu' }]}
+                                >
+                                    <Input.Password className="input-login-decor" placeholder="Mật khẩu" />
+                                </Form.Item>
+                                {/* <div> */}
+                                <Form.Item className="mt-3">
                                     <Button htmlType="submit" className="button-login" onClick={handleLogin}>
                                         <b>Đăng nhập</b>
                                     </Button>
                                 </Form.Item>
-                            </div>
-                            <p className="text-center mt-2">
-                                Bạn chưa có tài khoản?
-                                <Link to={'/sign-up'} className="ms-2 link-login">
-                                    Đăng ký
-                                </Link>
-                            </p>
-                        </Form>
-                    ) : (
+                                {/* </div> */}
+                                <div className="d-flex align-items-center justify-content-between">
+                                    <div
+                                        className={`forget-color-default ${forget ? 'forget-color' : ''}`}
+                                        onClick={() => setForget((pre) => !pre)}
+                                    >
+                                        <p>Quên mật khẩu?</p>
+                                    </div>
+                                    <p className="mt-2">
+                                        Bạn chưa có tài khoản?
+                                        <Link to={'/sign-up'} className="ms-2 link-login">
+                                            Đăng ký
+                                        </Link>
+                                    </p>
+                                </div>
+                            </Form>
+                            <Form form={form2} className={`input-div forget ${forget ? 'show-forget' : ''}`}>
+                                <p>Vui lòng nhập lại email của bạn để nhận được hướng dẫn lấy lại mật khẩu</p>
+                                <Form.Item name="email" rules={[{ required: true, message: 'Vui lòng nhập email' }]}>
+                                    <Input className="input-login-decor" placeholder="Email" />
+                                </Form.Item>
+                                <Form.Item className="mt-3">
+                                    <Button htmlType="submit" className="button-login" onClick={handleForget}>
+                                        <b>Lấy lại mật khẩu</b>
+                                    </Button>
+                                </Form.Item>
+                            </Form>
+                        </>
+                    ) : mode === 'register' ? (
                         <Form form={form} className="input-div">
                             <Form.Item name="name" rules={[{ required: true, message: 'Vui lòng nhập họ và tên' }]}>
                                 <Input className="input-login-decor" placeholder="Nhập họ và tên" />
@@ -102,6 +150,7 @@ const AuthForm = ({ mode }) => {
                             </Form.Item>
                             <Form.Item
                                 name="confirmPassword"
+                                dependencies={['password']}
                                 rules={[
                                     { required: true, message: 'Vui lòng nhập lại mật khẩu' },
                                     ({ getFieldValue }) => ({
@@ -148,6 +197,51 @@ const AuthForm = ({ mode }) => {
                                     Đăng nhập
                                 </Link>
                             </p>
+                        </Form>
+                    ) : (
+                        <Form form={form} className="input-div">
+                            <Form.Item
+                                name="password"
+                                rules={[{ required: true, message: 'Vui lòng nhập mật khẩu mới' }]}
+                            >
+                                <Input.Password className="input-login-decor" placeholder="Mật khẩu mới" />
+                            </Form.Item>
+                            <Form.Item
+                                name="confirm"
+                                dependencies={['password']}
+                                rules={[
+                                    { required: true, message: 'Vui lòng nhập lại mật khẩu' },
+                                    ({ getFieldValue }) => ({
+                                        validator(_, value) {
+                                            if (!value || getFieldValue('password') === value) {
+                                                return Promise.resolve();
+                                            }
+                                            return Promise.reject(new Error('Mật khẩu không khớp'));
+                                        },
+                                    }),
+                                ]}
+                            >
+                                <Input.Password className="input-login-decor" placeholder="Nhập lại mật khẩu" />
+                            </Form.Item>
+                            <Form.Item className="mt-3">
+                                <Button htmlType="submit" className="button-login" onClick={handleReset}>
+                                    <b>Cập nhật</b>
+                                </Button>
+                            </Form.Item>
+                            <div>
+                                <p className="mt-2 text-center">
+                                    Bạn đã có tài khoản?
+                                    <Link to={'/sign-in'} className="ms-2 link-login">
+                                        Đăng nhập
+                                    </Link>
+                                </p>
+                                <p className="mt-2 text-center">
+                                    Bạn chưa có tài khoản?
+                                    <Link to={'/sign-up'} className="ms-2 link-login">
+                                        Đăng ký
+                                    </Link>
+                                </p>
+                            </div>
                         </Form>
                     )}
                 </div>

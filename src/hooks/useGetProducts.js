@@ -31,7 +31,6 @@ export const useGetProducts = ({ limit, page, sort, fromPrice, toPrice, id, idSu
         suspense: true,
         // enabled: toPrice !== 0,
     });
-    console.log(fromPrice, toPrice);
 
     return { products, isLoading, isFetching };
 };
