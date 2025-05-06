@@ -25,7 +25,7 @@ const WalletHistory = () => {
         queryKey: ['walletHistory', wallet, limit, page],
         queryFn: () => balanceChangeHistory(wallet, limit, page),
         keepPreviousData: true,
-        staleTime: 5 * 60 * 1000,
+        // staleTime: 5 * 60 * 1000,
         suspense: true,
     });
 

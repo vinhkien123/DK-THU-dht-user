@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import logo from '../../../assets/images/logo.jpeg';
 import Search from '../Search/Search';
 import Navbar from '../Navbar/Navbar';
 import { BsList } from 'react-icons/bs';
@@ -7,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { useGetAll } from '~/hooks/useGetAll';
 import OffcanvasPanel from '../OffcanvasPanel/OffcanvasPanel';
 import Loading from '~/components/Loading/Loading';
+import images from '~/assets/images';
 
 const Header = () => {
     const [show, setShow] = useState(false);
@@ -18,7 +18,7 @@ const Header = () => {
                 <div className="header grid wide">
                     <div className="header-logo">
                         <Link to={'/'}>
-                            <img src={logo} alt="" />
+                            <img src={images.logo} alt="" />
                         </Link>
                     </div>
                     <div className="d-flex align-items-center gap-5" style={{ width: '100%' }}>
@@ -37,10 +37,10 @@ const Header = () => {
                         <div className="header-small-above">
                             <div className="img-div">
                                 <Link to={'/'}>
-                                    <img src={logo} alt="" />
+                                    <img src={images.logo} alt="" />
                                 </Link>
                             </div>
-                            <div style={{flex: 1}}>
+                            <div style={{ flex: 1 }}>
                                 <Search />
                             </div>
                             <div className="d-flex align-items-center gap-3">

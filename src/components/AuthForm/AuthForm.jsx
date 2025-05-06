@@ -228,20 +228,6 @@ const AuthForm = ({ mode }) => {
                                     <b>Cập nhật</b>
                                 </Button>
                             </Form.Item>
-                            <div>
-                                <p className="mt-2 text-center">
-                                    Bạn đã có tài khoản?
-                                    <Link to={'/sign-in'} className="ms-2 link-login">
-                                        Đăng nhập
-                                    </Link>
-                                </p>
-                                <p className="mt-2 text-center">
-                                    Bạn chưa có tài khoản?
-                                    <Link to={'/sign-up'} className="ms-2 link-login">
-                                        Đăng ký
-                                    </Link>
-                                </p>
-                            </div>
                         </Form>
                     )}
                 </div>

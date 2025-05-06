@@ -58,7 +58,7 @@ const HomePage = () => {
                         }}
                     >
                         <div style={{ display: 'flex', gap: 5 }}>
-                            <div style={{ flex: '3' }}>
+                            <div style={{ flex: '3', width: '75%' }}>
                                 {banners && <Slide banners={banners.homepageArrayBanner} />}
                             </div>
 

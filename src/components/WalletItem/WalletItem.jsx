@@ -2,7 +2,7 @@ import React from 'react';
 import { FaStar } from 'react-icons/fa';
 import { numberWithDots } from '~/utils/numberWithDots';
 
-const WalletItem = ({ img, point, name, levelOld, levelNew, animation, id }) => {
+const WalletItem = ({ img, point, name, levelOld, levelNew, id }) => {
     let array = [];
 
     for (let index = 1; index <= (levelNew ? levelNew : levelOld); index++) {
@@ -23,7 +23,7 @@ const WalletItem = ({ img, point, name, levelOld, levelNew, animation, id }) => 
                         {array.map((item) => (
                             <FaStar
                                 key={item}
-                                className={`star ${item === levelNew && (animation ? 'star-hidden' : 'ok')}`}
+                                // className={`star ${item === levelNew && (animation ? 'star-hidden' : 'ok')}`}
                                 color="#4f7f12"
                                 // size={18}
                             />

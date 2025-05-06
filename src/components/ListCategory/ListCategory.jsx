@@ -52,7 +52,7 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
                 </div> */}
                     <div
                         className="list-product"
-                        style={{ display: 'grid', gridTemplateColumns: `repeat(${number}, 1fr)` }}
+                        style={{ display: 'grid', gridTemplateColumns: `repeat(${number}, 1fr)`, gap: '10px' }}
                     >
                         {products?.array.slice(0, number).map((item) => (
                             <div key={item.id}>

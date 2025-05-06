@@ -5,6 +5,7 @@ import Loading from '~/components/Loading/Loading';
 import { useProfile } from '~/hooks/useProfile';
 import { downline } from '~/services/UserServices';
 import { CiCircleChevDown } from 'react-icons/ci';
+import TableDirect from '~/layouts/components/TableDirect/TableDirect';
 
 const SystemPage = () => {
     const { data: profile } = useProfile();
@@ -76,6 +77,8 @@ const SystemPage = () => {
         <div ref={divRef} className="system-div motion">
             <h5>Hệ thống</h5>
             <hr />
+            <TableDirect profile={profile} numberSys={listKey.length} />
+            <hr className="my-4" />
             <div className="system-scroll" style={{ width: `${width !== 0 ? width : 0}px` }}>
                 {treeData.length > 0 && (
                     <Tree
@@ -99,11 +102,7 @@ const SystemPage = () => {
                     />
                 )}
             </div>
-            {/* {width !== 0 && (
-            )} */}
         </div>
-        // <Suspense fallback={<Loading />}>
-        // </Suspense>
     );
 };
 

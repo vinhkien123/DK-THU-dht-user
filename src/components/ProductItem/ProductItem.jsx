@@ -39,16 +39,16 @@ const ProductItem = ({ props }) => {
                     <b>-{updateDiscount(props.price, props.discount_price)}%</b>
                 </div>
             )}
-            <b className="mt-2" style={{ fontSize: '0.8rem', color: 'var(--primary)' }}>
+            <b className="mt-2" style={{ fontSize: '0.9rem', color: 'var(--primary)' }}>
                 {props.category_name.toUpperCase()}
             </b>
-            <div style={{ flex: 1 }} className="name-product">
+            <div style={{ flex: 1, fontSize: '1.1rem' }} className="name-product">
                 <p>{props.name}</p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', marginTop: '10px', justifyContent: 'space-between' }}>
-                <b className="price">
+            <div style={{ display: 'flex', alignItems: 'center', marginTop: '10px', justifyContent: 'center', gap: '20px' }}>
+                <p className="price" style={{fontSize: '1.1rem'}}>
                     {currencyFormat(props.discount_price === null ? props.price : props.discount_price)}
-                </b>
+                </p>
                 {props.discount_price !== null && (
                     <span style={{ textDecoration: 'line-through' }}>{currencyFormat(props.price)}</span>
                 )}

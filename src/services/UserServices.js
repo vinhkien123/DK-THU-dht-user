@@ -207,3 +207,14 @@ export const downline = async () => {
         console.log(error);
     }
 };
+
+export const directF1 = async () => {
+    try {
+        // await new Promise((resolve) => setTimeout(resolve, 1000));
+        const response = await axiosInstance.get(`/user/directF1`);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};

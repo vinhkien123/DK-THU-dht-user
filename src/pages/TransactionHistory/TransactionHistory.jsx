@@ -8,6 +8,7 @@ import Limit from '~/components/Limit/Limit';
 import Loading from '~/components/Loading/Loading';
 import Pagination from '~/components/Pagination/Pagination';
 import { statusTransaction } from '~/constants';
+// import { useProfile } from '~/hooks/useProfile';
 import { historyData } from '~/services/UserServices';
 import { currencyFormat } from '~/utils/currencyFormat';
 
@@ -16,6 +17,7 @@ const TransactionHistory = () => {
     const [limit, setLimit] = useState(20);
     const [page, setPage] = useState(1);
     // const [data, setData] = useState([]);
+    // const {data: profile} = useProfile()
 
     const {
         data: TransactionHistory,
@@ -25,19 +27,13 @@ const TransactionHistory = () => {
         queryKey: ['transactionHistory', wallet, limit, page],
         queryFn: () => historyData(wallet, limit, page),
         keepPreviousData: true,
-        staleTime: 5 * 60 * 1000,
+        // staleTime: 5 * 60 * 1000,
         suspense: true,
     });
 
     if (isLoading) {
         return <Loading />;
     }
-
-    const totalAmount = TransactionHistory?.array.reduce(
-        (total, item) => total + item.amount,
-        // (total, item) => total + (item.status === 'success' ? item.amount : 0),
-        0,
-    );
 
     return (
         <div className="wallet-history-div motion">
@@ -135,15 +131,18 @@ const TransactionHistory = () => {
                                         <th>Thời gian</th>
                                         <th>Số tiền</th>
                                         <th>Phí</th>
+                                        <th>Thực lãnh</th>
                                         <th>Ngân hàng nhận</th>
                                         <th>Trạng thái</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td colSpan={5} className="text-start">
+                                        <td colSpan={6} className="text-start">
                                             Tổng tiền đã rút:{' '}
-                                            <b style={{ fontSize: '1.2rem' }}>{currencyFormat(totalAmount)}</b>
+                                            <b style={{ fontSize: '1.2rem' }}>
+                                                {currencyFormat(TransactionHistory?.totalWithdraw)}
+                                            </b>
                                         </td>
                                     </tr>
                                     {TransactionHistory?.array.map((item) => (
@@ -151,6 +150,7 @@ const TransactionHistory = () => {
                                             <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
                                             <td>{currencyFormat(item.amount)}</td>
                                             <td>{item.feePercent}%</td>
+                                            <td>{currencyFormat(item.amount * (1 - item.feePercent / 100))}</td>
                                             <td>
                                                 <div className="d-flex justify-content-center gap-2">
                                                     <img
@@ -177,6 +177,12 @@ const TransactionHistory = () => {
                                 </tbody>
                             </Table>
                             <div className="d-flex flex-column gap-3 motion">
+                                <p className="table-mobile">
+                                    Tổng tiền đã rút:{' '}
+                                    <b style={{ fontSize: '1.2rem' }}>
+                                        {currencyFormat(TransactionHistory?.totalWithdraw)}
+                                    </b>
+                                </p>
                                 {TransactionHistory?.array.map((item) => (
                                     <Table key={item.id} bordered className="align-middle table-mobile motion">
                                         <tbody>

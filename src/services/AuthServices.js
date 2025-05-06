@@ -33,10 +33,10 @@ export const requestResetPassword = async (data) => {
         await axiosInstance.post(`/user/requestResetPassword`, data);
         Swal.close();
         Swal.fire({
-            title: 'Gửi yêu cầu thành công! Hãy kiểm tra lại trong email của bạn!',
+            title: 'Gửi yêu cầu thành công. Hãy kiểm tra lại trong email của bạn!',
             icon: 'success',
             draggable: true,
-            // confirmButtonText:'Đồng ý'
+            confirmButtonText:'Đồng ý'
         });
         // successToast('Gửi yêu cầu thành công! Hãy kiểm tra lại trong email của bạn!');
         // return response.data.data;

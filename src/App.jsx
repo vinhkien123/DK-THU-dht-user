@@ -47,11 +47,11 @@ function App() {
                 theme={{
                     token: {
                         colorPrimary: '#78ac2d',
-                        padding: '5px 10px',
                     },
                     components: {
                         Input: {
                             borderRadius: 0,
+                            padding: '5px 10px',
                             // controlHeight: 40,
                             controlHeight: 35,
                             paddingInline: 10, // Padding trái phải
@@ -60,6 +60,7 @@ function App() {
                         },
                         DatePicker: {
                             borderRadius: 0,
+                            padding: '5px 10px',
                             controlHeight: 35,
                             paddingInline: 10,
                             borderColor: '#d9d9d9', // bình thường màu xám
@@ -68,6 +69,7 @@ function App() {
                         },
                         Select: {
                             borderRadius: 0,
+                            padding: '5px 10px',
                             controlHeight: 35,
                             paddingInline: 10,
                             borderColor: '#d9d9d9', // bình thường màu xám
@@ -86,7 +88,10 @@ function App() {
                                     key={index}
                                     path={route.path}
                                     element={
-                                        (route.path === '/sign-in' || route.path === '/sign-up') && token !== null ? (
+                                        (route.path === '/sign-in' ||
+                                            route.path === '/sign-up' ||
+                                            route.path === '/reset-password') &&
+                                        token !== null ? (
                                             <Navigate to="/" replace />
                                         ) : route.layout === null ? (
                                             <Fragment>

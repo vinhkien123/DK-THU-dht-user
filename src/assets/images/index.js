@@ -72,7 +72,7 @@ import cocoon2 from './cocoon2.png';
 import noproducts from './noproducts.png';
 import noproducts1 from './noproducts1.png';
 import roundLogo from './logo.png';
-import logo from './logo.jpeg';
+import logo from './logo-main.png';
 
 const images = {
     dht,

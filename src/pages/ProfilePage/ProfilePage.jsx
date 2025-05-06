@@ -32,7 +32,7 @@ const ProfilePage = () => {
     });
     const [show, setShow] = useState(true);
     const [firework, setFirework] = useState(false);
-    const [ani, setAni] = useState(false);
+    // const [ani, setAni] = useState(false);
 
     const { data: profile, refetch, isLoading } = useProfile();
 
@@ -67,18 +67,18 @@ const ProfilePage = () => {
     }, [profile]);
     console.log(info);
 
-    useEffect(() => {
-        if (ani) {
-            const el = document.getElementById('star');
-            if (el) {
-                el.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'nearest',
-                    inline: 'nearest',
-                });
-            }
-        }
-    });
+    // useEffect(() => {
+    //     if (ani) {
+    //         const el = document.getElementById('star');
+    //         if (el) {
+    //             el.scrollIntoView({
+    //                 behavior: 'smooth',
+    //                 block: 'nearest',
+    //                 inline: 'nearest',
+    //             });
+    //         }
+    //     }
+    // });
 
     useEffect(() => {
         if (firework) {
@@ -94,7 +94,7 @@ const ProfilePage = () => {
 
     const handleClose = async () => {
         setFirework(false);
-        setAni(true);
+        // setAni(true);
         await clearConfetti();
         refetch();
     };
@@ -142,7 +142,7 @@ const ProfilePage = () => {
                         name="Level"
                         levelOld={info.levelOld}
                         levelNew={info.levelNew}
-                        animation={ani}
+                        // animation={ani}
                     />
                     <WalletItem img={images.maxout} name="Max out" point={info.maxOut} />
                 </div>

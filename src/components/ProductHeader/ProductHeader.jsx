@@ -203,48 +203,50 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         {product.stock > 0 ? `Còn ${product.stock} sản phẩm có sẵn` : 'Hết hàng'}
                     </span>
                 </div> */}
-                <div
-                    className="mt-4 row-count"
-                    style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', justifyContent: 'space-between' }}
-                >
-                    <div className="d-flex align-items-center gap-2">
-                        <span>Chọn số lượng:</span>
-                        <div>
-                            <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} onCount={onCount} />
+                <div className='div-buy-product'>
+                    <div
+                        className="mt-4 row-count"
+                        style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', justifyContent: 'space-between' }}
+                    >
+                        <div className="d-flex align-items-center gap-2">
+                            <span>Chọn số lượng:</span>
+                            <div>
+                                <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} onCount={onCount} />
+                            </div>
+                        </div>
+                        <div className="add-cart-button" onClick={handleAddCart}>
+                            <FontAwesomeIcon icon={faCartShopping} size="lg" color="rgb(17, 166, 189)" />
+                            <p>Thêm vào giỏ</p>
                         </div>
                     </div>
-                    <div className="add-cart-button" onClick={handleAddCart}>
-                        <FontAwesomeIcon icon={faCartShopping} size="lg" color="rgb(17, 166, 189)" />
-                        <p>Thêm vào giỏ</p>
-                    </div>
-                </div>
-                <div className="row-button-div">
-                    <div className="chat-button button">
-                        <div className="icon-button">
-                            <FontAwesomeIcon icon={faHeadset} size="lg" />
-                            <div
-                                style={{ content: '', height: '100%', width: '0.1px', backgroundColor: 'white' }}
-                            ></div>
+                    <div className="row-button-div mt-3">
+                        <div className="chat-button button">
+                            <div className="icon-button">
+                                <FontAwesomeIcon icon={faHeadset} size="lg" />
+                                <div
+                                    style={{ content: '', height: '100%', width: '0.1px', backgroundColor: 'white' }}
+                                ></div>
+                            </div>
+                            <div>
+                                <p className="text-center">Tư vấn</p>
+                                <p className="text-center" style={{ fontSize: '0.7rem' }}>
+                                    Chúng tôi sẽ gọi lại cho bạn
+                                </p>
+                            </div>
                         </div>
-                        <div>
-                            <p className="text-center">Tư vấn</p>
-                            <p className="text-center" style={{ fontSize: '0.7rem' }}>
-                                Chúng tôi sẽ gọi lại cho bạn
-                            </p>
-                        </div>
-                    </div>
-                    <div className="buy-button button" onClick={handleBuy}>
-                        <div className="icon-button">
-                            <FontAwesomeIcon icon={faCreditCard} />
-                            <div
-                                style={{ content: '', height: '100%', width: '0.1px', backgroundColor: 'white' }}
-                            ></div>
-                        </div>
-                        <div>
-                            <p className="text-center">Mua ngay</p>
-                            <p className="text-center" style={{ fontSize: '0.7rem' }}>
-                                Giao hàng tận nơi trên toàn quốc
-                            </p>
+                        <div className="buy-button button" onClick={handleBuy}>
+                            <div className="icon-button">
+                                <FontAwesomeIcon icon={faCreditCard} />
+                                <div
+                                    style={{ content: '', height: '100%', width: '0.1px', backgroundColor: 'white' }}
+                                ></div>
+                            </div>
+                            <div>
+                                <p className="text-center">Mua ngay</p>
+                                <p className="text-center" style={{ fontSize: '0.7rem' }}>
+                                    Giao hàng tận nơi trên toàn quốc
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
