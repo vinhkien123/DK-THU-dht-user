@@ -79,7 +79,7 @@ const WalletHistory = () => {
                                 <th>Thời gian</th>
                                 <th>Số tiền</th>
                                 <th>Loại</th>
-                                <th className="text-start">Nội dung</th>
+                                <th>Nội dung</th>
                                 <th>Số dư cuối</th>
                             </tr>
                         </thead>
@@ -87,10 +87,14 @@ const WalletHistory = () => {
                             {WalletHistory?.array.map((item) => (
                                 <tr key={item.id}>
                                     <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
-                                    <td>{currencyFormat(item.amount)}</td>
-                                    <td>{typeBalance[item.action]}</td>
+                                    <td className='text-end'>
+                                        <p style={{ color: item.amount > 0 ? 'var(--text-primary)' : 'var(--cancel)' }}>
+                                            {currencyFormat(item.amount)}
+                                        </p>
+                                    </td>
+                                    <td className='text-start'>{typeBalance[item.action]}</td>
                                     <td className="text-start">{item.note}</td>
-                                    <td>{currencyFormat(item.log.amountAfter)}</td>
+                                    <td className='text-end'>{currencyFormat(item.log.amountAfter)}</td>
                                 </tr>
                             ))}
                         </tbody>

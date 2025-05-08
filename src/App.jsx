@@ -92,7 +92,7 @@ function App() {
                                             route.path === '/sign-up' ||
                                             route.path === '/reset-password') &&
                                         token !== null ? (
-                                            <Navigate to="/" replace />
+                                            <Navigate to="/account" replace />
                                         ) : route.layout === null ? (
                                             <Fragment>
                                                 <route.component />

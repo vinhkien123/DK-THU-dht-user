@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button, Checkbox, Form, Input, Select } from 'antd';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { selfTransfer } from '~/services/UserServices';
 import { justNumbers } from '~/utils/justNumbers';
@@ -13,6 +13,10 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
     const [block, setBlock] = useState(false);
 
     const queryClient = useQueryClient();
+
+    useEffect(() => {
+        fromWallet === 'pendingCommission' && form.setFieldsValue({ toWallet: selectOptions[0].value });
+    }, [form, fromWallet, selectOptions]);
 
     const handleToWallet = (value) => {
         form.setFieldsValue({ toWallet: value });
@@ -111,6 +115,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                                         : setBlock(false)
                                     : setBlock(false);
                             }}
+                            defaultValue={fromWallet === 'pendingCommission' ? selectOptions[0].label : null}
                         >
                             {selectOptions.map((item) => (
                                 <Select.Option key={item.value} value={item.value}>
@@ -169,7 +174,7 @@ const TransferPersonalamounts = ({ title, selectOptions, fromWallet, profile }) 
                         style={{ width: 'fit-content' }}
                         onClick={(e) => {
                             e.preventDefault();
-                            (profile?.block !== 1 && !block) && handleSubmit();
+                            profile?.block !== 1 && !block && handleSubmit();
                         }}
                     >
                         <b>Chuyển điểm</b>

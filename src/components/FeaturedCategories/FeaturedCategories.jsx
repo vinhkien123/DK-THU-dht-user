@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
+// import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { useGetAll } from '~/hooks/useGetAll';
 import { Link } from 'react-router-dom';
@@ -8,13 +8,13 @@ import Loading from '../Loading/Loading';
 import 'swiper/css';
 
 const FeaturedCategories = ({ title }) => {
-    const [clicked, setClicked] = useState(false);
+    // const [clicked, setClicked] = useState(false);
     const listRef = useRef();
     const [on, setOn] = useState(true);
 
-    const handleMore = () => {
-        setClicked(true);
-    };
+    // const handleMore = () => {
+    //     setClicked(true);
+    // };
     const [width, setWidth] = useState(0);
 
     const { data: categories, isLoading } = useGetAll();
@@ -45,7 +45,7 @@ const FeaturedCategories = ({ title }) => {
         };
     }, [width]);
 
-    const visibleList = clicked ? categories : categories?.slice(0, 10);
+    // const visibleList = clicked ? categories : categories?.slice(0, 10);
 
     return isLoading ? (
         <Loading />
@@ -54,7 +54,7 @@ const FeaturedCategories = ({ title }) => {
             {title}
             <div className="fetucate-div">
                 <div ref={listRef} className="fetucate-list" style={{ width: `${width !== 0 ? width - 20 : 0}px` }}>
-                    {visibleList.map((item) => (
+                    {categories.map((item) => (
                         <Link to={`/shop/${item.slug}/${item.id}`} className="link-no-underline">
                             {/* <div className="d-flex justify-content-center align-items-center"> */}
                             <div className="fetucate-item" title={item.name}>
@@ -73,7 +73,7 @@ const FeaturedCategories = ({ title }) => {
                     {on && <div className="light"></div>}
                 </div>
             </div>
-            {categories.length > 10 && (
+            {/* {categories.length > 10 && (
                 <div className="see-more" onClick={handleMore}>
                     {!clicked ? (
                         <>
@@ -84,7 +84,7 @@ const FeaturedCategories = ({ title }) => {
                         <p>Hết!</p>
                     )}
                 </div>
-            )}
+            )} */}
         </div>
     );
 };

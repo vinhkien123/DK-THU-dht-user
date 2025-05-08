@@ -1,23 +1,38 @@
 import dayjs from 'dayjs';
-import React from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { FaFacebookF, FaPhoneSquareAlt, FaYoutube } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import images from '~/assets/images';
 import { infoConfig } from '~/configs/infoConfig';
+import { useResize } from '~/hooks/useResize';
 
 const Footer = () => {
+    const { widthDiv } = useResize();
+    const [heightDiv, setHeightDiv] = useState(0);
+    const location = useLocation();
+
+    useEffect(() => {
+        if (location.pathname.startsWith('/product')) {
+            let limit = widthDiv <= 1023 ? 120 : 0;
+            setHeightDiv(limit);
+        }
+    }, [widthDiv, location]);
+
     return (
-        <div className="footer-div">
+        <div className="footer-div" style={{ paddingBottom: `${heightDiv}px` }}>
             <div className="footer-in grid wide">
                 <div className="d-flex flex-column gap-2">
                     <h5>Tổng đài hỗ trợ</h5>
                     <div className="d-flex align-items-center">
                         <FaPhoneSquareAlt color="var(--button-color)" size={18} />
-                        <b>Phía Bắc: {infoConfig.hotline}</b>
+                        <b>Hotline: {infoConfig.hotline}</b>
                     </div>
                     <b>Mua hàng:</b>
                     <div>
-                        <b>Địa chỉ: </b> <span>{infoConfig.address}</span>
+                        <b>VP Hà Nội: </b> <span>{infoConfig.officeHN}</span>
+                    </div>
+                    <div>
+                        <b>VP Hồ Chí Minh: </b> <span>{infoConfig.officeHCM}</span>
                     </div>
                     <div>
                         <b>Email: </b>
@@ -130,11 +145,11 @@ const Footer = () => {
                         {/* | Mã số DN: {infoConfig.enterpriseCode}{' '}
                         do {infoConfig.placeOfIssue} cấp */}
                     </p>
-                    <p>Trụ sở chính: {infoConfig.headquarters}</p>
+                    <p>Trụ sở chính: {infoConfig.address}</p>
                 </div>
             </div>
         </div>
     );
 };
 
-export default Footer;
+export default memo(Footer);

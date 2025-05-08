@@ -73,9 +73,13 @@ import noproducts from './noproducts.png';
 import noproducts1 from './noproducts1.png';
 import roundLogo from './logo.png';
 import logo from './logo-main.png';
+import fire from './fire.png';
+import framevoucher from './frame-voucher.svg';
 
 const images = {
     dht,
+    fire,
+    framevoucher,
     logo,
     noproducts,
     noproducts1,

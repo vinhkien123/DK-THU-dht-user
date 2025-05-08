@@ -16,15 +16,16 @@ const AccountItem = ({ onClose }) => {
         navigate(`${link}`);
         onClose();
     };
+
     const handleLogout = () => {
-        // localStorage.removeItem('access_token');
         dispatch(logoutAccount());
         dispatch(removeAllCart());
         dispatch(removeViewed());
-        // successToast('Đã đăng xuất!');
+        onClose()
     };
+    
     return (
-        <div className="py-3 d-flex flex-column gap-2">
+        <div className="py-3 d-flex flex-column gap-3">
             <div onClick={() => handleLink('/account')} className="d-flex align-items-center gap-1 link-down">
                 <FaRegIdCard />
                 <p>Hồ sơ cá nhân</p>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import Search from '../Search/Search';
 import Navbar from '../Navbar/Navbar';
 import { BsList } from 'react-icons/bs';
@@ -10,7 +10,7 @@ import images from '~/assets/images';
 
 const Header = () => {
     const [show, setShow] = useState(false);
-    const { data: categories, isLoading } = useGetAll();
+    const { data: categories, isLoading } = useGetAll();    
 
     return (
         <div style={{ zIndex: 11 }}>
@@ -23,7 +23,7 @@ const Header = () => {
                     </div>
                     <div className="d-flex align-items-center gap-5" style={{ width: '100%' }}>
                         <div className="header-search">
-                            <Search />
+                            <Search placeholder="Bạn cần tìm kiếm sản phẩm gì?" />
                         </div>
                         <div className="header-nav">
                             <Navbar />
@@ -40,10 +40,10 @@ const Header = () => {
                                     <img src={images.logo} alt="" />
                                 </Link>
                             </div>
-                            <div style={{ flex: 1 }}>
-                                <Search />
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                                <Search placeholder="Bạn cần tìm gì?" />
                             </div>
-                            <div className="d-flex align-items-center gap-3">
+                            <div className="d-flex align-items-center justify-content-end gap-3">
                                 <div className="nav">
                                     <Navbar />
                                 </div>
@@ -73,4 +73,4 @@ const Header = () => {
     );
 };
 
-export default Header;
+export default memo(Header);

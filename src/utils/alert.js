@@ -6,5 +6,6 @@ export const alert = (text) => {
         showCancelButton: true,
         confirmButtonText: 'Đồng ý',
         cancelButtonText: 'Đóng',
+        confirmButtonColor: 'var(--primary)',
     });
 };

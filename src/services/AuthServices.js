@@ -20,7 +20,7 @@ export const login = async (user, dispatch, navigate) => {
     try {
         const response = await axiosInstance.post(`/user/login`, user);
         dispatch(loginToken(response.data.data.token));
-        navigate('/', { replace: true });
+        navigate('/account', { replace: true });
     } catch (error) {
         showToast(error.response.data.message, 'error');
         console.log(error);
@@ -36,7 +36,8 @@ export const requestResetPassword = async (data) => {
             title: 'Gửi yêu cầu thành công. Hãy kiểm tra lại trong email của bạn!',
             icon: 'success',
             draggable: true,
-            confirmButtonText:'Đồng ý'
+            confirmButtonText: 'Đồng ý',
+            confirmButtonColor: 'var(--primary)'
         });
         // successToast('Gửi yêu cầu thành công! Hãy kiểm tra lại trong email của bạn!');
         // return response.data.data;

@@ -83,7 +83,7 @@ const TransactionHistory = () => {
                                     {TransactionHistory?.array.map((item) => (
                                         <tr key={item.id}>
                                             <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
-                                            <td>{currencyFormat(item.transferAmount)}</td>
+                                            <td className="text-end">{currencyFormat(item.transferAmount)}</td>
                                             <td>Ví DHT</td>
                                             <td>
                                                 <div className="d-flex justify-content-center align-items-center">
@@ -148,9 +148,11 @@ const TransactionHistory = () => {
                                     {TransactionHistory?.array.map((item) => (
                                         <tr key={item.id}>
                                             <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
-                                            <td>{currencyFormat(item.amount)}</td>
+                                            <td className="text-end">{currencyFormat(item.amount)}</td>
                                             <td>{item.feePercent}%</td>
-                                            <td>{currencyFormat(item.amount * (1 - item.feePercent / 100))}</td>
+                                            <td className="text-end">
+                                                {currencyFormat(item.amount * (1 - item.feePercent / 100))}
+                                            </td>
                                             <td>
                                                 <div className="d-flex justify-content-center gap-2">
                                                     <img
@@ -246,7 +248,7 @@ const TransactionHistory = () => {
                                     {TransactionHistory?.array.map((item) => (
                                         <tr key={item.id}>
                                             <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
-                                            <td>{currencyFormat(item.amount)}</td>
+                                            <td className="text-end">{currencyFormat(item.amount)}</td>
                                             <td>{item.configPercent}%</td>
                                             <td>Ví hoa hồng</td>
                                             <td>

@@ -1,17 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { Row } from 'react-bootstrap';
 import giare from '../../../assets/images/gia-re-moi-ngay.webp';
 import { BsList } from 'react-icons/bs';
 import images from '~/assets/images';
+import { texts } from '~/constants';
 
 const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
     const [show, setShow] = useState(0);
-
-    const texts = [
-        'Tặng voucher giảm trực tiếp 30.000đ',
-        'Tặng máy chạy bộ HTM-509',
-        'Tặng 10kg túi hút chân không mặt trơn B1D',
-    ];
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -29,7 +24,7 @@ const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
                 alignItems: 'center',
                 height: '50px',
                 backgroundColor: 'white',
-                borderRadius: '0 0 5px 5px'
+                borderRadius: '0 0 5px 5px',
             }}
         >
             <div
@@ -57,4 +52,4 @@ const HeaderMini = ({ onMouseEnter, onMouseLeave }) => {
     );
 };
 
-export default HeaderMini;
+export default memo(HeaderMini);

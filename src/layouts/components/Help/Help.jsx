@@ -12,7 +12,7 @@ const Help = ({ onClose }) => {
     };
 
     return (
-        <div className="py-3 d-flex flex-column gap-2">
+        <div className="py-3 d-flex flex-column gap-3">
             <div className="d-flex align-items-center gap-1 link-down">
                 <IoSearch />
                 <p>Tra cứu đơn hàng</p>

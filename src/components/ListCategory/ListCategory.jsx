@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import ProductItem from '../ProductItem/ProductItem';
@@ -66,4 +66,4 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
     );
 };
 
-export default ListCategory;
+export default memo(ListCategory);

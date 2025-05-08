@@ -6,10 +6,10 @@ import { infoConfig } from '~/configs/infoConfig';
 
 const Hotline = () => {
     return (
-        <div className="py-3 d-flex flex-column gap-2">
+        <div className="py-3 d-flex flex-column gap-3">
             <div className="d-flex align-items-center gap-1 link-down">
                 <FaPhoneAlt />
-                <p>{infoConfig.phone}</p>
+                <p>{infoConfig.hotline}</p>
             </div>
             <div className="d-flex align-items-center gap-1 link-down">
                 <IoTimeSharp />
@@ -17,7 +17,7 @@ const Hotline = () => {
             </div>
             <div className="d-flex align-items-center gap-1 link-down">
                 <MdEmail />
-                <p>Email: {infoConfig.email}</p>
+                <p style={{whiteSpace: 'wrap'}}>Email: {infoConfig.email}</p>
             </div>
         </div>
     );

@@ -175,6 +175,12 @@ const ProfilePage = () => {
                             fromWallet="wallet_commission"
                             profile={profile}
                         />
+                        <TransferPersonalPoints
+                            title="CHUYỂN ĐIỂM HOA HỒNG CHƯA NHẬN"
+                            selectOptions={[{ value: 'wallet_dht', label: 'Ví DHT' }]}
+                            fromWallet="pendingCommission"
+                            profile={profile}
+                        />
                         {/* <UnCommissionPoints /> */}
                         {profile?.config.isShowExtraCashback === 1 && <EnergySavings profile={profile} />}
                     </div>

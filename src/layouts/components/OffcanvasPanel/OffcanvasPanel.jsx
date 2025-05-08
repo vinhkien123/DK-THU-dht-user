@@ -1,6 +1,6 @@
-import { faCircleQuestion, faPhone, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faCircleQuestion, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { memo, useEffect, useRef, useState } from 'react';
 import { Offcanvas } from 'react-bootstrap';
 import { IoIosArrowDown } from 'react-icons/io';
 
@@ -10,6 +10,15 @@ import { API_CONFIG } from '~/configs/apiConfig';
 import Hotline from '../Hotline/Hotline';
 import AccountItem from '../AccountItem/AccountItem';
 import { useProfile } from '~/hooks/useProfile';
+import { Drawer } from 'antd';
+import BasicAccount from '../BasicAccount/BasicAccount';
+import { FaAngleRight, FaRegIdCard } from 'react-icons/fa';
+import { LuChevronRight, LuLogOut } from 'react-icons/lu';
+import { useDispatch } from 'react-redux';
+import { logoutAccount } from '~/store/slices/authSlices';
+import { removeAllCart } from '~/store/slices/CartSlices';
+import { removeViewed } from '~/store/slices/ViewedSlices';
+import images from '~/assets/images';
 
 const OffcanvasPanel = ({ categories, show, handleClose }) => {
     const [select, setSelect] = useState(null);
@@ -17,6 +26,7 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
     const { data: profile } = useProfile();
     const indexRef = useRef(2);
     const navigate = useNavigate();
+    const dispatch = useDispatch();
 
     useEffect(() => {
         profile ? (indexRef.current = 3) : (indexRef.current = 2);
@@ -27,8 +37,21 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
         setSelect((pre) => (pre !== index ? index : null));
     };
 
+    const handleAccount = () => {
+        navigate('/account');
+        handleClose();
+    };
+
+    const handleLogout = () => {
+        dispatch(logoutAccount());
+        dispatch(removeAllCart());
+        dispatch(removeViewed());
+        handleClose();
+    };
+
     const handleLogin = () => {
         navigate('/sign-in');
+        handleClose();
     };
 
     const handleLink = (slug, id, subId) => {
@@ -37,37 +60,11 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
     };
 
     return (
-        <Offcanvas show={show} onHide={handleClose} style={{ width: '280px' }}>
+        <Drawer title={null} placement="left" open={show} onClose={handleClose} width={280}>
             {/* <Offcanvas.Body> */}
             <div className="header-offcanvas">
-                {/* Ho tro */}
-                <div className="item" onClick={() => handleSelect(0)}>
-                    <div className="d-flex align-items-center gap-1 item-link">
-                        <FontAwesomeIcon icon={faCircleQuestion} size="xl" className="icon-nav" />
-                        <p className="mb-0 ms-2">Hỗ trợ</p>
-                    </div>
-                    <IoIosArrowDown size={20} className={`arrow ${select === 0 ? 'up' : ''}`} />
-                </div>
-                <div className={`item-child ${select === 0 ? 'show' : ''}`}>
-                    <Help onClose={handleClose} />
-                </div>
-                <div className="crossbar"></div>
-
-                {/* Hotline */}
-                <div className="item" onClick={() => handleSelect(1)}>
-                    <div className="d-flex align-items-center gap-1 item-link">
-                        <FontAwesomeIcon icon={faPhone} size="xl" className="icon-nav" />
-                        <p className="mb-0 ms-2">Hotline</p>
-                    </div>
-                    <IoIosArrowDown size={20} className={`arrow ${select === 1 ? 'up' : ''}`} />
-                </div>
-                <div className={`item-child ${select === 1 ? 'show' : ''}`}>
-                    <Hotline />
-                </div>
-                <div className="crossbar"></div>
-
                 {/* Tai khoan */}
-                <div className="item" onClick={() => (profile ? handleSelect(2) : handleLogin())}>
+                {/* <div className="item" onClick={() => (profile ? handleSelect(2) : handleLogin())}>
                     <div className="d-flex align-items-center gap-1 item-link">
                         <FontAwesomeIcon icon={faUser} size="xl" className="icon-nav" />
                         <p className="mb-0 ms-2">{profile ? profile.full_name : 'Đăng nhập'}</p>
@@ -76,6 +73,28 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                 </div>
                 <div className={`item-child ${select === 2 ? 'show' : ''}`}>
                     <AccountItem onClose={handleClose} />
+                </div> */}
+                <div className="py-3">
+                    {profile ? (
+                        <>
+                            <BasicAccount profile={profile} />
+                            <div className="px-5 d-flex gap-2 flex-column mt-2 align-items-center">
+                                <div className="button-link" onClick={() => handleAccount('/account')}>
+                                    <p>Hồ sơ cá nhân</p>
+                                </div>
+                                <div className="button-link" onClick={() => handleLogout()}>
+                                    <p>Đăng xuất</p>
+                                </div>
+                            </div>
+                        </>
+                    ) : (
+                        <div className="basic-account d-flex flex-column align-items-center gap-2">
+                            <img className="avatar" src={images.avatar} alt="" />
+                            <div className="" style={{ cursor: 'pointer' }} onClick={handleLogin}>
+                                <p>Đăng nhập</p>
+                            </div>
+                        </div>
+                    )}
                 </div>
                 <div className="crossbar"></div>
 
@@ -122,10 +141,36 @@ const OffcanvasPanel = ({ categories, show, handleClose }) => {
                         )}
                     </div>
                 ))}
+
+                {/* Ho tro */}
+                <div className="item" onClick={() => handleSelect(0)}>
+                    <div className="d-flex align-items-center gap-1 item-link">
+                        <FontAwesomeIcon icon={faCircleQuestion} size="xl" className="icon-nav" />
+                        <p className="mb-0 ms-2">Hỗ trợ</p>
+                    </div>
+                    <IoIosArrowDown size={20} className={`arrow ${select === 0 ? 'up' : ''}`} />
+                </div>
+                <div className={`item-child ${select === 0 ? 'show' : ''}`}>
+                    <Help onClose={handleClose} />
+                </div>
+                <div className="crossbar"></div>
+
+                {/* Hotline */}
+                <div className="item" onClick={() => handleSelect(1)}>
+                    <div className="d-flex align-items-center gap-1 item-link">
+                        <FontAwesomeIcon icon={faPhone} size="xl" className="icon-nav" />
+                        <p className="mb-0 ms-2">Hotline</p>
+                    </div>
+                    <IoIosArrowDown size={20} className={`arrow ${select === 1 ? 'up' : ''}`} />
+                </div>
+                <div className={`item-child ${select === 1 ? 'show' : ''}`}>
+                    <Hotline />
+                </div>
+                <div className="crossbar"></div>
             </div>
             {/* </Offcanvas.Body> */}
-        </Offcanvas>
+        </Drawer>
     );
 };
 
-export default OffcanvasPanel;
+export default memo(OffcanvasPanel);

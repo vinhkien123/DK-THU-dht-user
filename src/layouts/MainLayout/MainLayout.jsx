@@ -56,8 +56,8 @@ const MainLayout = ({ children }) => {
                         <div className="grid wide header-mini-div">
                             <HeaderMini onMouseEnter={handleShow1} onMouseLeave={handleClose1} />
                         </div>
-                        {(location.pathname !== '/' || isVisible) && (
-                            <div className="grid wide">
+                        {location.pathname !== '/' && (
+                            <div className="grid wide" style={{ display: isVisible ? 'block' : 'none' }}>
                                 <div className={`cate-hover ${show1 ? '' : 'hidden-cate-hover'}`}>
                                     <CategoryTree
                                         onClose={() => setShow1(false)}
@@ -75,8 +75,8 @@ const MainLayout = ({ children }) => {
                         <div className="grid wide header-mini-div">
                             <HeaderMini onMouseEnter={handleShow2} onMouseLeave={handleClose2} />
                         </div>
-                        {(location.pathname !== '/' || isVisible) && (
-                            <div className="grid wide">
+                        {location.pathname !== '/' && (
+                            <div className="grid wide" style={{ display: isVisible ? 'block' : 'none' }}>
                                 <div className={`cate-hover ${show2 ? '' : 'hidden-cate-hover'}`}>
                                     <CategoryTree
                                         onClose={() => setShow2(false)}

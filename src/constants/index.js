@@ -184,6 +184,7 @@ export const typeBalance = {
     extra_cashback: 'Yêu cầu kích hoạt hoàn điểm tiết kiệm',
     extra_cashback_refund: 'Hoàn trả yêu cầu kích hoạt hoàn điểm tiết kiệm',
     pendingCommissionDeduction: 'Trừ hoa hồng hết hạn',
+    selfTransferPendingCommissionDHT: 'Chuyển điểm hoa hồng chưa nhận',
 };
 
 export const statusTransaction = {
@@ -191,3 +192,9 @@ export const statusTransaction = {
     success: 'Thành công',
     fail: 'Thất bại',
 };
+
+export const texts = [
+    'Tặng voucher giảm trực tiếp 30.000đ',
+    'Tặng máy chạy bộ HTM-509',
+    'Tặng 10kg túi hút chân không mặt trơn B1D',
+];

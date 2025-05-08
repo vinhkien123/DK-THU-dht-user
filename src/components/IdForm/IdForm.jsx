@@ -60,6 +60,8 @@ const IdForm = ({ profile }) => {
             showDenyButton: true,
             confirmButtonText: 'Đồng ý',
             denyButtonText: `Đóng`,
+            confirmButtonColor: 'var(--primary)',
+            // denyButtonColor: 
         }).then((result) => {
             if (result.isConfirmed) {
                 setAgain(false);

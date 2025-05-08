@@ -8,9 +8,8 @@ const SortItem = ({ onclose }) => {
     const [form] = Form.useForm();
 
     useEffect(() => {
-        form.setFieldsValue({sort: sort})
-    }, [form, sort])
-    
+        form.setFieldsValue({ sort: sort });
+    }, [form, sort]);
 
     return (
         <div className="filter-item-div" style={{ width: '100%', marginTop: 0 }}>

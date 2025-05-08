@@ -25,6 +25,9 @@ import { A11y, Navigation } from 'swiper/modules';
 import { FaRegClock } from 'react-icons/fa';
 import CountdownClock from '../CountdownClock/CountdownClock';
 import { FcFlashOn } from 'react-icons/fc';
+import { infoConfig } from '~/configs/infoConfig';
+import { HiOutlineBuildingOffice } from 'react-icons/hi2';
+import { LuClock } from 'react-icons/lu';
 
 const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
     const [contactInfo, setContactInfo] = useState(false);
@@ -156,7 +159,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                 </p>
                 <div
                     className="my-3"
-                    style={{ padding: '5px 20px', border: '0.5px solid rgb(168, 168, 168)', borderRadius: '2px' }}
+                    style={{ padding: '5px 20px', border: '0.5px dotted rgb(168, 168, 168)', borderRadius: '2px' }}
                 >
                     <p style={{ cursor: 'pointer', fontSize: '1.1rem', fontWeight: 500, textAlign: 'justify' }}>
                         {product.description}
@@ -203,7 +206,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         {product.stock > 0 ? `Còn ${product.stock} sản phẩm có sẵn` : 'Hết hàng'}
                     </span>
                 </div> */}
-                <div className='div-buy-product'>
+                <div className="div-buy-product">
                     <div
                         className="mt-4 row-count"
                         style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', justifyContent: 'space-between' }}
@@ -293,7 +296,8 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                     }}
                 >
                     <p className="text-center">
-                        Sakimart - Trên 16 năm Uy tín cung cấp Dịch vụ Bán hàng & Thu tiền tại nhà toàn quốc
+                        {infoConfig.shortName} - Đơn vị cung cấp nền tảng mua sắm Dịch vụ Bán hàng & Thu tiền tại nhà
+                        toàn quốc
                     </p>
                 </div>
                 <div className="info-div">
@@ -305,7 +309,8 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         }}
                     >
                         <FontAwesomeIcon icon={faPhone} />
-                        <p>Hotline</p>
+                        <p>Hotline: </p>
+                        <b className="price ms-1"> {infoConfig.hotline}</b>
                     </div>
                     <div
                         onClick={() => {
@@ -326,15 +331,22 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                             className={`arrow-cicle-icon ${contactInfo ? 'more' : 'no-more'}`}
                         />
                     </div>
-                    <div className={`mt-1 text ${contactInfo ? 'more-div' : ''}`}>
-                        <p>
-                            Mua sản phẩm này bạn sẽ được giao hàng miễn phí trong nội thành Hà Nội và nội thành TP. Hồ
-                            Chí Minh.
-                        </p>
-                        <p>
-                            Mua sản phẩm này bạn sẽ được giao hàng miễn phí trong nội thành Hà Nội và nội thành TP. Hồ
-                            Chí Minh.
-                        </p>
+                    <div className={`mt-1 d-flex flex-column gap-2 text ${contactInfo ? 'more-div' : ''}`}>
+                        <div className="d-flex align-items-center gap-1">
+                            <HiOutlineBuildingOffice size={18} />
+                            <b>Hà Nội: </b> <span>{infoConfig.officeHN}</span>
+                        </div>
+                        <div className="d-flex align-items-center gap-1">
+                            <HiOutlineBuildingOffice size={18} />
+                            <b>Hồ Chí Minh: </b> <span>{infoConfig.officeHCM}</span>
+                        </div>
+                        <div className="d-flex align-items-center gap-1">
+                            <LuClock size={18} />
+                            <b>Thời gian: </b>{' '}
+                            <span>
+                                {infoConfig.openingTime} {infoConfig.openingWeek}
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>

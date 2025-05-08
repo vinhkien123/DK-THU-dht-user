@@ -5,13 +5,13 @@ import { Modal } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import Swal from 'sweetalert2';
 import Comment from '~/components/Comment/Comment';
 import CounterButton from '~/components/CounterButton/CounterButton';
 import Loading from '~/components/Loading/Loading';
 import ProductHeader from '~/components/ProductHeader/ProductHeader';
 import ProductInformation from '~/components/ProductInformation/ProductInformation';
 import Viewed from '~/components/Viewed/Viewed';
+import VoucherItem from '~/components/VoucherItem/VoucherItem';
 import { API_CONFIG } from '~/configs/apiConfig';
 import { getProductDetail, getProductsByCategory } from '~/services/ProductService';
 import { addToCart } from '~/store/slices/CartSlices';
@@ -117,6 +117,19 @@ const ProductPage = () => {
                     onPlus={handlePlus}
                     onCount={(value) => handleCount(value)}
                 />
+                <div className="mt-3 voucher-div">
+                    <div className="d-flex gap-3 align-items-center justify-content-center mt-2">
+                        <div className="crossbar"></div>
+                        <h5>MÃ GIẢM ƯU ĐÃI</h5>
+                        <div className="crossbar"></div>
+                    </div>
+                    <div className="list-voucher">
+                        <VoucherItem />
+                        <VoucherItem />
+                        <VoucherItem />
+                        {/* <VoucherItem /> */}
+                    </div>
+                </div>
                 <div className="product-detail-footer">
                     <div>
                         <ProductInformation infomation={product.detail} />

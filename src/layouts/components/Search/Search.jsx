@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useNavigate } from 'react-router-dom';
 
-const Search = () => {
+const Search = ({ placeholder }) => {
     const [key, setKey] = useState('');
     const navigate = useNavigate();
 
@@ -18,7 +18,7 @@ const Search = () => {
             <input
                 type="text"
                 className="input-search"
-                placeholder="Bạn cần tìm kiếm sản phẩm gì?"
+                placeholder={placeholder}
                 value={key}
                 onChange={(e) => setKey(e.target.value)}
             />
