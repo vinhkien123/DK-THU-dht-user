@@ -67,6 +67,14 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
         });
     };
 
+    const handleOpenZalo = () => {
+        window.open(`https://zalo.me/${infoConfig.zaloPhone}`, '_blank');
+    };
+
+    const handleOpenFb = () => {
+        window.open(infoConfig.facebook, '_blank');
+    };
+
     // const imgs = parseImages(product.imgs);
 
     return (
@@ -306,11 +314,12 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
+                            gap: '5px'
                         }}
                     >
                         <FontAwesomeIcon icon={faPhone} />
                         <p>Hotline: </p>
-                        <b className="price ms-1"> {infoConfig.hotline}</b>
+                        <b className="price"> {infoConfig.hotline}</b>
                     </div>
                     <div
                         onClick={() => {
@@ -367,15 +376,23 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                     <p>Hướng dẫn thanh toán</p>
                 </Link>
                 <hr />
-                <b>Chat với Sakimart</b>
-                <Link className="link-no-underline d-flex gap-2 ms-2 mt-3">
+                <b>Chat với {infoConfig.shortName}</b>
+                <div
+                    onClick={() => handleOpenFb()}
+                    style={{ cursor: 'pointer' }}
+                    className="link-no-underline d-flex gap-2 ms-2 mt-3"
+                >
                     <img src={images.mess} style={{ height: '20px', width: 'auto' }} alt="" />
-                    <p>sakimart.vn</p>
-                </Link>
-                <Link className="link-no-underline d-flex gap-2 ms-2 mt-3">
+                    <p>Chat Facebook</p>
+                </div>
+                <div
+                    onClick={() => handleOpenZalo()}
+                    style={{ cursor: 'pointer' }}
+                    className="link-no-underline d-flex gap-2 ms-2 mt-3"
+                >
                     <img src={images.zalo2} style={{ height: '20px', width: 'auto' }} alt="" />
                     <p>Chat Zalo</p>
-                </Link>
+                </div>
             </div>
         </div>
     );

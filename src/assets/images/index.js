@@ -75,12 +75,14 @@ import roundLogo from './logo.png';
 import logo from './logo-main.png';
 import fire from './fire.png';
 import framevoucher from './frame-voucher.svg';
+import zaloicon2 from './zalo-icon2.webp';
 
 const images = {
     dht,
     fire,
     framevoucher,
     logo,
+    zaloicon2,
     noproducts,
     noproducts1,
     cocoon1,

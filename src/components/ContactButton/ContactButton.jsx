@@ -5,6 +5,7 @@ import { MdOutlinePhoneAndroid } from 'react-icons/md';
 import { FaFacebookSquare } from 'react-icons/fa';
 import { IoMdClose } from 'react-icons/io';
 import { infoConfig } from '~/configs/infoConfig';
+import images from '~/assets/images';
 
 const ContactButton = () => {
     const [show, setShow] = useState(0);
@@ -33,7 +34,7 @@ const ContactButton = () => {
                     </div>
                 </a>
                 {/* <hr /> */}
-                <div className="select-item">
+                <div className="select-item hr">
                     <div className="icon-item last">
                         <MdOutlinePhoneAndroid size={22} color="white" />
                     </div>
@@ -42,6 +43,19 @@ const ContactButton = () => {
                         <p>Liên hệ qua số điện thoại</p>
                     </div>
                 </div>
+
+                <a href={`https://zalo.me/${infoConfig.zaloPhone}`} target="_blank" className="text-decoration-none">
+                    <div className="select-item">
+                        {/* <div className="icon-item last">
+                            <FaFacebookSquare size={22} color="white" />
+                        </div> */}
+                        <img src={images.zaloicon2} alt="" />
+                        <div>
+                            <h6 className="text-black">Zalo</h6>
+                            <p>Liên hệ qua zalo</p>
+                        </div>
+                    </div>
+                </a>
             </div>
             <div className="contact-button-2" onClick={() => setShowSelect((pre) => !pre)}>
                 {showSelect ? (

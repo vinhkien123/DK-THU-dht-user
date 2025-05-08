@@ -16,15 +16,14 @@ const RobotChat = () => {
         setShowZalo((pre) => !pre);
     };
 
-    // const handleOpenZalo = () => {
-    //     window.open(`https://zalo.me/${phoneNumber}`, '_blank');
-    // }
-
+    const handleOpenZalo = () => {
+        window.open(`https://zalo.me/${infoConfig.zaloPhone}`, '_blank');
+    };
 
     return (
         <div className={`robot-chat ${showBot ? '' : 'hidden'}`}>
             <div className={`zalo-div ${showZalo ? '' : 'hidden-zalo'}`}>
-                <div onClick={handleOpenZalo}>
+                <div onClick={() => handleOpenZalo()}>
                     <img src={images.zalo} alt="" />
                 </div>
             </div>

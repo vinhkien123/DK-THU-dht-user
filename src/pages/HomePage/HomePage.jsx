@@ -135,7 +135,7 @@ const HomePage = () => {
                     </div>
                 )}
             </div>
-            <div ref={refSale} style={{ minHeight: '300px' }}>
+            <div ref={refSale} style={{ minHeight: '200px' }}>
                 {viewSale && (
                     <div className="motion">
                         <FlashSale />
@@ -143,7 +143,7 @@ const HomePage = () => {
                 )}
             </div>
             {viewedItems.length > 0 && (
-                <div ref={refViewed} style={{ minHeight: '300px' }}>
+                <div ref={refViewed} style={{ minHeight: '200px' }}>
                     {viewViewd && (
                         <div className="motion">
                             <Viewed viewedItems={viewedItems} amount={5} />
@@ -151,7 +151,7 @@ const HomePage = () => {
                     )}
                 </div>
             )}
-            <div ref={refListCate} style={{ minHeight: '300px' }}>
+            <div ref={refListCate} style={{ minHeight: '200px' }}>
                 {viewListCate &&
                     categories &&
                     categories.map((item) => (
@@ -165,7 +165,7 @@ const HomePage = () => {
                         </div>
                     ))}
             </div>
-            <div ref={refNews} style={{ minHeight: '300px' }}>
+            <div ref={refNews} style={{ minHeight: '200px' }}>
                 {viewNews && (
                     <div className="motion">
                         <ListNews />

@@ -15,6 +15,9 @@ const Footer = () => {
         if (location.pathname.startsWith('/product')) {
             let limit = widthDiv <= 1023 ? 120 : 0;
             setHeightDiv(limit);
+        } else if (location.pathname.startsWith('/')) {
+            let limit = widthDiv <= 1023 ? 60 : 0;
+            setHeightDiv(limit);
         }
     }, [widthDiv, location]);
 
