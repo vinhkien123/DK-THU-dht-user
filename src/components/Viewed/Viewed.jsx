@@ -4,7 +4,7 @@ import ProductItem from '../ProductItem/ProductItem';
 import images from '~/assets/images';
 import { useNavigate } from 'react-router-dom';
 import { removeViewed } from '~/store/slices/ViewedSlices';
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+// import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useResize } from '~/hooks/useResize';
 
@@ -36,7 +36,10 @@ const Viewed = ({ viewedItems, amount }) => {
                     <img src={images.icon_daxem} style={{ height: '25px', width: 'auto' }} alt="" />
                     <h4>Bạn đã xem</h4>
                 </div>
-                {token && token !== null ? (
+                <p style={{ cursor: 'pointer' }} onClick={handleRemove}>
+                    Xóa lịch sử
+                </p>
+                {/* {token && token !== null ? (
                     <div
                         style={{ cursor: 'pointer', gap: '5px', display: 'flex', alignItems: 'center' }}
                         onClick={handleAll}
@@ -48,16 +51,19 @@ const Viewed = ({ viewedItems, amount }) => {
                     <p style={{ cursor: 'pointer' }} onClick={handleRemove}>
                         Xóa lịch sử
                     </p>
-                )}
+                )} */}
             </div>
-            {viewedItems.length > 0 ? (
-                <div className="list-viewed" style={{ gridTemplateColumns: `repeat(${number}, 1fr)` }}>
-                    {viewedItems.slice(0, amount).map((item) => (
-                        <ProductItem key={item.id} props={item} />
-                    ))}
+            <div className="list-viewed" style={{ gridTemplateColumns: `repeat(${number}, 1fr)` }}>
+                {viewedItems.slice(0, amount).map((item) => (
+                    <ProductItem key={item.id} props={item} />
+                ))}
+            </div>
+            {token && token !== null && (
+                <div className="see-all mt-4" onClick={handleAll}>
+                    <div className="div-see">
+                        <p>Xem tất cả</p>
+                    </div>
                 </div>
-            ) : (
-                <p>Không có sản phẩm xem gần đây.</p>
             )}
         </div>
     );

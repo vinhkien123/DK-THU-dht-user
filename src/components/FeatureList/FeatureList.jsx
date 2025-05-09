@@ -20,7 +20,7 @@ const FeatureList = () => {
         { img: img8, name: 'Điện máy ưu đãi' },
     ];
     return (
-        <div className="feature-list mt-4">
+        <div className="feature-list">
             {listFeature.map((item, index) => (
                 <div key={index} className="feature-item">
                     <img src={item.img} alt="" />

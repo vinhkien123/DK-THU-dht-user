@@ -198,7 +198,9 @@ const CartPage = () => {
                                 onClick={() => profile?.block !== 1 && handlePay()}
                                 style={{ marginTop: '20px' }}
                             >
-                                <b>Tiến hành thanh toán</b>
+                                <h5>
+                                    <b>Tiến hành thanh toán</b>
+                                </h5>
                             </div>
                             {profile?.block === 1 && (
                                 <div
@@ -220,13 +222,15 @@ const CartPage = () => {
                                 </div>
                             </div>
                             <div className="button-pay" style={{ marginTop: '20px' }}>
-                                <b>Áp dụng</b>
+                                <h5>
+                                    <b>Áp dụng</b>
+                                </h5>
                             </div>
                         </div>
                     </div>
                 ) : (
                     <div className="d-flex flex-column align-items-center p-5">
-                        <p style={{ fontSize: '1.2rem' }}>Chưa có sản phẩm nào trong giỏ hàng.</p>
+                        <p>Chưa có sản phẩm nào trong giỏ hàng.</p>
                         <Link
                             to={'/'}
                             className="button-pay"

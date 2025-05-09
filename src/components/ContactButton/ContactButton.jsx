@@ -34,7 +34,7 @@ const ContactButton = () => {
                     </div>
                 </a>
                 {/* <hr /> */}
-                <div className="select-item hr">
+                <div className="select-item hr-mobile">
                     <div className="icon-item last">
                         <MdOutlinePhoneAndroid size={22} color="white" />
                     </div>
@@ -44,11 +44,8 @@ const ContactButton = () => {
                     </div>
                 </div>
 
-                <a href={`https://zalo.me/${infoConfig.zaloPhone}`} target="_blank" className="text-decoration-none">
+                <a href={`https://zalo.me/${infoConfig.zaloPhone}`} target="_blank" className="text-decoration-none zalo-div">
                     <div className="select-item">
-                        {/* <div className="icon-item last">
-                            <FaFacebookSquare size={22} color="white" />
-                        </div> */}
                         <img src={images.zaloicon2} alt="" />
                         <div>
                             <h6 className="text-black">Zalo</h6>

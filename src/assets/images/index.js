@@ -76,10 +76,16 @@ import logo from './logo-main.png';
 import fire from './fire.png';
 import framevoucher from './frame-voucher.svg';
 import zaloicon2 from './zalo-icon2.webp';
+import tamnhin from './tamnhin.svg';
+import sumenh from './sumenh.svg';
+import giatri from './giatri.svg';
 
 const images = {
     dht,
     fire,
+    giatri,
+    sumenh,
+    tamnhin,
     framevoucher,
     logo,
     zaloicon2,

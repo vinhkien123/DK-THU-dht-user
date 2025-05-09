@@ -16,12 +16,17 @@ import { useSelector } from 'react-redux';
 import ThuNghiem from '~/components/ThuNghiem/ThuNghiem';
 import images from '~/assets/images';
 import { useInView } from 'react-intersection-observer';
+import ImageCarousel from '~/components/ImageCarousel/ImageCarousel';
+import AboutUs from '~/components/AboutUs/AboutUs';
+import SupportList from '~/components/SupportList/SupportList';
+import ContactInfo from '~/components/ContactInfo/ContactInfo';
 
 const HomePage = () => {
     const [isVisible, setIsVisible] = useState(true);
     // console.log(isVisible);
     const { data: categories, isLoading } = useGetAll();
     const viewedItems = useSelector((state) => state.viewed.viewedItems);
+    const [selectMenu, setSelectMenu] = useState(0);
 
     const { data: banners, isLoading: isLoadingBanners } = useQuery({
         queryKey: ['banners'],
@@ -63,60 +68,12 @@ const HomePage = () => {
                 </div>
 
                 <div style={{ marginLeft: '250px', height: '545px' }}>
-                    <div
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            // justifyContent: 'space-between',
-                            gap: '5px',
-                            height: '100%',
-                        }}
-                    >
-                        <div style={{ display: 'flex', gap: 5 }}>
-                            <div style={{ flex: '3', width: '75%' }}>
-                                {banners && <Slide banners={banners.homepageArrayBanner} />}
-                            </div>
-
-                            <div style={{ flex: '1', display: 'flex', flexDirection: 'column', gap: 5 }}>
-                                <div className="light-blink" style={{ width: '100%', height: '50%' }}>
-                                    <img
-                                        className=""
-                                        src={`${API_CONFIG.IMAGE_URL}/${banners?.homepageImg1}`}
-                                        alt=""
-                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                    />
-                                </div>
-                                <div className="light-blink" style={{ width: '100%', height: '50%' }}>
-                                    <img
-                                        className="thinghiemthoi"
-                                        src={`${API_CONFIG.IMAGE_URL}/${banners?.homepageImg2}`}
-                                        alt=""
-                                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                        <div style={{ display: 'flex', gap: 5 }}>
-                            {[banners?.homepageImg3, banners?.homepageImg4, banners?.homepageImg5].map((img, index) => (
-                                <div
-                                    key={index}
-                                    className="light-blink"
-                                    style={{ width: '100%', height: '95px', flex: 1 }}
-                                >
-                                    <div>
-                                        <img
-                                            src={`${API_CONFIG.IMAGE_URL}/${img}`}
-                                            alt=""
-                                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                        />
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                    <ImageCarousel banners={banners} />
                 </div>
             </div>
-            <div className="main-home-small">{banners && <Slide banners={banners.homepageArrayBanner} />}</div>
+            <div className="main-home-small">
+                <ImageCarousel banners={banners} />
+            </div>
             <FeatureList />
             {/* <ThuNghiem /> */}
             <div ref={refFetuCate} style={{ minHeight: '100px' }}>
@@ -135,7 +92,7 @@ const HomePage = () => {
                     </div>
                 )}
             </div>
-            <div ref={refSale} style={{ minHeight: '200px' }}>
+            <div ref={refSale} style={{ minHeight: '100px' }}>
                 {viewSale && (
                     <div className="motion">
                         <FlashSale />
@@ -155,20 +112,36 @@ const HomePage = () => {
                 {viewListCate &&
                     categories &&
                     categories.map((item) => (
-                        <div className="motion">
-                            <ListCategory
-                                key={item.id}
-                                categoryId={item.id}
-                                categoryName={item.name}
-                                categorySlug={item.slug}
-                            />
+                        <div className="motion" key={item.id}>
+                            <ListCategory categoryId={item.id} categoryName={item.name} categorySlug={item.slug} />
                         </div>
                     ))}
             </div>
             <div ref={refNews} style={{ minHeight: '200px' }}>
                 {viewNews && (
-                    <div className="motion">
-                        <ListNews />
+                    <div className="motion discover common-div">
+                        <h4>
+                            <b>KHÁM PHÁ THÊM</b>
+                        </h4>
+                        <div className="list-menu">
+                            <p onClick={() => setSelectMenu(0)} className={selectMenu === 0 && 'select'}>
+                                Tin tức
+                            </p>
+                            <p onClick={() => setSelectMenu(1)} className={selectMenu === 1 && 'select'}>
+                                Về chúng tôi
+                            </p>
+                            <p onClick={() => setSelectMenu(2)} className={selectMenu === 2 && 'select'}>
+                                Hỗ trợ khách hàng
+                            </p>
+                            <p onClick={() => setSelectMenu(3)} className={selectMenu === 3 && 'select'}>
+                                Liên hệ
+                            </p>
+                        </div>
+                        <div style={{ width: '100%', marginTop: '20px' }}>
+                            {[ListNews, AboutUs, SupportList, ContactInfo].map((Component, index) =>
+                                index === selectMenu ? <Component key={index} /> : null,
+                            )}
+                        </div>
                     </div>
                 )}
             </div>

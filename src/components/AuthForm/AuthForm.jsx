@@ -104,7 +104,7 @@ const AuthForm = ({ mode }) => {
                                     >
                                         <p>Quên mật khẩu?</p>
                                     </div>
-                                    <p className="mt-2">
+                                    <p>
                                         Bạn chưa có tài khoản?
                                         <Link to={'/sign-up'} className="ms-2 link-login">
                                             Đăng ký

@@ -10,7 +10,7 @@ const ShopPage = () => {
     const [searchParams] = useSearchParams();
     const key = searchParams.get('key');
     const [products, setProducts] = useState([]);
-    // console.log(products);
+    console.log(searchParams);
     // const [page, setPage] = useState(1);
 
     useEffect(() => {
@@ -27,6 +27,11 @@ const ShopPage = () => {
             <div style={{ height: '100%' }} className="d-flex flex-column motion">
                 {products.length > 0 ? (
                     <div className="common-div" style={{ height: '100%', marginTop: 0 }}>
+                        <h4>
+                            Kết quả tìm kiếm với từ khóa "
+                            <span style={{ color: 'var(--button-color)' }}>{key}</span>"
+                        </h4>
+                        <div className="green-bar"></div>
                         <div className="list-product">
                             {products.map((item) => (
                                 <ProductItem key={item.id} props={item} />

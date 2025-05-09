@@ -185,6 +185,7 @@ export const typeBalance = {
     extra_cashback_refund: 'Hoàn trả yêu cầu kích hoạt hoàn điểm tiết kiệm',
     pendingCommissionDeduction: 'Trừ hoa hồng hết hạn',
     selfTransferPendingCommissionDHT: 'Chuyển điểm hoa hồng chưa nhận',
+    shareRevenue: 'Đồng chia doanh số',
 };
 
 export const statusTransaction = {

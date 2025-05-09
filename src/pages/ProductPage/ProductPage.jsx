@@ -117,7 +117,7 @@ const ProductPage = () => {
                     onPlus={handlePlus}
                     onCount={(value) => handleCount(value)}
                 />
-                {/* <div className="mt-3 voucher-div">
+                <div className="mt-3 voucher-div">
                     <div className="d-flex gap-3 align-items-center justify-content-center mt-2">
                         <div className="crossbar"></div>
                         <h5>MÃ GIẢM ƯU ĐÃI</h5>
@@ -128,12 +128,12 @@ const ProductPage = () => {
                         <VoucherItem />
                         <VoucherItem />
                     </div>
-                </div> */}
+                </div>
                 <div className="product-detail-footer">
                     <div>
                         <ProductInformation infomation={product.detail} />
                         <Comment />
-                        <Viewed viewedItems={viewedItems.slice(1)} amount={4} />
+                        {viewedItems.slice(1).length > 0 && <Viewed viewedItems={viewedItems.slice(1)} amount={4} />}
                     </div>
                     <div className={`common-div care-div`} id="sticky-element">
                         <h5>Có thể bạn quan tâm</h5>
