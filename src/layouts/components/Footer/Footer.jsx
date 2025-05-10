@@ -21,6 +21,10 @@ const Footer = () => {
         }
     }, [widthDiv, location]);
 
+    const handleLink = (link) => {
+        window.open(link, '_blank');
+    };
+
     return (
         <div className="footer-div" style={{ paddingBottom: `${heightDiv}px` }}>
             <div className="footer-in grid wide">
@@ -102,7 +106,7 @@ const Footer = () => {
                         <img src={images.noti} style={{ height: '50px', width: 'auto' }} alt="" />
                     </div> */}
                 </div>
-                <div className="d-flex flex-column gap-2">
+                <div className="d-flex flex-column gap-2" onClick={() => handleLink(infoConfig.facebook)}>
                     <h5>Kết nối với chúng tôi</h5>
                     <div className="button-div">
                         <div className="button-footer face">

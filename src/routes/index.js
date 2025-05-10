@@ -23,6 +23,8 @@ import SubCategoryPage from '~/pages/SubCategoryPage/SubCategoryPage';
 import SystemPage from '~/pages/SystemPage/SystemPage';
 import InstallmentConsultation from '~/pages/InstallmentConsultation/InstallmentConsultation';
 import ResetPasswordPage from '~/pages/ResetPasswordPage/ResetPasswordPage';
+import AboutUsPage from '~/pages/AboutUsPage/AboutUsPage';
+import SupportPage from '~/pages/SupportPage/SupportPage';
 
 const publicRoutes = [
     {
@@ -76,6 +78,14 @@ const publicRoutes = [
     {
         path: '/news/:slug/:id',
         component: NewPage,
+    },
+    {
+        path: '/about-us',
+        component: AboutUsPage,
+    },
+    {
+        path: '/support',
+        component: SupportPage,
     },
     {
         path: '/*',

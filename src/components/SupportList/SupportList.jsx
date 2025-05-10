@@ -5,8 +5,9 @@ import SupportItem from '../SupportItem/SupportItem';
 const SupportList = () => {
     return (
         <GeneralList>
-            <SupportItem />
-            <SupportItem />
+            {/* <SupportItem />
+            <SupportItem /> */}
+            <div></div>
         </GeneralList>
     );
 };

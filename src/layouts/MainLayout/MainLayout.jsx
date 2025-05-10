@@ -7,6 +7,7 @@ import { useLocation } from 'react-router-dom';
 import Signboard from '~/layouts/components/Signboard/Signboard';
 import { FilterItemProvider } from '~/contexts/FilterItemContext';
 import BottomNavbar from '../components/BottomNavbar/BottomNavbar';
+import SubscribeForm from '~/components/SubscribeForm/SubscribeForm';
 
 const MainLayout = ({ children }) => {
     const [show1, setShow1] = useState(false);
@@ -91,6 +92,7 @@ const MainLayout = ({ children }) => {
                 <div className="grid wide">
                     <main style={{ flex: 1 }}>{children}</main>
                 </div>
+                <SubscribeForm />
                 <Signboard />
                 <Footer />
                 <div className="display-navbar">

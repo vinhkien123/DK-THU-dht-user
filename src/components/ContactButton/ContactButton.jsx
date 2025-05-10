@@ -6,10 +6,12 @@ import { FaFacebookSquare } from 'react-icons/fa';
 import { IoMdClose } from 'react-icons/io';
 import { infoConfig } from '~/configs/infoConfig';
 import images from '~/assets/images';
+import { IoClose } from 'react-icons/io5';
 
 const ContactButton = () => {
     const [show, setShow] = useState(0);
     const [showSelect, setShowSelect] = useState(false);
+    const [close, setClose] = useState(false);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -20,7 +22,7 @@ const ContactButton = () => {
     }, []);
 
     return (
-        <div className="contact-button">
+        <div className={`contact-button ${close ? 'close-contact' : ''}`}>
             <div className={`contact-button-1 ${showSelect ? 'show' : ''}`}>
                 <a href={infoConfig.facebook} target="_blank" className="text-decoration-none">
                     <div className="select-item hr">
@@ -44,7 +46,11 @@ const ContactButton = () => {
                     </div>
                 </div>
 
-                <a href={`https://zalo.me/${infoConfig.zaloPhone}`} target="_blank" className="text-decoration-none zalo-div">
+                <a
+                    href={`https://zalo.me/${infoConfig.zaloPhone}`}
+                    target="_blank"
+                    className="text-decoration-none zalo-div"
+                >
                     <div className="select-item">
                         <img src={images.zaloicon2} alt="" />
                         <div>
@@ -110,6 +116,7 @@ const ContactButton = () => {
                     </div>
                 )}
             </div>
+            <IoClose size={20} className="close" onClick={() => setClose(true)} />
         </div>
     );
 };

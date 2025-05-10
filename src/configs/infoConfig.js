@@ -16,4 +16,5 @@ export const infoConfig = {
     zaloPhone: '0815866966',
     officeHN: 'TT3-19 KĐT mới Đại Kim, P. Đại Kim, Q.Hoàng Mai, Hà Nội',
     officeHCM: '66 Núi Thành, P. Tân Bình, Q. Tân Bình, HCM',
+    website: 'https://dhtshop.vn/',
 };

@@ -173,7 +173,7 @@ const CartPage = () => {
                                 style={{ width: 'fit-content', marginTop: '20px' }}
                             >
                                 <FaArrowLeft />
-                                <p>Tiếp tục xem sản phẩm</p>
+                                <b>Tiếp tục xem sản phẩm</b>
                             </Link>
                         </div>
                         <div className="vertical"></div>
@@ -236,7 +236,7 @@ const CartPage = () => {
                             className="button-pay"
                             style={{ width: 'fit-content', marginTop: '20px', textDecoration: 'none' }}
                         >
-                            <p>Quay lại cửa hàng</p>
+                            <b>Quay lại cửa hàng</b>
                         </Link>
                     </div>
                 )}

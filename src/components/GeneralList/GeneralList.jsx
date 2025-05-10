@@ -16,7 +16,7 @@ const GeneralList = ({ children }) => {
                 <div className="list-news">
                     <div className="carousel" style={{ zIndex: '9' }}>
                         {/* {allNews && ( */}
-                        <Carousel responsive={responsive(3, 2, 1)} swipeable={true} draggable={true} infinite={false}>
+                        <Carousel responsive={responsive(3, 2, 1)} swipeable={true} draggable={true} infinite={false} autoPlay>
                             {children}
                             {/* {allNews.array.map((item) => (
                                     <NewsItem key={item.id} props={item} />

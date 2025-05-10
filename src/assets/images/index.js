@@ -79,10 +79,16 @@ import zaloicon2 from './zalo-icon2.webp';
 import tamnhin from './tamnhin.svg';
 import sumenh from './sumenh.svg';
 import giatri from './giatri.svg';
+import logowhite from './logo-white.png';
+import cogai from './cogai.png';
+import cogai1 from './cogai1.png';
 
 const images = {
     dht,
     fire,
+    cogai,
+    cogai1,
+    logowhite,
     giatri,
     sumenh,
     tamnhin,

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const InformationLayout = ({ children }) => {
     return (
-        <div className="information-layout">
+        <div className="information-layout motion">
             <div className="common-div">{children}</div>
             <div>
                 <div className="common-div">

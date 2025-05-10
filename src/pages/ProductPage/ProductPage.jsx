@@ -117,7 +117,7 @@ const ProductPage = () => {
                     onPlus={handlePlus}
                     onCount={(value) => handleCount(value)}
                 />
-                <div className="mt-3 voucher-div">
+                {/* <div className="mt-3 voucher-div">
                     <div className="d-flex gap-3 align-items-center justify-content-center mt-2">
                         <div className="crossbar"></div>
                         <h5>MÃ GIẢM ƯU ĐÃI</h5>
@@ -128,7 +128,7 @@ const ProductPage = () => {
                         <VoucherItem />
                         <VoucherItem />
                     </div>
-                </div>
+                </div> */}
                 <div className="product-detail-footer">
                     <div>
                         <ProductInformation infomation={product.detail} />
@@ -194,14 +194,6 @@ const ProductPage = () => {
                             <div className="chat-button button">
                                 <div className="icon-button">
                                     <FontAwesomeIcon icon={faHeadset} size="lg" />
-                                    <div
-                                        style={{
-                                            content: 'none',
-                                            height: '100%',
-                                            width: '1px',
-                                            backgroundColor: 'white',
-                                        }}
-                                    ></div>
                                 </div>
                                 <div>
                                     <p className="text-center">Tư vấn</p>
@@ -210,14 +202,6 @@ const ProductPage = () => {
                             <div className="chat-button button" onClick={() => showModal('cart')}>
                                 <div className="icon-button">
                                     <FontAwesomeIcon icon={faCartShopping} size="lg" />
-                                    <div
-                                        style={{
-                                            content: 'none',
-                                            height: '100%',
-                                            width: '1px',
-                                            backgroundColor: 'white',
-                                        }}
-                                    ></div>
                                 </div>
                                 <div>
                                     <p className="text-center">Thêm giỏ hàng</p>
@@ -226,14 +210,6 @@ const ProductPage = () => {
                             <div className="buy-button button" onClick={() => showModal('buy')}>
                                 <div className="icon-button">
                                     <FontAwesomeIcon icon={faCreditCard} />
-                                    <div
-                                        style={{
-                                            content: '',
-                                            height: '100%',
-                                            width: '0.1px',
-                                            backgroundColor: 'white',
-                                        }}
-                                    ></div>
                                 </div>
                                 <div>
                                     <p className="text-center">Mua ngay</p>

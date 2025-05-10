@@ -27,8 +27,8 @@ const AuthForm = ({ mode }) => {
         try {
             const valid = await form.validateFields();
             e.preventDefault();
-            const { ref, confirmPassword, ...newData } = valid;
-            await register(ref === '' ? newData : { ref, ...newData }, navigate);
+            // const { ref, confirmPassword, ...newData } = valid;
+            await register(valid, navigate);
         } catch (error) {
             console.error('Lỗi validate:', error);
         }
@@ -138,7 +138,7 @@ const AuthForm = ({ mode }) => {
                             <Form.Item name="email" rules={[{ required: true, message: 'Vui lòng nhập email' }]}>
                                 <Input className="input-login-decor" placeholder="Nhập email" />
                             </Form.Item>
-                            <Form.Item name="ref">
+                            <Form.Item name="ref" rules={[{ required: true, message: 'Vui lòng nhập mã giới thiệu' }]}>
                                 <Input
                                     className="input-login-decor"
                                     placeholder="Nhập mã giới thiệu"

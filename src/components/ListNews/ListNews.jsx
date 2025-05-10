@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import React from 'react';
 import { getAllNews } from '~/services/NewsServices';
 import NewsItem from '../NewsItem/NewsItem';
-import { responsive } from '~/utils/responsive';
+// import { responsive } from '~/utils/responsive';
 import Carousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
 import GeneralList from '../GeneralList/GeneralList';

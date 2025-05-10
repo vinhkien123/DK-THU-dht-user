@@ -42,7 +42,10 @@ const BasicAccount = ({ profile }) => {
                 ))}
             </div>
             {copy ? (
-                <div className="d-flex align-items-center gap-1" style={{ cursor: 'pointer', fontSize: '0.9rem' }}>
+                <div
+                    className="d-flex align-items-center gap-1 mt-2"
+                    style={{ cursor: 'pointer', fontSize: '0.9rem', padding: '1px' }}
+                >
                     <IoCheckmarkDone />
                     <p>Đã sao chép</p>
                 </div>
@@ -50,7 +53,6 @@ const BasicAccount = ({ profile }) => {
                 <div
                     onClick={() => handleCopy(`${API_CONFIG.SOCKET_URL}/sign-up?refCode=${profile?.refCode}`)}
                     className="d-flex align-items-center gap-1 mt-2 button-link"
-                    
                 >
                     <IoMdCopy />
                     <p>Link giới thiệu</p>

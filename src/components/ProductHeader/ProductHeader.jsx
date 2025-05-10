@@ -235,7 +235,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                             <div className="icon-button">
                                 <FontAwesomeIcon icon={faHeadset} size="lg" />
                                 <div
-                                    style={{ content: '', height: '100%', width: '0.1px', backgroundColor: 'white' }}
+                                    style={{ content: '', height: '30px', width: '0.1px', backgroundColor: 'white' }}
                                 ></div>
                             </div>
                             <div>
@@ -249,7 +249,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                             <div className="icon-button">
                                 <FontAwesomeIcon icon={faCreditCard} />
                                 <div
-                                    style={{ content: '', height: '100%', width: '0.1px', backgroundColor: 'white' }}
+                                    style={{ content: '', height: '30px', width: '0.1px', backgroundColor: 'white' }}
                                 ></div>
                             </div>
                             <div>
@@ -314,7 +314,7 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            gap: '5px'
+                            gap: '5px',
                         }}
                     >
                         <FontAwesomeIcon icon={faPhone} />
