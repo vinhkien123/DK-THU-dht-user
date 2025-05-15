@@ -19,11 +19,17 @@ const BottomNavbar = () => {
         <div className="bottom-navbar grid">
             <div className="bottom-navbar-in wide">
                 <div className={`select-div select-${select}`}></div>
-                <div className={`icon-div ${select === 1 ? 'select' : ''}`} onClick={() => setSelect(1)}>
+                <div
+                    className={`icon-div ${select === 1 ? 'select' : ''}`}
+                    onClick={() => handleLink(1, profile ? '/account#dht-point' : '/sign-in')}
+                >
                     <FaArrowsRotate className="icon" />
                     <p>Chuyển điểm</p>
                 </div>
-                <div className={`icon-div ${select === 2 ? 'select' : ''}`} onClick={() => setSelect(2)}>
+                <div
+                    className={`icon-div ${select === 2 ? 'select' : ''}`}
+                    onClick={() => handleLink(2, profile ? '/account#dht-point' : '/sign-in')}
+                >
                     <FaMoneyBill className="icon" />
                     <p>Rút tiền</p>
                 </div>

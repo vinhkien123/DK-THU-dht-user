@@ -19,7 +19,7 @@ const ListNews = () => {
 
     return (
         allNews && (
-            <GeneralList>
+            <GeneralList title={<h5>TIN TỨC</h5>}>
                 {allNews.array.map((item) => (
                     <NewsItem key={item.id} props={item} />
                 ))}

@@ -119,26 +119,30 @@ const HomePage = () => {
             </div>
             <div ref={refNews} style={{ minHeight: '200px' }}>
                 {viewNews && (
+                    <div className="motion">
+                        <ListNews />
+                    </div>
+                )}
+            </div>
+            <div ref={refNews} style={{ minHeight: '200px' }}>
+                {viewNews && (
                     <div className="motion discover common-div">
                         <h4>
                             <b>KHÁM PHÁ THÊM</b>
                         </h4>
                         <div className="list-menu">
                             <p onClick={() => setSelectMenu(0)} className={selectMenu === 0 && 'select'}>
-                                Tin tức
-                            </p>
-                            <p onClick={() => setSelectMenu(1)} className={selectMenu === 1 && 'select'}>
                                 Về chúng tôi
                             </p>
-                            <p onClick={() => setSelectMenu(2)} className={selectMenu === 2 && 'select'}>
+                            <p onClick={() => setSelectMenu(1)} className={selectMenu === 1 && 'select'}>
                                 Hỗ trợ khách hàng
                             </p>
-                            <p onClick={() => setSelectMenu(3)} className={selectMenu === 3 && 'select'}>
+                            <p onClick={() => setSelectMenu(2)} className={selectMenu === 2 && 'select'}>
                                 Liên hệ
                             </p>
                         </div>
                         <div style={{ width: '100%', marginTop: '20px' }}>
-                            {[ListNews, AboutUs, SupportList, ContactInfo].map((Component, index) =>
+                            {[AboutUs, SupportList, ContactInfo].map((Component, index) =>
                                 index === selectMenu ? <Component key={index} /> : null,
                             )}
                         </div>

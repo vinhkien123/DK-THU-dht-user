@@ -94,7 +94,7 @@ const ProfileForm = ({ profile }) => {
     const handleUpdate = async () => {
         try {
             const valid = await form.validateFields();
-            const { phone, email, birthday, ...data } = valid;
+            const { birthday, ...data } = valid;
             mutation.mutate({ ...data, birthday: dayjs(birthday).format('DD/MM/YYYY') });
         } catch (error) {
             console.error('Lỗi validate:', error);
@@ -145,6 +145,8 @@ const ProfileForm = ({ profile }) => {
                         showSearch
                         placeholder="Chọn Tỉnh/Thành phố"
                         onChange={(e) => handelProvince(e)}
+                        labelInValue={false}
+                        optionLabelProp="children"
                     >
                         {provinces.map((item) => (
                             <Select.Option key={item.id} value={item.id}>
@@ -163,6 +165,8 @@ const ProfileForm = ({ profile }) => {
                         showSearch
                         placeholder="Chọn Quận/Huyện"
                         onChange={(e) => handleDistrict(e)}
+                        labelInValue={false}
+                        optionLabelProp="children"
                     >
                         {districts.map((item) => (
                             <Select.Option key={item.id} value={item.id}>
@@ -180,6 +184,8 @@ const ProfileForm = ({ profile }) => {
                         filterOption={(input, option) => option?.children?.toLowerCase().includes(input.toLowerCase())}
                         showSearch
                         placeholder="Chọn Phường/Xã"
+                        labelInValue={false}
+                        optionLabelProp="children"
                     >
                         {wards.map((item) => (
                             <Select.Option key={item.id} value={item.id}>

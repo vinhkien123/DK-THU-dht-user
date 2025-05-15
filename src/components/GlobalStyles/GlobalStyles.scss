@@ -1,10 +1,10 @@
 @import 'normalize.css';
-@font-face {
-    font-family: 'Mont';
-    src: url('../../assets/fonts/svn-mont-regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
+// @font-face {
+//     font-family: 'Mont';
+//     src: url('../../assets/fonts/svn-mont-regular.ttf') format('truetype');
+//     font-weight: normal;
+//     font-style: normal;
+// }
 // @import url('https://fonts.googleapis.com/css2?family=Playwrite+AU+SA:wght@100..400&display=swap');
 // @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Playwrite+AU+SA:wght@100..400&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Pacifico&family=Playwrite+AU+SA:wght@100..400&display=swap');
@@ -25,18 +25,13 @@
 }
 
 html {
-    font-size: 75.5% !important;
-    // font-size: 82.5%;
+    font-size: 82.5%;
 }
 
 body {
     font-family: 'Mont', sans-serif !important;
     // background-color: rgb(82, 227, 46) !important;
     background-color: rgb(233, 233, 233) !important;
-}
-
-:where(.css-dev-only-do-not-override-uk8jk0) {
-    font-family: 'Mont', sans-serif !important;
 }
 
 @media (max-width: 1023px) {
@@ -2470,9 +2465,12 @@ div {
             }
 
             .menu-item {
-                // &.first {
-                //     display: none;
-                // }
+                &.menu {
+                    &:not(.select):hover {
+                        transition: none;
+                        background-color: transparent;
+                    }
+                }
 
                 .arrow {
                     display: block;
@@ -3126,31 +3124,11 @@ div {
 
 .product-info-div {
     .info {
-        // overflow: hidden;
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-
-        .text {
-            max-height: 200px;
-            overflow: hidden;
-            transition: max-height 0.3s ease-in-out;
-
-            &.show {
-                max-height: 1000px;
-                overflow: visible;
-            }
+        img {
+            width: 100% !important;
+            height: auto !important;
         }
 
-        .button-more {
-            border: 1px solid var(--blue-primary);
-            width: fit-content;
-            padding: 5px 10px;
-            border-radius: 5px;
-            color: var(--blue-primary);
-            margin-top: 10px;
-            cursor: pointer;
-        }
     }
 }
 
@@ -4194,22 +4172,22 @@ div {
             color: white;
 
             .icon {
-                font-size: 25px;
+                font-size: 22px;
                 // transform: scale(1);
                 transition: font-size 0.3s ease-in-out;
             }
 
-            &.select {
-                color: rgb(255, 255, 44);
-
-                .icon {
-                    font-size: 30px;
-                }
-
-                // p {
-                //     display: none;
-                // }
+            p {
+                font-size: 0.8rem;
             }
+
+            // &.select {
+            //     color: rgb(255, 255, 44);
+
+            //     .icon {
+            //         font-size: 25px;
+            //     }
+            // }
         }
     }
 }
@@ -4633,14 +4611,14 @@ div {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(to right, #d9f5b8, #98b275);
+    background-color: var(--primary);
     margin-top: 20px !important;
     color: white;
     position: relative;
 
-    .text {
-        text-shadow: -1px 0 4px rgba(0, 0, 0, 0.2);
-    }
+    // .text {
+    //     text-shadow: -1px 0 4px rgba(0, 0, 0, 0.2);
+    // }
 
     img {
         width: auto;
@@ -4673,6 +4651,8 @@ div {
         position: relative;
         display: flex;
         align-items: center;
+        border-radius: 30px;
+        border: 1.5px solid white;
 
         .input-sub {
             padding-right: 100px;
@@ -4680,8 +4660,6 @@ div {
             width: 400px;
             height: 40px;
             // background-color: white;
-            border-radius: 30px;
-            border: 1.5px solid white;
             display: flex;
             align-items: center;
             ::placeholder {
@@ -4693,25 +4671,36 @@ div {
             }
         }
 
-        .button-sub {
-            background-color: rgb(255, 255, 255);
-            color: var(--primary);
-            height: 35px;
-            width: 90px;
-            cursor: pointer;
+        .button-div {
+            height: 40px;
             position: absolute;
             right: 3px;
-            top: 2.5px;
-            border: 10px solid transparent;
-            border-radius: 0 30px 30px 0;
+            top: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
 
-            &:hover {
-                background-color: var(--primary);
-                color: white;
+            .button-sub {
+                background-color: rgb(255, 255, 255);
+                color: var(--primary);
+                height: 35px;
+                width: 90px;
+                cursor: pointer;
+                border: 10px solid transparent;
+                border-radius: 0 30px 30px 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                opacity: 1;
+                transition: opacity 0.3s ease-in-out;
+    
+                b {
+                    white-space: nowrap;
+                }
+    
+                &:hover {
+                    opacity: 0.8;
+                }
             }
         }
     }

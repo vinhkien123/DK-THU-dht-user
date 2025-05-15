@@ -1,24 +1,26 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button, Checkbox, Form, Input, Select } from 'antd';
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+// import { useLocation } from 'react-router-dom';
 import { banks } from '~/data';
+import useScrollToHashElement from '~/hooks/useScrollToHashElement';
 import { updateBankInfo } from '~/services/UserServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { nameBank } from '~/utils/nameBank';
 
 const BankAccountForm = ({ profile }) => {
-    const { hash } = useLocation();
     const [form] = Form.useForm();
+    // const { hash } = useLocation();
+    useScrollToHashElement()
 
-    useEffect(() => {
-        if (!hash) return;
-        const el = document.querySelector(hash);
-        if (el) {
-            const y = el.getBoundingClientRect().top + window.scrollY - 220;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-        }
-    }, [hash]);
+    // useEffect(() => {
+    //     if (!hash) return;
+    //     const el = document.querySelector(hash);
+    //     if (el) {
+    //         const y = el.getBoundingClientRect().top + window.scrollY - 220;
+    //         window.scrollTo({ top: y, behavior: 'smooth' });
+    //     }
+    // }, [hash]);
 
     useEffect(() => {
         if (profile && profile.bank !== null) {

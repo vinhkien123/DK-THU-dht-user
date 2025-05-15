@@ -133,7 +133,7 @@ const ProfilePage = () => {
                         point={info.pendingCommission}
                         // expired={profile?.pendingCommissionExpires !== null && profile?.pendingCommissionExpires}
                     />
-                    <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={info.revenue} />
+                    {/* <WalletItem img={images.doanhsohethong} name="Doanh số hệ thống" point={info.revenue} /> */}
                     <WalletItem img={images.pers} name="Doanh số cá nhân" point={info.revenuePersonal} />
                     <WalletItem img={images.team} name="Doanh số đội nhóm" point={info.revenueTeam} />
                     <WalletItem

@@ -9,6 +9,7 @@ import { justNumbers } from '~/utils/justNumbers';
 import { numberWithDots } from '~/utils/numberWithDots';
 import Loading from '../Loading/Loading';
 import { Button, Checkbox, Form, Input } from 'antd';
+import useScrollToHashElement from '~/hooks/useScrollToHashElement';
 
 const DhtPoints = () => {
     const { data: profile } = useProfile();
@@ -18,6 +19,7 @@ const DhtPoints = () => {
     const { copy, handleCopy } = useCopy();
     const [status, setStatus] = useState({});
     const point = Form.useWatch('point', form);
+    useScrollToHashElement(10);
 
     useEffect(() => {
         const fetch = async () => {
@@ -46,7 +48,7 @@ const DhtPoints = () => {
     };
 
     return (
-        <div className="border-account-div">
+        <div className="border-account-div" id='dht-point'>
             <h5 className="mb-3">NẠP ĐIỂM DHT</h5>
             {change && info ? (
                 <div>
