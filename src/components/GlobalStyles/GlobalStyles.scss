@@ -876,12 +876,15 @@ div {
     flex-wrap: wrap;
     padding: 10px !important;
     cursor: pointer;
-    border: 1px solid transparent;
+    // border: 1px solid transparent;
     height: 100%;
     position: relative;
     border-radius: 5px;
-    text-align: center;
-    // box-shadow: 0px -1px 3px rgba(0, 0, 0, 0.3);
+    // text-align: center;
+    background-color: white;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.3);
+    transform: translateY(0);
+    transition: transform 0.5s ease-in-out;
 
     .banner-dis {
         position: absolute;
@@ -937,9 +940,10 @@ div {
     }
 
     &:hover {
-        border-color: rgb(168, 168, 168);
-        border-radius: 3px;
+        // border-color: rgb(168, 168, 168);
+        // border-radius: 3px;
         box-sizing: border-box;
+        transform: translateY(-5px);
     }
 
     @media (max-width: 1023px) {
@@ -983,13 +987,12 @@ div {
 }
 
 .list-cate-div {
-    background-color: white;
     border-radius: 5px;
     margin-top: 10px;
     padding-bottom: 10px;
 
     .list-cate-row {
-        padding: 10px;
+        padding: 10px 0;
         display: flex;
 
         .list-product {
@@ -1003,11 +1006,21 @@ div {
         // border-left: 4px solid rgb(54, 158, 243);
         border-left: 4px solid rgb(255, 217, 0);
         border-radius: 5px 0 0 0;
-        padding: 5px 0 10px 10px;
+        padding: 10px;
     }
 
     .list-news {
         width: 100%;
+
+        .carousel-news {
+            padding: 5px;
+            padding-left: 0;
+            padding-right: 10px;
+        }
+
+        .carousel-news:last-child {
+            padding-right: 0;
+        }
     }
 
     @media (max-width: 739px) {
@@ -3128,7 +3141,6 @@ div {
             width: 100% !important;
             height: auto !important;
         }
-
     }
 }
 
@@ -3177,6 +3189,7 @@ div {
 
 .list-viewed {
     display: grid;
+    gap: 10px;
     // grid-template-columns: repeat(5, 1fr);
 }
 
@@ -3676,8 +3689,12 @@ div {
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
+    background-color: white;
+    border-radius: 5px;
     cursor: pointer;
+    margin-right: 10px;
     // border: 1px solid black;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.3);
 
     img {
         width: 100%;
@@ -4693,11 +4710,11 @@ div {
                 align-items: center;
                 opacity: 1;
                 transition: opacity 0.3s ease-in-out;
-    
+
                 b {
                     white-space: nowrap;
                 }
-    
+
                 &:hover {
                     opacity: 0.8;
                 }

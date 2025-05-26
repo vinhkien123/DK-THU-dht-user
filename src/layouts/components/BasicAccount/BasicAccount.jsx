@@ -13,7 +13,8 @@ const BasicAccount = ({ profile }) => {
     useEffect(() => {
         if (profile) {
             if (profile.priority !== -1) {
-                setFloor(profile.priority);
+                const f1 = profile.f1MatchRevenue;
+                setFloor(profile.priority + f1);
             } else {
                 const f1 = profile.f1MatchRevenue;
                 f1 === 0 || f1 === 1 || f1 === 2 ? setFloor(2) : f1 === 3 ? setFloor(7) : setFloor(f1 + 4);

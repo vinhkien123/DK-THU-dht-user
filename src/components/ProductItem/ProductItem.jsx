@@ -45,7 +45,7 @@ const ProductItem = ({ props }) => {
             <div style={{ flex: 1, fontSize: '1.1rem' }} className="name-product">
                 <p>{props.name}</p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', marginTop: '10px', justifyContent: 'center', gap: '20px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', marginTop: '10px', justifyContent: 'space-between', gap: '20px' }}>
                 <p className="price" style={{fontSize: '1.1rem'}}>
                     {currencyFormat(props.discount_price === null ? props.price : props.discount_price)}
                 </p>

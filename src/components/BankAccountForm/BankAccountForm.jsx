@@ -66,7 +66,12 @@ const BankAccountForm = ({ profile }) => {
                     name="bankCode"
                     rules={[{ required: true, message: 'Vui lòng chọn ngân hàng' }]}
                 >
-                    <Select showSearch placeholder="Chọn Ngân hàng">
+                    <Select
+                        showSearch
+                        placeholder="Chọn Ngân hàng"
+                        filterOption={(input, option) => option?.children?.toLowerCase().includes(input.toLowerCase())}
+                        optionLabelProp="children"
+                    >
                         {banks.map((item) => (
                             <Select.Option key={item.code} value={item.code}>
                                 {item.shortName}

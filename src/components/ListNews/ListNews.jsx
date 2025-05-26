@@ -19,7 +19,24 @@ const ListNews = () => {
 
     return (
         allNews && (
-            <GeneralList title={<h5>TIN TỨC</h5>}>
+            <GeneralList
+                title={
+                    <div
+                        style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            backgroundColor: 'var(--primary)',
+                            borderRadius: '5px',
+                            color: 'white',
+                        }}
+                    >
+                        <div>
+                            <h5>TIN TỨC</h5>
+                        </div>
+                    </div>
+                }
+            >
                 {allNews.array.map((item) => (
                     <NewsItem key={item.id} props={item} />
                 ))}

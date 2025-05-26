@@ -15,6 +15,7 @@ import { API_CONFIG } from './configs/apiConfig';
 import { showToast } from './utils/showToast';
 import { useProfile } from './hooks/useProfile';
 import 'dayjs/locale/vi';
+import locale from 'antd/locale/vi_VN';
 import dayjs from 'dayjs';
 import { ConfigProvider } from 'antd';
 
@@ -44,6 +45,7 @@ function App() {
     return (
         <>
             <ConfigProvider
+                locale={locale}
                 theme={{
                     token: {
                         colorPrimary: '#78ac2d',
