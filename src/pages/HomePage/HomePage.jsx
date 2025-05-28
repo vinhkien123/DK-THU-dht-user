@@ -99,15 +99,6 @@ const HomePage = () => {
                     </div>
                 )}
             </div>
-            {viewedItems.length > 0 && (
-                <div ref={refViewed} style={{ minHeight: '200px' }}>
-                    {viewViewd && (
-                        <div className="motion">
-                            <Viewed viewedItems={viewedItems} amount={5} />
-                        </div>
-                    )}
-                </div>
-            )}
             <div ref={refListCate} style={{ minHeight: '200px' }}>
                 {viewListCate &&
                     categories &&
@@ -117,7 +108,16 @@ const HomePage = () => {
                         </div>
                     ))}
             </div>
-            <div ref={refNews} style={{ minHeight: '200px' }}>
+            {viewedItems.length > 0 && (
+                <div ref={refViewed} style={{ minHeight: '200px' }}>
+                    {viewViewd && (
+                        <div className="motion">
+                            <Viewed viewedItems={viewedItems} amount={5} />
+                        </div>
+                    )}
+                </div>
+            )}
+            <div ref={refNews} className='mt-3' style={{ minHeight: '200px' }}>
                 {viewNews && (
                     <div className="motion">
                         <ListNews />

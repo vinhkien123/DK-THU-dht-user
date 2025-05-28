@@ -5,7 +5,7 @@ import { currencyFormat } from '~/utils/currencyFormat';
 import { parseImages } from '~/utils/parseImages';
 import { updateDiscount } from '~/utils/updateDiscount';
 
-const ProductItem = ({ props }) => {
+const ProductItem = ({ props, noTitle }) => {
     const navigate = useNavigate();
     const [img2, setImg2] = useState(false);
 
@@ -20,6 +20,11 @@ const ProductItem = ({ props }) => {
             onMouseEnter={() => setImg2(true)}
             onMouseLeave={() => setImg2(false)}
         >
+            {!noTitle && (
+                <div className={`banner-sold-out ${props.stock > 0 ? 'green' : 'red'}`}>
+                    {props.stock > 0 ? <p>Còn hàng</p> : <p>Hết hàng</p>}
+                </div>
+            )}
             <div className="img-div" style={{ flex: 1 }}>
                 <img
                     src={`${API_CONFIG.IMAGE_URL}/${parseImages(props.imgs)[0]}`}
@@ -34,7 +39,7 @@ const ProductItem = ({ props }) => {
                     className={`img abso ${img2 && parseImages(props.imgs)[1] ? '' : 'hidden'}`}
                 />
             </div>
-            {props.discount_price !== null && (
+            {props.discount_price !== null && !noTitle && (
                 <div className="banner-dis">
                     <b>-{updateDiscount(props.price, props.discount_price)}%</b>
                 </div>
@@ -45,14 +50,24 @@ const ProductItem = ({ props }) => {
             <div style={{ flex: 1, fontSize: '1.1rem' }} className="name-product">
                 <p>{props.name}</p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', marginTop: '10px', justifyContent: 'space-between', gap: '20px' }}>
-                <p className="price" style={{fontSize: '1.1rem'}}>
-                    {currencyFormat(props.discount_price === null ? props.price : props.discount_price)}
-                </p>
-                {props.discount_price !== null && (
-                    <span style={{ textDecoration: 'line-through' }}>{currencyFormat(props.price)}</span>
-                )}
-            </div>
+            {!noTitle && (
+                <div
+                    style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        marginTop: '10px',
+                        justifyContent: 'space-between',
+                        gap: '20px',
+                    }}
+                >
+                    <p className="price" style={{ fontSize: '1.1rem' }}>
+                        {currencyFormat(props.discount_price === null ? props.price : props.discount_price)}
+                    </p>
+                    {props.discount_price !== null && (
+                        <span style={{ textDecoration: 'line-through' }}>{currencyFormat(props.price)}</span>
+                    )}
+                </div>
+            )}
         </div>
     );
 };

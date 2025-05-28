@@ -14,9 +14,14 @@ export const getProductsBySubCategory = async (limit, page, subCategoryId, order
     return response.data.data;
 };
 
-export const getProductDetail = async (id) => {
-    const response = await axiosInstance.get(`/ecommerce/products/byId?id=${id}`);
-    return response.data.data;
+export const getProductDetail = async (id, navigate) => {
+    try {
+        const response = await axiosInstance.get(`/ecommerce/products/byId?id=${id}`);
+        return response.data.data;
+    } catch (error) {
+        navigate('/404');
+        console.log(error);
+    }
 };
 
 export const search = async (keyword) => {

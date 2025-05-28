@@ -14,7 +14,7 @@ const CounterButton = ({ count, onMinus, onPlus, onCount }) => {
             <div className="count">
                 <input
                     type="text"
-                    value={count !== '' ? count : 1}
+                    value={(count !== '' && count !== '0') ? count : 1}
                     onChange={(e) => onCount(justNumbers(e.target.value))}
                     style={{ maxWidth: '35px', textAlign: 'center' }}
                 />

@@ -28,6 +28,7 @@ import { FcFlashOn } from 'react-icons/fc';
 import { infoConfig } from '~/configs/infoConfig';
 import { HiOutlineBuildingOffice } from 'react-icons/hi2';
 import { LuClock } from 'react-icons/lu';
+import { showToast } from '~/utils/showToast';
 
 const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
     const [contactInfo, setContactInfo] = useState(false);
@@ -37,17 +38,21 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
     const navigate = useNavigate();
 
     const handleAddCart = () => {
-        dispatch(
-            addToCart({
-                id: product.id,
-                img: parseImages(product.imgs)[0],
-                name: product.name,
-                quantity: count,
-                search_text: product.search_text,
-                price: product.discount_price ?? product.price,
-            }),
-        );
-        successToast('Sản phẩm đã được thêm vào giỏ hàng');
+        if (product.stock === 0 || count > product.stock) {
+            showToast('Không đủ số lượng tồn kho', 'error');
+        } else {
+            dispatch(
+                addToCart({
+                    id: product.id,
+                    img: parseImages(product.imgs)[0],
+                    name: product.name,
+                    quantity: count,
+                    search_text: product.search_text,
+                    price: product.discount_price ?? product.price,
+                }),
+            );
+            successToast('Sản phẩm đã được thêm vào giỏ hàng');
+        }
     };
 
     const slideTo = (index) => {
@@ -56,15 +61,19 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
     };
 
     const handleBuy = () => {
-        navigate('/checkout', {
-            state: {
-                id: product.id,
-                quantity: count,
-                price: product.discount_price ?? product.price,
-                img: parseImages(product.imgs)[0],
-                name: product.name,
-            },
-        });
+        if (product.stock === 0 || count > product.stock) {
+            showToast('Không đủ số lượng tồn kho', 'error');
+        } else {
+            navigate('/checkout', {
+                state: {
+                    id: product.id,
+                    quantity: count,
+                    price: product.discount_price ?? product.price,
+                    img: parseImages(product.imgs)[0],
+                    name: product.name,
+                },
+            });
+        }
     };
 
     const handleOpenZalo = () => {
@@ -81,6 +90,15 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
         <div className="product-main common-div">
             <div className="d-flex justify-content-center product-main-1">
                 <div className="image-grid">
+                    <p
+                        style={{
+                            color: 'white',
+                            position: 'absolute',
+                        }}
+                        className={`banner-sold-out ${product.stock > 0 ? 'green' : 'red'}`}
+                    >
+                        {product.stock > 0 ? 'Còn hàng' : 'Hết hàng'}
+                    </p>
                     <div className="img-zoom">
                         <Swiper
                             onActiveIndexChange={({ realIndex }) => {
@@ -136,7 +154,9 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                 </div>
             </div>
             <div className="general-info">
-                <p style={{ fontWeight: 'bold', fontSize: '1.5rem' }}>{product.name.toUpperCase()}</p>
+                <div>
+                    <p style={{ fontWeight: 'bold', fontSize: '1.5rem' }}>{product.name.toUpperCase()}</p>
+                </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: '10px' }}>
                     <Rating initialValue={product.rating} size={20} readonly allowFraction />
                     <span>({product.total_rate > 0 ? `${product.total_rate} đánh giá` : 'Chưa có đánh giá nào'})</span>
@@ -208,26 +228,34 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         )}
                     </div>
                 </div>
-                {/* <div className="mt-4" style={{ fontSize: '1.2rem' }}>
-                    <span>Trạng thái:</span>
-                    <span style={{ marginLeft: '20px', color: 'rgb(247, 47, 47)' }}>
-                        {product.stock > 0 ? `Còn ${product.stock} sản phẩm có sẵn` : 'Hết hàng'}
-                    </span>
-                </div> */}
                 <div className="div-buy-product">
                     <div
                         className="mt-4 row-count"
-                        style={{ fontSize: '1.2rem', display: 'flex', gap: '20px', justifyContent: 'space-between' }}
+                        style={{ display: 'flex', gap: '20px', justifyContent: 'space-between' }}
                     >
-                        <div className="d-flex align-items-center gap-2">
-                            <span>Chọn số lượng:</span>
-                            <div>
-                                <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} onCount={onCount} />
+                        {product.stock > 0 ? (
+                            <div className="d-flex align-items-center gap-2">
+                                <span>Chọn số lượng:</span>
+                                <div>
+                                    <CounterButton count={count} onMinus={onMinus} onPlus={onPlus} onCount={onCount} />
+                                </div>
                             </div>
-                        </div>
+                        ) : (
+                            <div className="mt-2">
+                                <p
+                                    style={{
+                                        color: 'white',
+                                        borderRadius: '5px',
+                                    }}
+                                    className={`banner-sold-out ${product.stock > 0 ? 'green' : 'red'}`}
+                                >
+                                    Hết hàng
+                                </p>
+                            </div>
+                        )}
                         <div className="add-cart-button" onClick={handleAddCart}>
                             <FontAwesomeIcon icon={faCartShopping} size="lg" color="rgb(17, 166, 189)" />
-                            <p>Thêm vào giỏ</p>
+                            <p style={{ fontSize: '1.2rem' }}>Thêm vào giỏ</p>
                         </div>
                     </div>
                     <div className="row-button-div mt-3">
@@ -261,7 +289,6 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                         </div>
                     </div>
                 </div>
-
                 <div
                     style={{
                         border: '1px solid rgb(168, 168, 168)',

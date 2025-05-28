@@ -25,7 +25,7 @@ const ViewedPage = () => {
             {viewedItems.length > 0 ? (
                 <div className="list-viewed-page">
                     {viewedItems.map((item) => (
-                        <ProductItem key={item.id} props={item} />
+                        <ProductItem key={item.id} props={item} noTitle={true} />
                     ))}
                 </div>
             ) : (

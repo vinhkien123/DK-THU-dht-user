@@ -35,6 +35,9 @@ const ProductItemFlashsale = ({ props }) => {
             onMouseEnter={() => setImg2(true)}
             onMouseLeave={() => setImg2(false)}
         >
+            <div className={`banner-sold-out ${props.stock > 0 ? 'green' : 'red'}`}>
+                {props.stock > 0 ? <p>Còn hàng</p> : <p>Hết hàng</p>}
+            </div>
             <div className="img-div" style={{ flex: 1 }}>
                 <img
                     src={`${API_CONFIG.IMAGE_URL}/${parseImages(props.imgs)[0]}`}

@@ -55,7 +55,7 @@ const Viewed = ({ viewedItems, amount }) => {
             </div>
             <div className="list-viewed" style={{ gridTemplateColumns: `repeat(${number}, 1fr)` }}>
                 {viewedItems.slice(0, amount).map((item) => (
-                    <ProductItem key={item.id} props={item} />
+                    <ProductItem key={item.id} props={item} noTitle={true} />
                 ))}
             </div>
             {token && token !== null && (

@@ -18,6 +18,7 @@ import { addToCart } from '~/store/slices/CartSlices';
 import { addToViewed } from '~/store/slices/ViewedSlices';
 import { currencyFormat } from '~/utils/currencyFormat';
 import { parseImages } from '~/utils/parseImages';
+import { showToast } from '~/utils/showToast';
 import { successToast } from '~/utils/successToast';
 
 const ProductPage = () => {
@@ -39,28 +40,32 @@ const ProductPage = () => {
 
     const handleOk = () => {
         setIsModalOpen(false);
-        if (type === 'cart') {
-            dispatch(
-                addToCart({
-                    id: product.id,
-                    img: parseImages(product.imgs)[0],
-                    name: product.name,
-                    quantity: count,
-                    search_text: product.search_text,
-                    price: product.discount_price ?? product.price,
-                }),
-            );
-            successToast('Sản phẩm đã được thêm vào giỏ hàng');
+        if (product.stock === 0 || count > product.stock) {
+            showToast('Không đủ số lượng tồn kho', 'error');
         } else {
-            navigate('/checkout', {
-                state: {
-                    id: product.id,
-                    quantity: count,
-                    price: product.discount_price ?? product.price,
-                    img: parseImages(product.imgs)[0],
-                    name: product.name,
-                },
-            });
+            if (type === 'cart') {
+                dispatch(
+                    addToCart({
+                        id: product.id,
+                        img: parseImages(product.imgs)[0],
+                        name: product.name,
+                        quantity: count,
+                        search_text: product.search_text,
+                        price: product.discount_price ?? product.price,
+                    }),
+                );
+                successToast('Sản phẩm đã được thêm vào giỏ hàng');
+            } else {
+                navigate('/checkout', {
+                    state: {
+                        id: product.id,
+                        quantity: count,
+                        price: product.discount_price ?? product.price,
+                        img: parseImages(product.imgs)[0],
+                        name: product.name,
+                    },
+                });
+            }
         }
     };
 
@@ -90,12 +95,12 @@ const ProductPage = () => {
 
     useEffect(() => {
         const fetch = async () => {
-            const data = await getProductDetail(id);
+            const data = await getProductDetail(id, navigate);
             setProduct(data);
             setCount(1);
         };
         fetch();
-    }, [id]);
+    }, [id, navigate]);
 
     const handleCount = (value) => {
         console.log(value);
@@ -162,7 +167,7 @@ const ProductPage = () => {
                 </div>
                 <div className={`sticky-product ${isVisible ? 'show' : ''}`}>
                     <div className="wide grid sticky-div">
-                        <div className="sticky-flex">
+                        {/* <div className="sticky-flex">
                             <div style={{ maxWidth: '300px' }} className="name-sticky">
                                 <h5 className="title-name">{product.name}</h5>
                                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
@@ -178,21 +183,35 @@ const ProductPage = () => {
                                     )}
                                 </div>
                             </div>
-                            <div className="div-counter-button">
-                                <span>Chọn số lượng:</span>
-                                <div>
-                                    <CounterButton
-                                        count={count}
-                                        onMinus={handleMinus}
-                                        onPlus={handlePlus}
-                                        onCount={(value) => handleCount(value)}
-                                    />
+                            {product.stock > 0 ? (
+                                <div className="div-counter-button">
+                                    <span>Chọn số lượng:</span>
+                                    <div>
+                                        <CounterButton
+                                            count={count}
+                                            onMinus={handleMinus}
+                                            onPlus={handlePlus}
+                                            onCount={(value) => handleCount(value)}
+                                        />
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
+                            ) : (
+                                <div>
+                                    <p
+                                        style={{
+                                            color: 'white',
+                                            borderRadius: '5px',
+                                        }}
+                                        className={`banner-sold-out ${product.stock > 0 ? 'green' : 'red'}`}
+                                    >
+                                        Hết hàng
+                                    </p>
+                                </div>
+                            )}
+                        </div> */}
                         <div className="row-button-div" style={{ marginTop: 0 }}>
                             <div className="chat-button button">
-                                <div className="icon-button">
+                                <div className="icon-button icon1">
                                     <FontAwesomeIcon icon={faHeadset} size="lg" />
                                 </div>
                                 <div>
@@ -200,7 +219,7 @@ const ProductPage = () => {
                                 </div>
                             </div>
                             <div className="chat-button button" onClick={() => showModal('cart')}>
-                                <div className="icon-button">
+                                <div className="icon-button icon1">
                                     <FontAwesomeIcon icon={faCartShopping} size="lg" />
                                 </div>
                                 <div>
@@ -208,8 +227,8 @@ const ProductPage = () => {
                                 </div>
                             </div>
                             <div className="buy-button button" onClick={() => showModal('buy')}>
-                                <div className="icon-button">
-                                    <FontAwesomeIcon icon={faCreditCard} />
+                                <div className="icon-button icon1">
+                                    <FontAwesomeIcon icon={faCreditCard} size="lg" />
                                 </div>
                                 <div>
                                     <p className="text-center">Mua ngay</p>
@@ -249,17 +268,31 @@ const ProductPage = () => {
                             )}
                         </div>
                     </div>
-                    <div className="d-flex justify-content-between mt-4">
-                        <span>Chọn số lượng:</span>
-                        <div>
-                            <CounterButton
-                                count={count}
-                                onMinus={handleMinus}
-                                onPlus={handlePlus}
-                                onCount={(value) => handleCount(value)}
-                            />
+                    {product.stock > 0 ? (
+                        <div className="d-flex justify-content-between mt-4">
+                            <span>Chọn số lượng:</span>
+                            <div>
+                                <CounterButton
+                                    count={count}
+                                    onMinus={handleMinus}
+                                    onPlus={handlePlus}
+                                    onCount={(value) => handleCount(value)}
+                                />
+                            </div>
                         </div>
-                    </div>
+                    ) : (
+                        <div className="mt-4">
+                            <p
+                                style={{
+                                    color: 'white',
+                                    borderRadius: '5px',
+                                }}
+                                className={`banner-sold-out ${product.stock > 0 ? 'green' : 'red'}`}
+                            >
+                                Hết hàng
+                            </p>
+                        </div>
+                    )}
                 </div>
             </Modal>
         </>
