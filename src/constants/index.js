@@ -199,3 +199,45 @@ export const texts = [
     'Tặng máy chạy bộ HTM-509',
     'Tặng 10kg túi hút chân không mặt trơn B1D',
 ];
+
+export const policy = [
+    // {
+    //     link: '/news',
+    // },
+    {
+        link: '/warranty-center',
+        type: 'trungtambaohanh',
+    },
+    // {
+    //     link: '/installment-consultation',
+    //     type: ''
+    // },
+    {
+        link: '/regulatory-policy',
+        type: 'chinhsachquydinh',
+    },
+    {
+        link: '/privacy-policy',
+        type: 'chinhsachbaomat',
+    },
+    {
+        link: '/delivery-policy',
+        type: 'chinhsachgiaohang',
+    },
+    {
+        link: '/warranty-policy',
+        type: 'chinhsachbaohanh',
+    },
+    {
+        link: '/return policy',
+        type: 'chinhsachdoitrahang',
+    },
+    {
+        link: '/ordering-instructions',
+        type: 'huongdandathang',
+    },
+    {
+        link: '/payment-delivery',
+        type: 'thanhtoanvagiaohang',
+    },
+];

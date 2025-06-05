@@ -26,8 +26,6 @@ const ListCategory = ({ categoryId, categoryName, categorySlug }) => {
         navigate(`/shop/${categorySlug}/${categoryId}`);
     };
 
-    console.log(categoryId);
-
     return (
         products?.total > 0 && (
             <div className="list-cate-div">

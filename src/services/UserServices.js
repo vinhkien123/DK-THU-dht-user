@@ -156,6 +156,16 @@ export const updateBankInfo = async (data) => {
     }
 };
 
+export const sendOTPBank = async () => {
+    try {
+        const response = await axiosInstance.post(`/user/sendOTPBank`);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
 export const claimExtraCashback = async (data) => {
     try {
         processing('Đang xử lý giao dịch');

@@ -2540,9 +2540,18 @@ div {
         height: 70px;
     }
 
-    // .input-date {
-    //     height: 100px;
-    // }
+    .hidden-time {
+        opacity: 0;
+        // visibility: hidden;
+        max-height: 0;
+        transition: opacity 0.3s ease-in-out, max-height 0.3s ease-in-out;
+    }
+    
+    .time {
+        opacity: 1;
+        max-height: 100px;
+        transition: opacity 0.3s ease-in-out, max-height 0.3s ease-in-out;
+    }
 }
 
 .edit-account-div {
@@ -3756,6 +3765,8 @@ div {
 .news-page {
     text-align: justify;
     width: auto;
+    display: flex;
+    flex-direction: column;
 
     h2 {
         font-weight: 700;

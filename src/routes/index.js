@@ -25,6 +25,7 @@ import InstallmentConsultation from '~/pages/InstallmentConsultation/Installment
 import ResetPasswordPage from '~/pages/ResetPasswordPage/ResetPasswordPage';
 import AboutUsPage from '~/pages/AboutUsPage/AboutUsPage';
 import SupportPage from '~/pages/SupportPage/SupportPage';
+import { policy } from '~/constants';
 
 const publicRoutes = [
     {
@@ -63,10 +64,22 @@ const publicRoutes = [
         path: '/reset-password',
         component: ResetPasswordPage,
     },
-    {
-        path: '/warranty-center',
-        component: WarrantyCenter,
-    },
+    // {
+    //     path: '/warranty-center',
+    //     component: NewPage,
+    // },
+    // {
+    //     path: '/regulatory-policy',
+    //     component: NewPage,
+    // },
+    // {
+    //     path: '/privacy-policy',
+    //     component: NewPage,
+    // },
+    ...policy.map((item) => ({
+        path: item.link,
+        component: NewPage,
+    })),
     {
         path: '/installment-consultation',
         component: InstallmentConsultation,

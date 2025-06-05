@@ -1,17 +1,22 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button, Checkbox, Form, Input, Select } from 'antd';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 // import { useLocation } from 'react-router-dom';
 import { banks } from '~/data';
 import useScrollToHashElement from '~/hooks/useScrollToHashElement';
-import { updateBankInfo } from '~/services/UserServices';
+import { sendOTPBank, updateBankInfo } from '~/services/UserServices';
 import { justNumbers } from '~/utils/justNumbers';
 import { nameBank } from '~/utils/nameBank';
 
 const BankAccountForm = ({ profile }) => {
     const [form] = Form.useForm();
+    const [countdown, setCountdown] = useState(30);
+    const [showTime, setShowTime] = useState(false);
     // const { hash } = useLocation();
-    useScrollToHashElement()
+    useScrollToHashElement();
+    const timerRef = useRef(null);
+    const [loading, setLoading] = useState(false);
+    const [notification, setNotification] = useState(false);
 
     // useEffect(() => {
     //     if (!hash) return;
@@ -43,19 +48,60 @@ const BankAccountForm = ({ profile }) => {
     });
 
     const handleUpdate = async () => {
+        setNotification(false);
         try {
             const valid = await form.validateFields();
             const { check, ...data } = valid;
-            // console.log(check);
-            // const value =
             const value = await mutation.mutateAsync(data);
             if (value) {
-                form.setFieldsValue({ check: false });
+                // form.setFieldsValue({ check: false });
+                form.resetFields();
+                setShowTime(false);
             }
         } catch (error) {
             console.error('Lỗi validate:', error);
         }
     };
+
+    const handleOtp = async () => {
+        if (loading) return;
+
+        setLoading(true);
+
+        try {
+            const data = await sendOTPBank();
+            if (data) {
+                setShowTime(true);
+                setNotification(true)
+
+                if (timerRef.current) {
+                    clearInterval(timerRef.current);
+                    timerRef.current = null;
+                }
+
+                setCountdown(30);
+
+                timerRef.current = setInterval(() => {
+                    setCountdown((pre) => {
+                        if (pre > 1) return pre - 1;
+
+                        clearInterval(timerRef.current);
+                        timerRef.current = null;
+                        setShowTime(false);
+                        return 0;
+                    });
+                }, 1000);
+            }
+        } catch (err) {
+            console.error('Gửi OTP lỗi:', err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        return () => clearInterval(timerRef.current);
+    }, []);
 
     return (
         <div className="border-account-div" id="bank-info">
@@ -114,6 +160,40 @@ const BankAccountForm = ({ profile }) => {
                         }}
                     />
                 </Form.Item>
+                <div className="d-flex align-items-start gap-3 justify-content-between">
+                    <Form.Item
+                        label={<b>Mã OTP</b>}
+                        name="otp"
+                        style={{ flex: 1 }}
+                        rules={[{ required: true, message: 'Vui lòng nhập mã OTP' }]}
+                    >
+                        <Input
+                            placeholder="Nhập mã OTP"
+                            name="otp"
+                            onChange={(e) => {
+                                form.setFieldsValue({ otp: e.target.value });
+                            }}
+                        />
+                    </Form.Item>
+                    <Form.Item label={<span style={{ visibility: 'hidden' }}>Gửi mã</span>}>
+                        <Button
+                            loading={loading}
+                            className={`button-update ${showTime ? 'block' : ''}`}
+                            style={{ width: 'fit-content' }}
+                            onClick={handleOtp}
+                        >
+                            <b>Gửi mã</b>
+                        </Button>
+                    </Form.Item>
+                </div>
+                <div style={{ fontSize: '0.95rem' }}>
+                    <p className={notification ? 'time' : 'hidden-time'}>
+                        Mã đã được gửi đến email của bạn. Vui lòng kiểm tra email để tiếp tục.
+                    </p>
+                    <p className={showTime ? 'time' : 'hidden-time'}>
+                        Chưa nhận được mã? Gửi lại mã sau <b>{countdown}</b> giây.
+                    </p>
+                </div>
                 <Form.Item
                     name="check"
                     valuePropName="checked"

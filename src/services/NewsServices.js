@@ -9,11 +9,22 @@ export const getAllNews = async (limit, page) => {
     }
 };
 
-export const getNews = async (id) => {
+export const getNews = async (id, navigate) => {
     try {
         const response = await axiosInstance.get(`/ecommerce/post/id?id=${id}`);
         return response.data.data;
     } catch (error) {
+        navigate('/404');
+        console.log(error);
+    }
+};
+
+export const getPolicy = async (type, navigate) => {
+    try {
+        const response = await axiosInstance.get(`/ecommerce/policy?type=${type}`);
+        return response.data.data;
+    } catch (error) {
+        navigate('/404');
         console.log(error);
     }
 };

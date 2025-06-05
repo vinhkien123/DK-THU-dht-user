@@ -1,19 +1,27 @@
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import React, { useEffect, useRef } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Loading from '~/components/Loading/Loading';
 import { API_CONFIG } from '~/configs/apiConfig';
+import { policy } from '~/constants';
 import InformationLayout from '~/layouts/InformationLayout/InformationLayout';
-import { getNews } from '~/services/NewsServices';
+import { getNews, getPolicy } from '~/services/NewsServices';
 
 const NewPage = () => {
     const { id } = useParams();
     const contentRef = useRef();
+    const location = useLocation();
+    const isNews = location.pathname.startsWith('/news');
+    const navigate = useNavigate()
+    // console.log(location.pathname);
 
     const { data: news, isLoading } = useQuery({
-        queryKey: ['news', id],
-        queryFn: () => getNews(id),
+        queryKey: ['news', id, location],
+        queryFn: () =>
+            isNews
+                ? getNews(id, navigate)
+                : getPolicy(policy[policy.findIndex((item) => item.link === location.pathname)]?.type, navigate),
     });
 
     useEffect(() => {
@@ -60,8 +68,6 @@ const NewPage = () => {
         };
     }, [news]);
 
-    // console.log(contentRef.current);
-
     if (isLoading) {
         return <Loading />;
     }
@@ -70,17 +76,20 @@ const NewPage = () => {
         <InformationLayout>
             <div className="news-page motion">
                 <h2>{news.title}</h2>
-                <i className="mt-3">
-                    <b>Ngày đăng:</b> {dayjs(news.created_at).format('hh:mm')}{' '}
-                    {dayjs(news.created_at).format('dddd, DD/MM/YYYY').charAt(0).toUpperCase() +
-                        dayjs(news.created_at).format('dddd, DD/MM/YYYY').slice(1)}
-                </i>
+                {isNews && (
+                    <i className="mt-3">
+                        <b>Ngày đăng:</b> {dayjs(news.created_at).format('hh:mm')}{' '}
+                        {dayjs(news.created_at).format('dddd, DD/MM/YYYY').charAt(0).toUpperCase() +
+                            dayjs(news.created_at).format('dddd, DD/MM/YYYY').slice(1)}
+                    </i>
+                )}
                 <h4 className="mt-5">{news.metadata.summary}</h4>
                 <img
+                    style={!isNews ? { order: -1, width: '100%', marginBottom: '20px' } : { marginTop: '20px' }}
                     src={`${API_CONFIG.IMAGE_URL}/${news.img}`}
                     // style={{ width: '80%', height: 'auto' }}
                     alt=""
-                    className="mt-3 img"
+                    className="img"
                 />
                 <div ref={contentRef} className="mt-5" dangerouslySetInnerHTML={{ __html: news.content }}></div>
             </div>

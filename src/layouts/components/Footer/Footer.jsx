@@ -48,33 +48,33 @@ const Footer = () => {
                 </div>
                 <div className="d-flex flex-column gap-2">
                     <h5>Hỗ trợ khách hàng</h5>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/regulatory-policy" className="link-no-underline">
                         <p>Chính sách quy định</p>
                     </Link>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/privacy-policy" className="link-no-underline">
                         <p>Chính sách bảo mật</p>
                     </Link>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/delivery-policy" className="link-no-underline">
                         <p>Chính sách giao hàng</p>
                     </Link>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/warranty-policy" className="link-no-underline">
                         <p>Chính sách bảo hành</p>
                     </Link>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/return policy" className="link-no-underline">
                         <p>Chính sách đổi trả hàng</p>
                     </Link>
                     <Link to="/warranty-center" className="link-no-underline">
                         <p>Trung tâm Bảo hành</p>
                     </Link>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/ordering-instructions" className="link-no-underline">
                         <p>Hướng dẫn đặt hàng</p>
                     </Link>
-                    <Link to="" className="link-no-underline">
+                    <Link to="/payment-delivery" className="link-no-underline">
                         <p>Thanh toán & giao hàng</p>
                     </Link>
-                    <Link to="/installment-consultation" className="link-no-underline">
+                    {/* <Link to="/installment-consultation" className="link-no-underline">
                         <p>Tư vấn trả góp</p>
-                    </Link>
+                    </Link> */}
                 </div>
                 <div className="d-flex flex-column gap-2">
                     <h5>Quản lý tài khoản</h5>

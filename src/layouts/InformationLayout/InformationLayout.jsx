@@ -17,10 +17,18 @@ const InformationLayout = ({ children }) => {
                 <div className="common-div">
                     <h4>Chính sách và quy định</h4>
                     <ul className="mt-3 d-flex flex-column gap-3">
-                        <li>Chính sách và quy định chung</li>
-                        <li>Chính sách bảo mật</li>
-                        <li>Chính sách giao hàng</li>
-                        <li>Chính sách bảo hành</li>
+                        <li>
+                            <Link to={'/regulatory-policy'}>Chính sách và quy định chung</Link>
+                        </li>
+                        <li>
+                            <Link to={'/privacy-policy'}>Chính sách bảo mật</Link>
+                        </li>
+                        <li>
+                            <Link to={'/delivery-policy'}>Chính sách giao hàng</Link>
+                        </li>
+                        <li>
+                            <Link to={'/warranty-policy'}>Chính sách bảo hành</Link>
+                        </li>
                     </ul>
                 </div>
                 <div className="common-div">

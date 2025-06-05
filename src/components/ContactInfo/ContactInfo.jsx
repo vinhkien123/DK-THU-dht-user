@@ -77,14 +77,12 @@ const ContactInfo = () => {
                     <div className="mt-3 d-flex flex-column gap-3">
                         <Form.Item>
                             <Form.Item
-                                // name="year"
                                 rules={[{ required: true }]}
                                 style={{ display: 'inline-block', width: 'calc(50% - 8px)' }}
                             >
                                 <Input placeholder="Họ và tên" />
                             </Form.Item>
                             <Form.Item
-                                // name="month"
                                 rules={[{ required: true }]}
                                 style={{ display: 'inline-block', width: 'calc(50% - 8px)', marginLeft: '16px' }}
                             >
