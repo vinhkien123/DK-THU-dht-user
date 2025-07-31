@@ -37,7 +37,7 @@ const InformationLayout = ({ children }) => {
                         <li>
                             <Link to={'/sign-in'}>Đăng ký/Đăng nhập</Link>
                         </li>
-                        <li>Mã giảm giá</li>
+                        {/* <li>Mã giảm giá</li> */}
                         <li>
                             <Link to={'/account/edit-account'}>Thay đổi thông tin</Link>
                         </li>

@@ -5,16 +5,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { alert } from '~/utils/alert';
 import { useDispatch } from 'react-redux';
 import { logoutAccount } from '~/store/slices/authSlices';
-// import { successToast } from '~/utils/successToast';
 import { removeAllCart } from '~/store/slices/CartSlices';
 import { removeViewed } from '~/store/slices/ViewedSlices';
-import { API_CONFIG } from '~/configs/apiConfig';
-// import { useCopy } from '~/hooks/useCopy';
-import { IoCheckmarkDone, IoWarningOutline } from 'react-icons/io5';
+import { IoWarningOutline } from 'react-icons/io5';
 import { useProfile } from '~/hooks/useProfile';
 import Loading from '~/components/Loading/Loading';
-import { FaStar } from 'react-icons/fa';
 import BasicAccount from '../components/BasicAccount/BasicAccount';
+import { useGetNoti } from '~/hooks/useGetNoti';
 
 const AccountLayout = ({ children }) => {
     const { data: profile, isLoading } = useProfile();
@@ -22,6 +19,8 @@ const AccountLayout = ({ children }) => {
     const location = useLocation();
     const dispatch = useDispatch();
     const [show, setShow] = useState(false);
+    const { data } = useGetNoti({ page: 1 });
+
     // const { copy, handleCopy } = useCopy();
 
     const currentPath = location.pathname.replace('/account', '');
@@ -51,7 +50,7 @@ const AccountLayout = ({ children }) => {
             <div className="sidebar motion">
                 <div className="menu-item first">
                     <BasicAccount profile={profile} />
-                    
+
                     {/* </div> */}
                 </div>
                 <div>
@@ -71,7 +70,12 @@ const AccountLayout = ({ children }) => {
                                     className={`menu-item menu ${currentPath === item.link ? 'select' : ''}`}
                                 >
                                     <div className="item-first">
-                                        <img className="icon-menu" src={item.icon} alt="" />
+                                        <div>
+                                            <img className="icon-menu" src={item.icon} alt="" />
+                                            {item.name === 'Thông báo' && data?.totalUnread > 0 && (
+                                                <p>{data?.totalUnread > 9 ? '9+' : data?.totalUnread}</p>
+                                            )}
+                                        </div>
                                         <p>{item.name}</p>
                                     </div>
                                     {/* {currentPath === item.link && <IoIosArrowUp className="arrow" />} */}
@@ -89,11 +93,20 @@ const AccountLayout = ({ children }) => {
                         >
                             <div className={`menu-item menu select`}>
                                 <div className="item-first">
-                                    <img
-                                        className="icon-menu"
-                                        src={sidebarItem[sidebarItem.findIndex((i) => i.link === currentPath)]?.icon}
-                                        alt=""
-                                    />
+                                    <div>
+                                        <img
+                                            className="icon-menu"
+                                            src={
+                                                sidebarItem[sidebarItem.findIndex((i) => i.link === currentPath)]?.icon
+                                            }
+                                            alt=""
+                                        />
+                                        {sidebarItem[sidebarItem.findIndex((i) => i.link === currentPath)]?.name ===
+                                            'Thông báo' &&
+                                            data?.totalUnread > 0 && (
+                                                <p>{data?.totalUnread > 9 ? '9+' : data?.totalUnread}</p>
+                                            )}
+                                    </div>
                                     <p>{sidebarItem[sidebarItem.findIndex((i) => i.link === currentPath)]?.name}</p>
                                 </div>
                                 <IoIosArrowUp className="arrow" />

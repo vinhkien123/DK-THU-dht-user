@@ -60,7 +60,7 @@ const Footer = () => {
                     <Link to="/warranty-policy" className="link-no-underline">
                         <p>Chính sách bảo hành</p>
                     </Link>
-                    <Link to="/return policy" className="link-no-underline">
+                    <Link to="/return-policy" className="link-no-underline">
                         <p>Chính sách đổi trả hàng</p>
                     </Link>
                     <Link to="/warranty-center" className="link-no-underline">

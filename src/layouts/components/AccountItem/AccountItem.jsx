@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { logoutAccount } from '~/store/slices/authSlices';
 import { removeAllCart } from '~/store/slices/CartSlices';
 import { removeViewed } from '~/store/slices/ViewedSlices';
+import { GoBell } from 'react-icons/go';
 // import { successToast } from '~/utils/successToast';
 
 const AccountItem = ({ onClose }) => {
@@ -21,15 +22,25 @@ const AccountItem = ({ onClose }) => {
         dispatch(logoutAccount());
         dispatch(removeAllCart());
         dispatch(removeViewed());
-        onClose()
+        onClose();
     };
-    
+
     return (
         <div className="py-3 d-flex flex-column gap-3">
             <div onClick={() => handleLink('/account')} className="d-flex align-items-center gap-1 link-down">
                 <FaRegIdCard />
                 <p>Hồ sơ cá nhân</p>
             </div>
+            {/* <div
+                onClick={() => {
+                    handleShowNoti();
+                    onClose();
+                }}
+                className="d-flex align-items-center gap-1 link-down"
+            >
+                <GoBell />
+                <p>Thông báo</p>
+            </div> */}
             <div
                 onClick={handleLogout}
                 className="d-flex align-items-center gap-1 link-down"

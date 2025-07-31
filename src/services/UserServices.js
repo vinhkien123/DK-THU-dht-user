@@ -119,6 +119,43 @@ export const transferWallet = async (data) => {
     }
 };
 
+// export const buyShare = async (data, type, limit, page) => {
+//     try {
+//         processing('Đang xử lý giao dịch');
+//         const response = await axiosInstance.post(`/user/historyData?type=${type}&limit=${limit}&page=${page}`, data);
+//         Swal.close();
+//         successToast(response.data.message);
+//         return response.data.data;
+//     } catch (error) {
+//         Swal.close();
+//         showToast(error.response.data.message, 'error');
+//         console.log(error);
+//     }
+// };
+
+export const buyShare = async (data) => {
+    try {
+        processing('Đang xử lý giao dịch');
+        const response = await axiosInstance.post(`/user/buyShare`, data);
+        Swal.close();
+        successToast(response.data.message);
+        return response.data.data;
+    } catch (error) {
+        Swal.close();
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const sharePrice = async () => {
+    try {
+        const response = await axiosInstance.get(`/ecommerce/sharePrice`);
+        return response.data.data;
+    } catch (error) {
+        console.log(error);
+    }
+};
+
 export const balanceChangeHistory = async (wallet, limit, page) => {
     try {
         const response = await axiosInstance.get(
@@ -220,8 +257,37 @@ export const downline = async () => {
 
 export const directF1 = async () => {
     try {
-        // await new Promise((resolve) => setTimeout(resolve, 1000));
         const response = await axiosInstance.get(`/user/directF1`);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const notifications = async (limit, page) => {
+    try {
+        const response = await axiosInstance.get(`/user/notifications?limit=${limit}&page=${page}`);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const readOne = async (notificationId) => {
+    try {
+        const response = await axiosInstance.post(`/user/notifications/readOne`, notificationId);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const readAll = async () => {
+    try {
+        const response = await axiosInstance.post(`/user/notifications/readAll`);
         return response.data.data;
     } catch (error) {
         showToast(error.response.data.message, 'error');

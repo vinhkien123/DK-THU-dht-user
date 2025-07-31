@@ -1,68 +1,5 @@
 import images from '../assets/images';
 
-export const listCate = [
-    {
-        img: images.cate1,
-        name: 'Mỹ phẩm & Làm đẹp',
-    },
-    {
-        img: images.cate2,
-        name: 'Y tế & Sức khoẻ',
-    },
-    {
-        img: images.cate3,
-        name: 'Điện máy - điện lạnh',
-    },
-    {
-        img: images.cate4,
-        name: 'Điện máy - điện lạnh',
-    },
-    {
-        img: images.cate5,
-        name: 'Đồ gia dụng',
-    },
-    {
-        img: images.cate6,
-        name: 'Điện dân dụng',
-    },
-    {
-        img: images.cate7,
-        name: 'Công cụ & Dụng cụ',
-    },
-    {
-        img: images.cate8,
-        name: 'Thiết bị công nghiệp',
-    },
-    {
-        img: images.cate9,
-        name: 'Thiết bị số & Phụ kiện',
-    },
-    {
-        img: images.cate10,
-        name: 'Nhà cửa & Đời sống',
-    },
-    {
-        img: images.cate11,
-        name: 'Thiết bị văn phòng',
-    },
-    {
-        img: images.cate12,
-        name: 'Mẹ và bé',
-    },
-    {
-        img: images.cate13,
-        name: 'Phụ kiện ô tô, xe hơi',
-    },
-    {
-        img: images.cate14,
-        name: 'Thời trang & Du lịch',
-    },
-    {
-        img: images.cate15,
-        name: 'Bách hoá tổng hợp',
-    },
-];
-
 export const products = [
     {
         id: 1,
@@ -95,9 +32,19 @@ export const sidebarItem = [
         link: '/edit-account',
     },
     {
+        icon: images.bell,
+        name: 'Thông báo',
+        link: '/notifications',
+    },
+    {
         icon: images.systemtree,
         name: 'Hệ thống',
         link: '/system',
+    },
+    {
+        icon: images.shareholder,
+        name: 'Cổ phần',
+        link: '/equity',
     },
     {
         icon: images.muahang,
@@ -186,6 +133,7 @@ export const typeBalance = {
     pendingCommissionDeduction: 'Trừ hoa hồng hết hạn',
     selfTransferPendingCommissionDHT: 'Chuyển điểm hoa hồng chưa nhận',
     shareRevenue: 'Đồng chia doanh số',
+    buyShare: 'Cổ phần',
 };
 
 export const statusTransaction = {
@@ -229,7 +177,7 @@ export const policy = [
         type: 'chinhsachbaohanh',
     },
     {
-        link: '/return policy',
+        link: '/return-policy',
         type: 'chinhsachdoitrahang',
     },
     {

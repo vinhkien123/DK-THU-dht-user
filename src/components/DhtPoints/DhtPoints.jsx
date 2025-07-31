@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { IoMdCopy } from 'react-icons/io';
 import { IoCheckmarkDone } from 'react-icons/io5';
 // import { useSelector } from 'react-redux';
@@ -18,37 +18,48 @@ const DhtPoints = () => {
     const [info, setInfo] = useState();
     const { copy, handleCopy } = useCopy();
     const [status, setStatus] = useState({});
-    const point = Form.useWatch('point', form);
+    // const point = Form.useWatch('point', form);
     useScrollToHashElement(10);
 
-    useEffect(() => {
-        const fetch = async () => {
-            if (profile && form.getFieldValue('point')) {
-                const data = await depositBank();
-                // console.log(point, form.getFieldValue('point'), data.img);
-                setInfo({
-                    ...data,
-                    img: data.img
-                        .replace('AMOUNT', Number(form.getFieldValue('point')))
-                        .replace('CONTENT', `DHT${profile.phone}`)
-                        .replace('CONTENT', data.accountName),
-                });
-            }
-        };
-        fetch();
-    }, [point, profile, form]);
+    // console.log(form.getFieldValue('point'));
+
+    // useEffect(() => {
+    //     const fetch = async () => {
+    //         if (profile && form.getFieldValue('point')) {
+    //             const data = await depositBank();
+    //             setInfo({
+    //                 ...data,
+    //                 img: data.img
+    //                     .replace('AMOUNT', Number(form.getFieldValue('point')))
+    //                     .replace('CONTENT', `DHT${profile.phone}`)
+    //                     .replace('CONTENT', data.accountName),
+    //             });
+    //         }
+    //     };
+    //     fetch();
+    // }, [point, profile, form]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         await form.validateFields();
         if (Number(form.getFieldValue('point')) === 0) {
             setStatus({ validateStatus: 'error', errorMsg: 'Vui lòng nhập số điểm' });
-        } else setChange(true);
+        } else {
+            const data = await depositBank();
+            setInfo({
+                ...data,
+                img: data.img
+                    .replace('AMOUNT', Number(form.getFieldValue('point')))
+                    .replace('CONTENT', `DHT${profile.phone}`)
+                    .replace('CONTENT', data.accountName),
+            });
+            setChange(true);
+        }
         // console.log('bb', form.getFieldValue('point'));
     };
 
     return (
-        <div className="border-account-div" id='dht-point'>
+        <div className="border-account-div" id="dht-point">
             <h5 className="mb-3">NẠP ĐIỂM DHT</h5>
             {change && info ? (
                 <div>

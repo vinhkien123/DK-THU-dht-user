@@ -77,14 +77,20 @@ import fire from './fire.png';
 import framevoucher from './frame-voucher.svg';
 import zaloicon2 from './zalo-icon2.webp';
 import tamnhin from './tamnhin.svg';
+import share from './share.svg';
 import sumenh from './sumenh.svg';
 import giatri from './giatri.svg';
 import logowhite from './logo-white.png';
 import cogai from './cogai.png';
 import cogai1 from './cogai1.png';
+import shareholder from './shareholder.png';
+import bell from './notification.png';
 
 const images = {
     dht,
+    bell,
+    shareholder,
+    share,
     fire,
     cogai,
     cogai1,

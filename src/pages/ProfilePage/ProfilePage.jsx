@@ -154,7 +154,7 @@ const ProfilePage = () => {
                         <TransferPersonalPoints
                             title="CHUYỂN ĐIỂM VÍ TIÊU DÙNG"
                             selectOptions={[
-                                { value: 'wallet_dht', label: 'Ví DHT' },
+                                // { value: 'wallet_dht', label: 'Ví DHT' },
                                 { value: 'wallet_commission', label: 'Ví hoa hồng' },
                             ]}
                             fromWallet="wallet_consuming"

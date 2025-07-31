@@ -2202,7 +2202,7 @@ div {
         .chat {
             // cursor: default;
             position: absolute;
-            width: 200px;
+            width: 100px;
             transform: translate(-80%, -150%);
 
             .chat-2 {
@@ -2219,6 +2219,7 @@ div {
                     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
                     // width: 200px;
                     color: #d33838;
+                    text-align: center;
                 }
 
                 .circle {
@@ -2381,6 +2382,24 @@ div {
                 .item-first {
                     display: flex;
                     gap: 10px;
+
+                    div {
+                        position: relative;
+
+                        p {
+                            position: absolute;
+                            top: -10px;
+                            right: -10px;
+                            background-color: var(--banner-color);
+                            color: #fff;
+                            border-radius: 50%;
+                            height: 20px;
+                            width: 20px;
+                            text-align: center;
+                            // align-mi
+                            font-size: 0.9rem;
+                        }
+                    }
                 }
 
                 &.select {
@@ -2500,7 +2519,7 @@ div {
                 opacity: 0;
 
                 &.show-list {
-                    max-height: 500px;
+                    max-height: 600px;
                     opacity: 1;
                 }
             }
@@ -2546,7 +2565,7 @@ div {
         max-height: 0;
         transition: opacity 0.3s ease-in-out, max-height 0.3s ease-in-out;
     }
-    
+
     .time {
         opacity: 1;
         max-height: 100px;
@@ -3214,13 +3233,27 @@ div {
     align-items: center;
     justify-content: center;
     background-color: white;
-    margin: 10px 0;
     gap: 20px;
 
     .title {
-        font-size: 6rem;
+        font-size: 11rem;
         font-weight: 800;
         color: gray;
+    }
+
+    @media (max-width: 1023px) {
+        flex-direction: column;
+        gap: 0;
+
+        .title {
+            font-size: 8rem;
+        }
+
+        .found-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
     }
 }
 
@@ -4797,5 +4830,108 @@ div {
                 width: 100%;
             }
         }
+    }
+}
+
+.equity-div {
+    .equity-head1 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .equity-head2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    @media (max-width: 739px) {
+        .equity-head1 {
+            grid-template-columns: 1fr;
+        }
+
+        .equity-head2 {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (min-width: 740px) and (max-width: 1023px) {
+        .equity-head1 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .equity-head2 {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+.notifi-div {
+    background-color: #fff;
+    // padding: 10px;
+
+    .notifi-item {
+        padding: 10px 0;
+        cursor: pointer;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        // width: 100%;
+        min-width: 0;
+
+        h5 {
+            // color: var(--text-primary);
+            font-weight: bold;
+        }
+
+        .time {
+            color: gray;
+        }
+
+        .cicrle {
+            width: 15px;
+            height: 15px;
+            content: '';
+            background-color: var(--primary);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.3s ease-in-out;
+
+            &.noread {
+                transform: scale(1);
+            }
+        }
+
+        &:hover {
+            h5 {
+                color: var(--primary);
+            }
+        }
+    }
+
+    .read-all {
+        cursor: pointer;
+
+        &:hover {
+            color: var(--primary);
+            transition: color 0.2s ease-in-out;
+        }
+    }
+}
+
+.noti-modal {
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    img {
+        width: 100% !important;
+        height: auto;
+    }
+
+    @media (max-width: 739px) {
+        max-height: 50vh;
     }
 }

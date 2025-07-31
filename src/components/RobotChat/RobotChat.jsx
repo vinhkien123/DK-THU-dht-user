@@ -31,7 +31,7 @@ const RobotChat = () => {
                 <div className="chat">
                     <div className="chat-2">
                         <div className="chat-text">
-                            <p>Liên hệ ngay với {infoConfig.shortName} để được tư vấn sản phẩm !</p>
+                            <p>Liên hệ ngay!</p>
                         </div>
                         <div className="circle big"></div>
                         <div className="circle small"></div>

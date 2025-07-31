@@ -393,14 +393,14 @@ const ProductHeader = ({ product, count, onMinus, onPlus, onCount }) => {
                     <p>Trung tâm bảo hành</p>
                 </Link>
                 <hr />
-                <Link className="link-no-underline d-flex gap-2">
+                <Link to={'/ordering-instructions'} className="link-no-underline d-flex gap-2">
                     <img src={images.shipping} alt="" className="icon" />
-                    <p>Trung tâm giao hàng</p>
+                    <p>Hướng dẫn đặt hàng</p>
                 </Link>
                 <hr />
-                <Link className="link-no-underline d-flex gap-2">
+                <Link to={'/payment-delivery'} className="link-no-underline d-flex gap-2">
                     <img src={images.uytin} alt="" className="icon" />
-                    <p>Hướng dẫn thanh toán</p>
+                    <p>Thanh toán & giao hàng</p>
                 </Link>
                 <hr />
                 <b>Chat với {infoConfig.shortName}</b>

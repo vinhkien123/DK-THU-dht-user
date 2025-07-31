@@ -56,7 +56,7 @@ const WalletHistory = () => {
                         <Select.Option value="wallet_commission">Ví hoa hồng</Select.Option>
                         <Select.Option value="wallet_shopping">Ví mua hàng</Select.Option>
                         <Select.Option value="pendingCommission">Hoa hồng chưa nhận</Select.Option>
-                        <Select.Option value="revenue">Doanh số hệ thống</Select.Option>
+                        {/* <Select.Option value="revenue">Doanh số hệ thống</Select.Option> */}
                         <Select.Option value="revenueTeam">Doanh số đội nhóm</Select.Option>
                         <Select.Option value="revenuePersonal">Doanh số cá nhân</Select.Option>
                     </Select>
@@ -87,14 +87,14 @@ const WalletHistory = () => {
                             {WalletHistory?.array.map((item) => (
                                 <tr key={item.id}>
                                     <td>{dayjs(item.created_at).format('hh:mm DD/MM/YYYY')}</td>
-                                    <td className='text-end'>
+                                    <td className="text-end">
                                         <p style={{ color: item.amount > 0 ? 'var(--text-primary)' : 'var(--cancel)' }}>
                                             {currencyFormat(item.amount)}
                                         </p>
                                     </td>
-                                    <td className='text-start'>{typeBalance[item.action]}</td>
+                                    <td className="text-start">{typeBalance[item.action]}</td>
                                     <td className="text-start">{item.note}</td>
-                                    <td className='text-end'>{currencyFormat(item.log.amountAfter)}</td>
+                                    <td className="text-end">{currencyFormat(item.log.amountAfter)}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -109,7 +109,9 @@ const WalletHistory = () => {
                                     </tr>
                                     <tr>
                                         <th className="th-color">Số tiền</th>
-                                        <td>{currencyFormat(item.amount)}</td>
+                                        <p style={{ color: item.amount > 0 ? 'var(--text-primary)' : 'var(--cancel)' }}>
+                                            {currencyFormat(item.amount)}
+                                        </p>
                                     </tr>
                                     <tr>
                                         <th className="th-color">Loại</th>

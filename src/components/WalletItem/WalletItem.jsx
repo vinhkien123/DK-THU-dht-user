@@ -2,7 +2,7 @@ import React from 'react';
 import { FaStar } from 'react-icons/fa';
 import { numberWithDots } from '~/utils/numberWithDots';
 
-const WalletItem = ({ img, point, name, levelOld, levelNew, id }) => {
+const WalletItem = ({ img, point, name, levelOld, levelNew, id, type = 'điểm' }) => {
     let array = [];
 
     for (let index = 1; index <= (levelNew ? levelNew : levelOld); index++) {
@@ -30,7 +30,9 @@ const WalletItem = ({ img, point, name, levelOld, levelNew, id }) => {
                         ))}
                     </h5>
                 ) : (
-                    <h5>{numberWithDots(point)} điểm</h5>
+                    <h5>
+                        {numberWithDots(point)} {type}
+                    </h5>
                 )}
                 <p className="name">{name}</p>
                 {/* {expired && (
