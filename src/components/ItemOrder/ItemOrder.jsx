@@ -9,6 +9,7 @@ import { parseImages } from '~/utils/parseImages';
 const ItemOrder = ({ props }) => {
     // console.log('aa', new Date('2025-04-11T01:07:44.000Z').toLocaleString('vi-VN'));
     const [show, setShow] = useState(false);
+    // console.log(props);
 
     return (
         <div className="item-order-div motion">
@@ -68,7 +69,11 @@ const ItemOrder = ({ props }) => {
                     <p>
                         Phương thức thanh toán:{' '}
                         <span style={{ color: 'var(--primary)' }}>
-                            {props.walletName === 'wallet_dht' ? 'Thanh toán qua ví DHT' : 'Thanh toán qua ví mua hàng'}
+                            {props.walletName === 'wallet_dht'
+                                ? 'Thanh toán qua ví DHT'
+                                : props.walletOption === 'wallet_dht'
+                                ? 'Thanh toán 50% qua ví mua hàng và 50% qua ví DHT'
+                                : 'Thanh toán 50% qua ví mua hàng và 50% qua ví Hoa Hồng'}
                         </span>
                     </p>
                 </div>
@@ -81,12 +86,29 @@ const ItemOrder = ({ props }) => {
                         <p>Xem chi tiết</p>
                         <IoIosArrowDown className={`icon-detail ${show ? 'down' : ''}`} />
                     </div>
-                    <b>
-                        <span style={{ fontSize: '1.1rem' }}>Tổng: </span>
-                        <span className="price" style={{ fontSize: '1.2rem' }}>
-                            {currencyFormat(props.totalAmount)}
-                        </span>
-                    </b>
+                    {props.walletName === 'wallet_dht' ? (
+                        <b>
+                            <span style={{ fontSize: '1.1rem' }}>Tổng: </span>
+                            <span className="price" style={{ fontSize: '1.2rem' }}>
+                                {currencyFormat(props.totalAmount)}
+                            </span>
+                        </b>
+                    ) : (
+                        <div className="d-flex flex-column">
+                            <b>
+                                <span style={{ fontSize: '1.1rem' }}>Tổng Ví mua hàng: </span>
+                                <span className="price" style={{ fontSize: '1.2rem' }}>
+                                    {currencyFormat(props.totalAmount)}
+                                </span>
+                            </b>
+                            <b>
+                                <span style={{ fontSize: '1.1rem' }}>Tổng Ví hoa hồng: </span>
+                                <span className="price" style={{ fontSize: '1.2rem' }}>
+                                    {currencyFormat(props.totalAmount)}
+                                </span>
+                            </b>
+                        </div>
+                    )}
                 </div>
                 <div className={`more-oder ${show ? 'show' : ''}`}>
                     <p>

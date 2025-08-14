@@ -64,14 +64,14 @@ export const checkCart = async (data) => {
     }
 };
 
-export const createOrder = async (data, dispatch, navigate) => {
+export const createOrder = async (data, dispatch) => {
     try {
         processing('Đang xử lý thanh toán...');
         const response = await axiosInstance.post(`/user/createOrder`, data);
         Swal.close();
         successToast('Đặt hàng thành công!');
         dispatch(removeAllCart());
-        navigate('/account/orders');
+
         return response.data.data;
     } catch (error) {
         Swal.close();
@@ -288,6 +288,17 @@ export const readOne = async (notificationId) => {
 export const readAll = async () => {
     try {
         const response = await axiosInstance.post(`/user/notifications/readAll`);
+        return response.data.data;
+    } catch (error) {
+        showToast(error.response.data.message, 'error');
+        console.log(error);
+    }
+};
+
+export const userCancelWithdraw = async (id) => {
+    try {
+        const response = await axiosInstance.post(`/user/userCancelWithdraw`, id);
+        successToast(response.data.message);
         return response.data.data;
     } catch (error) {
         showToast(error.response.data.message, 'error');

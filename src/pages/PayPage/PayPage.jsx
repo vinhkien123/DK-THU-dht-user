@@ -23,15 +23,10 @@ const PayPage = () => {
     const cartItems = location.state !== null ? cartLocation : cartFromRedux;
     const navigate = useNavigate();
     const [walletName, setWalletName] = useState('wallet_dht');
-    // const [info, setInfo] = useState({
-    //     orderName: '',
-    //     orderPhone: '',
-    //     orderEmail: '',
-    //     orderAddress: '',
-    //     orderNote: '',
-    // });
     const [walletDht, setWalletDht] = useState(0);
     const [walletShopping, setWalletShopping] = useState(0);
+    const [walletCommission, setWalletCommission] = useState(0);
+    const [walletOption, setWalletOption] = useState();
     const dispatch = useDispatch();
 
     useEffect(() => {
@@ -66,6 +61,7 @@ const PayPage = () => {
             }
             setWalletDht(profile.wallet_dht);
             setWalletShopping(profile.wallet_shopping);
+            setWalletCommission(profile.wallet_commission);
         };
         fetch();
     }, [profile, form]);
@@ -83,8 +79,12 @@ const PayPage = () => {
             }),
             info: valid,
             walletName,
+            walletOption: walletName === 'wallet_shopping' && walletOption,
         };
-        await createOrder(data, dispatch, navigate);
+        const result = await createOrder(data, dispatch);
+        if (result) {
+            navigate('/account/orders');
+        }
     };
 
     return (
@@ -196,7 +196,10 @@ const PayPage = () => {
                                         name="walletName"
                                         value={walletName}
                                         checked={walletName === 'wallet_dht'}
-                                        onChange={() => setWalletName('wallet_dht')}
+                                        onChange={() => {
+                                            setWalletName('wallet_dht');
+                                            setWalletOption();
+                                        }}
                                     />
                                     <label htmlFor="wallet_dht">Thanh toán bằng Ví DHT</label>
                                 </div>
@@ -211,11 +214,38 @@ const PayPage = () => {
                                         id="wallet_shopping"
                                         name="walletName"
                                         value={walletName}
-                                        onChange={() => setWalletName('wallet_shopping')}
+                                        onChange={() => {
+                                            setWalletName('wallet_shopping');
+                                            setWalletOption('wallet_dht');
+                                        }}
                                     />
-                                    <label htmlFor="wallet_shopping">Thanh toán bằng Ví mua hàng</label>
+                                    <label htmlFor="wallet_shopping">
+                                        Thanh toán bằng (50%) Ví mua hàng + (50%) Ví DHT
+                                    </label>
                                 </div>
-                                <p>Ví còn lại: {currencyFormat(walletShopping)}</p>
+                                <p>Ví mua hàng còn lại: {currencyFormat(walletShopping)}</p>
+                                <p>Ví DHT còn lại: {currencyFormat(walletDht)}</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colSpan={2} className="td-pay">
+                                <div className="radio-pay">
+                                    <input
+                                        type="radio"
+                                        id="wallet_shopping"
+                                        name="walletName"
+                                        value={walletName}
+                                        onChange={() => {
+                                            setWalletName('wallet_shopping');
+                                            setWalletOption('wallet_commission');
+                                        }}
+                                    />
+                                    <label htmlFor="wallet_shopping">
+                                        Thanh toán bằng (50%) Ví mua hàng + (50%) Ví Hoa hồng
+                                    </label>
+                                </div>
+                                <p>Ví mua hàng còn lại: {currencyFormat(walletShopping)}</p>
+                                <p>Ví hoa hồng còn lại: {currencyFormat(walletCommission)}</p>
                             </td>
                         </tr>
                     </tbody>

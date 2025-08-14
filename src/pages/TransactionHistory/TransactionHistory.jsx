@@ -3,13 +3,14 @@ import { Select } from 'antd';
 import dayjs from 'dayjs';
 import React, { useState } from 'react';
 import { Table } from 'react-bootstrap';
+import Swal from 'sweetalert2';
 import images from '~/assets/images';
 import Limit from '~/components/Limit/Limit';
 import Loading from '~/components/Loading/Loading';
 import Pagination from '~/components/Pagination/Pagination';
 import { statusTransaction } from '~/constants';
 // import { useProfile } from '~/hooks/useProfile';
-import { historyData } from '~/services/UserServices';
+import { historyData, userCancelWithdraw } from '~/services/UserServices';
 import { currencyFormat } from '~/utils/currencyFormat';
 
 const TransactionHistory = () => {
@@ -22,6 +23,7 @@ const TransactionHistory = () => {
     const {
         data: TransactionHistory,
         isLoading,
+        refetch,
         // isError,
     } = useQuery({
         queryKey: ['transactionHistory', wallet, limit, page],
@@ -30,6 +32,21 @@ const TransactionHistory = () => {
         // staleTime: 5 * 60 * 1000,
         suspense: true,
     });
+
+    const handleCancel = async (id) => {
+        Swal.fire({
+            title: 'Bạn có chắc muốn huỷ giao dịch này?',
+            showDenyButton: true,
+            confirmButtonText: 'Đồng ý',
+            denyButtonText: `Đóng`,
+            confirmButtonColor: 'var(--primary)',
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                await userCancelWithdraw({ id });
+                refetch();
+            }
+        });
+    };
 
     if (isLoading) {
         return <Loading />;
@@ -173,6 +190,13 @@ const TransactionHistory = () => {
                                                         {statusTransaction[item.status]}
                                                     </p>
                                                 </div>
+                                                {item.status === 'pending' && (
+                                                    <div className="flex mt-2" onClick={() => handleCancel(item.id)}>
+                                                        <div className="button-cancel">
+                                                            <p>Huỷ lệnh</p>
+                                                        </div>
+                                                    </div>
+                                                )}
                                             </td>
                                         </tr>
                                     ))}

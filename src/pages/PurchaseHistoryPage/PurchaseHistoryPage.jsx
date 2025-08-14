@@ -1,14 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
-import React, { Suspense, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import images from '~/assets/images';
 import ItemOrder from '~/components/ItemOrder/ItemOrder';
 import Limit from '~/components/Limit/Limit';
 import Loading from '~/components/Loading/Loading';
 import Pagination from '~/components/Pagination/Pagination';
+import { useProfile } from '~/hooks/useProfile';
 import { getOrders } from '~/services/UserServices';
 
 const PurchaseHistoryPage = () => {
     const [status, setStatus] = useState('all');
+    const { refetch } = useProfile();
     // const [orders, setOrders] = useState([]);
     const [limit, setLimit] = useState(20);
     // const [total, setTotal] = useState(0);
@@ -19,6 +21,11 @@ const PurchaseHistoryPage = () => {
         queryFn: () => getOrders(limit, page, status),
         suspense: true,
     });
+
+    useEffect(() => {
+        refetch();
+        // console.log('refetch');
+    }, []);
 
     if (isLoading) {
         return <Loading />;

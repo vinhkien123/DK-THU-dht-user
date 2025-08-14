@@ -80,6 +80,7 @@ const WalletHistory = () => {
                                 <th>Số tiền</th>
                                 <th>Loại</th>
                                 <th>Nội dung</th>
+                                <th>Số dư trước</th>
                                 <th>Số dư cuối</th>
                             </tr>
                         </thead>
@@ -94,6 +95,7 @@ const WalletHistory = () => {
                                     </td>
                                     <td className="text-start">{typeBalance[item.action]}</td>
                                     <td className="text-start">{item.note}</td>
+                                    <td className="text-end">{currencyFormat(item.log.amountBefore)}</td>
                                     <td className="text-end">{currencyFormat(item.log.amountAfter)}</td>
                                 </tr>
                             ))}
@@ -120,6 +122,10 @@ const WalletHistory = () => {
                                     <tr>
                                         <th className="th-color">Nội dung</th>
                                         <td>{item.note}</td>
+                                    </tr>
+                                    <tr>
+                                        <th className="th-color">Số dư trước</th>
+                                        <td>{currencyFormat(item.log.amountBefore)}</td>
                                     </tr>
                                     <tr>
                                         <th className="th-color">Số dư cuối</th>
